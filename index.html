@@ -573,6 +573,26 @@
   /* misiones */
   .ms-btn { position: absolute; top: 62px; right: 80px; height: 46px; padding: 0 12px; cursor: pointer; font-family: 'Press Start 2P', monospace; font-size: clamp(9px, 2.2vw, 12px);
     color: #fff; background: #8e44ad; border: 3px solid #1b1b2f; box-shadow: 3px 3px 0 #000; text-shadow: 2px 2px 0 #000; }
+  .xm-btn { position: absolute; top: 118px; right: 80px; min-height: 46px; line-height: 1.6; padding: 0 12px; cursor: pointer; font-family: 'Press Start 2P', monospace; font-size: clamp(8px, 2vw, 11px); color: #fff; background: #c0392b; border: 3px solid #1b1b2f; box-shadow: 3px 3px 0 #000, inset 0 -4px 0 #1e8449; text-shadow: 2px 2px 0 #000; display: none; }
+  .cane { display: inline-block; width: 11px; height: 17px; vertical-align: -3px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 11 17'%3E%3Cpath d='M3 16V5.5a3 3 0 0 1 6 0V7' stroke='%23000' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3Cpath d='M3 16V5.5a3 3 0 0 1 6 0V7' stroke='%23fff' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3Cpath d='M3 16V5.5a3 3 0 0 1 6 0V7' stroke='%23e01b24' stroke-width='3' fill='none' stroke-dasharray='1.6 1.6'/%3E%3C/svg%3E") no-repeat center / contain; image-rendering: auto; }
+  .cane-box { display: none; align-items: center; gap: 6px; margin-left: 8px; padding-left: 10px; border-left: 2px solid #7a5c00; color: #ff9a9a; }
+  .xm-on .cane-box { display: inline-flex; }
+  .xm-only { display: none; }
+  .xm-on .xm-only { display: block; }
+  .xm-cd { display: block; font-size: clamp(7px, 1.7vw, 9px); color: #ffe14d; }
+  .xm-left { font-size: clamp(7px, 1.9vw, 10px); color: #fff; text-align: center; }
+  .xm-left b { color: #ffe14d; font-weight: normal; }
+  .xm-hud { position: fixed; left: 14px; top: 104px; z-index: 6; display: none; font-family: 'Press Start 2P', monospace; font-size: clamp(7px, 1.7vw, 9px); color: #ffe14d; background: rgba(27,27,47,.85); border: 3px solid #000; padding: 5px 8px; pointer-events: none; }
+  .xm-btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #000; }
+  .xm-box { width: min(620px, 96vw); border-color: #e74c3c; }
+  .xm-coins { color: #ffd60a; font-size: clamp(10px, 2.6vw, 14px); text-shadow: 2px 2px 0 #000; }
+  .xm-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; overflow-y: auto; max-height: 64vh; touch-action: pan-y; }
+  .xm-card { background: #26263f; border: 3px solid #000; box-shadow: 3px 3px 0 #000; padding: 6px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .xm-card canvas { position: static; display: block; height: auto; width: 100%; aspect-ratio: 1; image-rendering: pixelated; border: 2px solid #000; background: #3a4046; }
+  .xm-card .nm { font-size: clamp(6px, 1.6vw, 9px); color: #fff; text-align: center; line-height: 1.6; min-height: 3.2em; display: flex; align-items: center; }
+  .xm-card .fr-b { width: 100%; padding: 8px 4px; font-size: clamp(6px, 1.7vw, 9px); }
+  .xm-card .fr-b.off { background: #555; cursor: default; }
+  @media (max-width: 420px) { .xm-grid { grid-template-columns: repeat(2, 1fr); } }
   .ms-btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #000; }
   .ms-card { display: flex; flex-direction: column; gap: 9px; padding: 12px; background: #2c3e50; border: 3px solid #000; font-size: clamp(9px, 2.4vw, 12px); line-height: 1.6; }
   .ms-card.done { background: #1e5631; }
@@ -887,7 +907,8 @@
 <div class="ui" id="menu">
   <div class="evt-tag" id="evtTag"></div>
   <div class="pl-card" id="plCard"><div class="pl-name"><span id="plName"></span><span class="lv-badge" id="plLv">1</span></div><div class="pl-bar"><i id="plBar"></i></div></div>
-  <div class="coins-bar" style="font-family:'Press Start 2P',monospace"><span class="coin"></span><span id="menuCoins">0</span></div>
+  <div class="coins-bar" style="font-family:'Press Start 2P',monospace"><span class="coin"></span><span id="menuCoins">0</span><span class="cane-box" id="caneBox"><span class="cane"></span><span id="menuCanes">0</span></span></div>
+  <button class="xm-btn" id="xmasBtn">🎄 TIENDA DE NAVIDAD<small class="xm-cd" id="xmBtnCd"></small></button>
   <button class="ms-btn" id="msBtn">MISIONES<span class="fr-dot" id="msDot"></span></button>
   <button class="fr-btn" id="frBtn" aria-label="AMIGOS"><svg viewBox="0 0 38 30" shape-rendering="crispEdges"><circle cx="12" cy="8" r="6" fill="#fff"/><path d="M1 30 V26 A11 10 0 0 1 23 26 V30 Z" fill="#fff"/><circle cx="26" cy="9" r="5.5" fill="#fff" stroke="#1b1b2f" stroke-width="2"/><path d="M15 30 V27 A11 10 0 0 1 37 27 V30 Z" fill="#fff" stroke="#1b1b2f" stroke-width="2"/></svg><span class="fr-dot" id="frDot"></span></button>
   <h1>SKIBIDI<span>SURVIVAL</span></h1>
@@ -983,7 +1004,8 @@
 </div>
 
 <div class="wave" id="wave">OLEADA 1</div>
-<div class="ship-hp" id="shipHp"><span>NAVE</span><div class="bar"><i id="shipHpBar"></i></div><b id="shipHpTxt">50/50</b></div>
+<div class="xm-hud" id="xmHud">🎄 <span id="xmHudCd"></span></div>
+<div class="ship-hp" id="shipHp"><span>NAVE</span><div class="bar"><i id="shipHpBar"></i></div><b id="shipHpTxt">75/75</b></div>
 <div class="left" id="left"><img id="leftIcon" alt=""><span>QUEDAN <b id="leftNum">5</b></span></div>
 <div class="hp" id="hp"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 
@@ -997,6 +1019,7 @@
     <div class="over-score">INODOROS DESTRUIDOS: <span id="finalScore">0</span></div>
     <div class="over-score">LLEGASTE A LA OLEADA <span id="overWave">1</span> · MONEDAS <span class="rw-coin" id="overCoins">+0</span></div>
     <div class="over-score">EXPERIENCIA <span id="overXp" style="color:#5ec8ff">+0</span></div>
+    <div class="over-score xm-only">BASTONES DE CARAMELO <span class="cane"></span> <span id="overCanes" style="color:#ff6b6b">+0</span></div>
   </div>
   <div class="over-btns"><button class="play" id="retry">↻ REINTENTAR</button><button class="over-menu" id="overMenu">VOLVER AL MENÚ</button></div>
 </div>
@@ -1013,6 +1036,14 @@
 <div class="upd-scr" id="avisoScr"><div class="upd-box"><div><b style="color:#ff6b5e">AVISO</b></div><p class="aviso-txt" id="avisoTxt"></p><button class="play" id="avisoOk">OK</button></div></div>
 <button class="upd-bar" id="updBar">¡HAY UNA ACTUALIZACIÓN! TOCA AQUÍ PARA RECARGAR</button>
 <!-- misiones diarias -->
+<div class="fr-scr" id="xmScr">
+  <div class="fr-box xm-box">
+    <div class="fr-top"><h3>🎄 TIENDA DE NAVIDAD</h3><span class="xm-coins"><span class="cane"></span> <b id="xmCoins">0</b></span></div>
+    <div class="xm-left">EL EVENTO DE NAVIDAD TERMINA EN <b id="xmShopCd"></b></div>
+    <div class="xm-grid" id="xmGrid"></div>
+    <div class="fr-bottom"><button class="fr-b gray" id="xmClose">CERRAR</button></div>
+  </div>
+</div>
 <div class="fr-scr" id="msScr">
   <div class="fr-box">
     <div class="fr-top"><h3>MISIONES</h3></div>
@@ -1068,6 +1099,7 @@
     <div class="rw-line">ENEMIGOS ELIMINADOS: <b class="rw-coin" id="rwKills">● 0</b></div>
     <div class="rw-total">MONEDAS: <b class="rw-coin" id="rwTotal">+0</b></div>
     <div class="rw-line">EXPERIENCIA: <b id="rwXp" style="color:#5ec8ff">+0</b></div>
+    <div class="rw-line xm-only">BASTONES DE CARAMELO: <span class="cane"></span> <b id="rwCanes" style="color:#ff6b6b">+0</b></div>
     <button class="play" id="rwMenu">MENÚ</button>
   </div>
 </div>
@@ -1164,7 +1196,7 @@ const EN = {
   '¡EL JUEGO SE ACTUALIZÓ!': 'THE GAME WAS UPDATED!', '¡HAY UNA ACTUALIZACIÓN! TOCA AQUÍ PARA RECARGAR': 'UPDATE AVAILABLE! TAP HERE TO RELOAD',
   'Mantén la calma, estamos preparando un equipo que irá por ti. Aguanta un poco.': 'Stay calm, we are getting a team ready to come for you. Hold on a little longer.',
   '¡Bien! Lo hiciste bien, estamos llegando por ti…': 'Great! You did well, we are coming for you…',
-  'NOVEDADES': "WHAT'S NEW", 'CAJA DE ORO': 'GOLD BOX', '¡CAJA DE ORO!': 'GOLD BOX!', '¡CAJA DE ORO! EL QUE LA ROMPA GANA 500 MONEDAS': 'GOLD BOX! WHOEVER BREAKS IT WINS 500 COINS', 'TERMINÓ LA CAJA DE ORO': 'THE GOLD BOX IS OVER', 'TERMINA EL CAPÍTULO 1': 'FINISH CHAPTER 1', 'VOLVER': 'BACK', 'Hemos rescatado a muchos, volvamos a la base…': "We have rescued many, let's go back to the base…", 'Bueno. Caímos en otro lugar, vamos a reparar la nave, protégela!': 'Well. We landed somewhere else, we are going to repair the ship, protect it!', '¡HAN DESTRUIDO LA NAVE!': 'THEY HAVE DESTROYED THE SHIP!', 'NAVE': 'SHIP', 'Bueno, te hemos salvado, ahora debemos ir a la base porque…': 'Well, we saved you, now we have to get to the base because…', 'EN LA PRÓXIMA ACTUALIZACIÓN': 'IN THE NEXT UPDATE', 'VOLVER AL GRUPO': 'BACK TO GROUP', '↻ VOLVER A JUGAR': '↻ PLAY AGAIN', 'ESPECTAR': 'SPECTATE', 'ESPECTANDO A': 'SPECTATING', 'ESPERANDO QUE TERMINEN…': 'WAITING FOR THEM TO FINISH…', '◀ VOLVER AL GRUPO': '◀ BACK TO GROUP', '¡AQUÍ HAY UN BOTIQUÍN!': 'MEDKIT HERE!', '¡AQUÍ HAY UNA BEBIDA!': 'SPEED DRINK HERE!', 'MAL': 'BAD', 'MODO': 'MODE', 'HAY MUCHOS JUGADORES': 'TOO MANY PLAYERS', 'TV GRANDE': 'BIG TV', '¿COMPRAR': 'BUY', 'POR': 'FOR', '¡LLEGA LA ARENA!:': 'THE ARENA IS HERE!:', 'En JUGAR ahora eliges entre CAPÍTULOS y ARENA. En la Arena peleas EQUIPO ROJO contra EQUIPO AZUL.': 'In PLAY you now choose between CHAPTERS and ARENA. In the Arena it is RED TEAM vs BLUE TEAM.', 'JUEGO RÁPIDO:': 'QUICK PLAY:', 'Elige 1 VS 1, 2 VS 2 o 3 VS 3 y el juego busca jugadores. Cada equipo aparece en su lado del mapa y… 3, 2, 1… ¡YA!': 'Pick 1 VS 1, 2 VS 2 or 3 VS 3 and the game finds players. Each team spawns on its side of the map and… 3, 2, 1… GO!', 'ARENA PRIVADA:': 'PRIVATE ARENA:', 'Crea un grupo con código para jugar con tus amigos (hasta 6) y cámbiate entre el equipo rojo y el azul.': 'Create a group with a code to play with your friends (up to 6) and switch between the red and blue team.', 'LA PELEA:': 'THE FIGHT:', 'Tus balas dañan al otro equipo. Si te eliminan, miras la pantalla de tus compañeros. El equipo que elimina a todos los del otro gana y cada ganador recibe 60 monedas.': 'Your bullets hurt the other team. If you get eliminated, you watch your teammates. The team that eliminates everyone on the other team wins and each winner gets 60 coins.', 'INVITAR AMIGOS:': 'INVITE FRIENDS:', 'Desde tu grupo toca 👥 INVITAR AMIGOS y a tu amigo le llega la invitación. Los amigos que están en una partida salen como JUGANDO.': 'From your group tap 👥 INVITE FRIENDS and your friend gets the invite. Friends in a match show as PLAYING.', 'PERFIL DE AMIGOS:': 'FRIEND PROFILES:', 'En AMIGOS toca a un amigo para ver su nombre, su nivel y los personajes y skins que tiene.': 'In FRIENDS tap a friend to see their name, level and the characters and skins they have.', 'CAJAS:': 'CRATES:', 'Ahora dan botiquín más seguido (75%) y bebida de velocidad el resto (25%).': 'They now give a medkit more often (75%) and a speed drink the rest of the time (25%).', 'CAPÍTULO 2:': 'CHAPTER 2:', 'AVISO:': 'NOTICE:', 'La Actualización 1.5 se ha dividido en 2. O bueno, algunas cosas no se pudieron incluir, pero vendrán en la 1.6, que no tardará tanto.': "Update 1.5 has been split in 2. Well, some things couldn't be included, but they will come in 1.6, which won't take long.", '¡Ya está MUY CERCA!': "It's VERY CLOSE!", 'RIFLE DE ASALTO': 'ASSAULT RIFLE', 'RIFLE': 'RIFLE', 'ESCOPETA': 'SHOTGUN', 'LANZACOHETES': 'ROCKET LAUNCHER', '¡TODAVÍA NO SE PUEDE USAR!': "YOU CAN'T USE IT YET!", 'PISTOLA': 'PISTOL', 'EQUIPADA': 'EQUIPPED', 'PERSONALIZAR': 'CUSTOMIZE', 'ARMAS': 'WEAPONS', 'MUY CERCA': 'VERY CLOSE', 'ELIMINADO · ESPECTANDO A': 'ELIMINATED · SPECTATING', '¡ELIMINADO!': 'ELIMINATED!', '¡EMPATE!': 'DRAW!', '¡GANA EL EQUIPO ROJO!': 'RED TEAM WINS!', '¡GANA EL EQUIPO AZUL!': 'BLUE TEAM WINS!', 'GANASTE': 'YOU WON', 'PERDISTE': 'YOU LOST', 'NADIE GANÓ': 'NOBODY WON', 'MENÚ': 'MENU', 'NIVEL': 'LEVEL', 'NO DESBLOQUEADO': 'NOT UNLOCKED', 'Así estaba la última vez que lo viste conectado.': 'This is how it was the last time you saw them online.', 'Tu amigo tiene que conectarse para ver sus personajes.': 'Your friend has to come online to see their characters.', '¡NUEVO!': 'NEW!', 'Bien, hemos reparado la nave, iremos a rescatar a otros, protege esta zona, volveremos por ti.': 'Good, we have repaired the ship, we will go rescue others, protect this area, we will come back for you.', 'ARENA PRIVADA': 'PRIVATE ARENA', 'MULTIJUGADOR': 'MULTIPLAYER', 'ROJO': 'RED', 'AZUL': 'BLUE', 'FALTA UN EQUIPO': 'A TEAM IS EMPTY', 'Ese grupo está lleno': 'That group is full', 'máximo': 'max', 'Crea un grupo y peleen EQUIPO ROJO contra EQUIPO AZUL (hasta 6 jugadores).': 'Create a group and fight RED TEAM vs BLUE TEAM (up to 6 players).', 'EQUIPO ROJO': 'RED TEAM', 'EQUIPO AZUL': 'BLUE TEAM', 'ENTRANDO A LA ARENA…': 'ENTERING THE ARENA…', '¡YA!': 'GO!', 'SALIR': 'LEAVE', 'No se pudo conectar. Intenta de nuevo.': "Couldn't connect. Try again.", 'Los demás no llegaron. Intenta de nuevo.': "The others didn't arrive. Try again.", 'BUSCANDO JUGADORES': 'LOOKING FOR PLAYERS', 'BUSCANDO': 'SEARCHING', 'FALTAN': 'NEED', 'JUGADORES': 'PLAYERS', '¡PARTIDA ENCONTRADA!': 'MATCH FOUND!', 'EQUIPO 1': 'TEAM 1', 'EQUIPO 2': 'TEAM 2', '(TÚ)': '(YOU)', 'La batalla de la ARENA llega muy pronto.': 'The ARENA battle is coming very soon.', 'CANCELAR': 'CANCEL', 'JUGANDO': 'PLAYING', 'INVITAR': 'INVITE', 'INVITADO ✔': 'INVITED ✔', '👥 INVITAR AMIGOS': '👥 INVITE FRIENDS', 'TE INVITA A SU GRUPO!': 'INVITES YOU TO THEIR GROUP!', 'AHORA NO': 'NOT NOW', 'ARENA': 'ARENA', 'JUEGO RÁPIDO': 'QUICK PLAY', '🔒 PRIVADO': '🔒 PRIVATE', '¡LA ARENA LLEGA MUY PRONTO!': 'THE ARENA IS COMING VERY SOON!', 'JUGAR': 'PLAY', 'CAPÍTULOS': 'CHAPTERS', 'OTROS CAMBIOS:': 'OTHER CHANGES:', 'Salen 3 cajas cada 5 oleadas, la oleada 13 ya no tiene al jefe de muchas cabezas y los nombres pueden tener hasta 16 letras.': '3 crates appear every 5 waves, wave 13 no longer has the many-headed boss and names can be up to 16 letters.', 'HOLA': 'HI', '¡AYUDA!': 'HELP!', '¡REVÍVEME!': 'REVIVE ME!', '¡NECESITO BOTIQUÍN!': 'I NEED A MEDKIT!', '¡VAMOS!': "LET'S GO!", 'SÍGUEME': 'FOLLOW ME',
+  'NOVEDADES': "WHAT'S NEW", 'TERMINA EN': 'ENDS IN', 'LANZALLAMAS': 'FLAMETHROWER', 'MINIGUN': 'MINIGUN', 'EN LA TIENDA DE NAVIDAD': 'IN THE CHRISTMAS SHOP', '🎄 TIENDA DE NAVIDAD': '🎄 CHRISTMAS SHOP', 'ELFO': 'ELF', 'RENO': 'REINDEER', 'CAJA DE ORO': 'GOLD BOX', '¡CAJA DE ORO!': 'GOLD BOX!', '¡CAJA DE ORO! EL QUE LA ROMPA GANA 500 MONEDAS': 'GOLD BOX! WHOEVER BREAKS IT WINS 500 COINS', 'TERMINÓ LA CAJA DE ORO': 'THE GOLD BOX IS OVER', 'TERMINA EL CAPÍTULO 1': 'FINISH CHAPTER 1', 'VOLVER': 'BACK', 'Hemos rescatado a muchos, volvamos a la base…': "We have rescued many, let's go back to the base…", 'Bueno. Caímos en otro lugar, vamos a reparar la nave, protégela!': 'Well. We landed somewhere else, we are going to repair the ship, protect it!', '¡HAN DESTRUIDO LA NAVE!': 'THEY HAVE DESTROYED THE SHIP!', 'NAVE': 'SHIP', 'Bueno, te hemos salvado, ahora debemos ir a la base porque…': 'Well, we saved you, now we have to get to the base because…', 'EN LA PRÓXIMA ACTUALIZACIÓN': 'IN THE NEXT UPDATE', 'VOLVER AL GRUPO': 'BACK TO GROUP', '↻ VOLVER A JUGAR': '↻ PLAY AGAIN', 'ESPECTAR': 'SPECTATE', 'ESPECTANDO A': 'SPECTATING', 'ESPERANDO QUE TERMINEN…': 'WAITING FOR THEM TO FINISH…', '◀ VOLVER AL GRUPO': '◀ BACK TO GROUP', '¡AQUÍ HAY UN BOTIQUÍN!': 'MEDKIT HERE!', '¡AQUÍ HAY UNA BEBIDA!': 'SPEED DRINK HERE!', 'MAL': 'BAD', 'MODO': 'MODE', 'HAY MUCHOS JUGADORES': 'TOO MANY PLAYERS', 'TV GRANDE': 'BIG TV', '¿COMPRAR': 'BUY', 'POR': 'FOR', '¡LLEGA LA ARENA!:': 'THE ARENA IS HERE!:', 'En JUGAR ahora eliges entre CAPÍTULOS y ARENA. En la Arena peleas EQUIPO ROJO contra EQUIPO AZUL.': 'In PLAY you now choose between CHAPTERS and ARENA. In the Arena it is RED TEAM vs BLUE TEAM.', 'JUEGO RÁPIDO:': 'QUICK PLAY:', 'Elige 1 VS 1, 2 VS 2 o 3 VS 3 y el juego busca jugadores. Cada equipo aparece en su lado del mapa y… 3, 2, 1… ¡YA!': 'Pick 1 VS 1, 2 VS 2 or 3 VS 3 and the game finds players. Each team spawns on its side of the map and… 3, 2, 1… GO!', 'ARENA PRIVADA:': 'PRIVATE ARENA:', 'Crea un grupo con código para jugar con tus amigos (hasta 6) y cámbiate entre el equipo rojo y el azul.': 'Create a group with a code to play with your friends (up to 6) and switch between the red and blue team.', 'LA PELEA:': 'THE FIGHT:', 'Tus balas dañan al otro equipo. Si te eliminan, miras la pantalla de tus compañeros. El equipo que elimina a todos los del otro gana y cada ganador recibe 60 monedas.': 'Your bullets hurt the other team. If you get eliminated, you watch your teammates. The team that eliminates everyone on the other team wins and each winner gets 60 coins.', 'INVITAR AMIGOS:': 'INVITE FRIENDS:', 'Desde tu grupo toca 👥 INVITAR AMIGOS y a tu amigo le llega la invitación. Los amigos que están en una partida salen como JUGANDO.': 'From your group tap 👥 INVITE FRIENDS and your friend gets the invite. Friends in a match show as PLAYING.', 'PERFIL DE AMIGOS:': 'FRIEND PROFILES:', 'En AMIGOS toca a un amigo para ver su nombre, su nivel y los personajes y skins que tiene.': 'In FRIENDS tap a friend to see their name, level and the characters and skins they have.', 'CAJAS:': 'CRATES:', 'Ahora dan botiquín más seguido (75%) y bebida de velocidad el resto (25%).': 'They now give a medkit more often (75%) and a speed drink the rest of the time (25%).', 'CAPÍTULO 2:': 'CHAPTER 2:', 'AVISO:': 'NOTICE:', 'La Actualización 1.5 se ha dividido en 2. O bueno, algunas cosas no se pudieron incluir, pero vendrán en la 1.6, que no tardará tanto.': "Update 1.5 has been split in 2. Well, some things couldn't be included, but they will come in 1.6, which won't take long.", '¡Ya está MUY CERCA!': "It's VERY CLOSE!", 'RIFLE DE ASALTO': 'ASSAULT RIFLE', 'RIFLE': 'RIFLE', 'ESCOPETA': 'SHOTGUN', 'LANZACOHETES': 'ROCKET LAUNCHER', '¡TODAVÍA NO SE PUEDE USAR!': "YOU CAN'T USE IT YET!", 'PISTOLA': 'PISTOL', 'EQUIPADA': 'EQUIPPED', 'PERSONALIZAR': 'CUSTOMIZE', 'ARMAS': 'WEAPONS', 'MUY CERCA': 'VERY CLOSE', 'ELIMINADO · ESPECTANDO A': 'ELIMINATED · SPECTATING', '¡ELIMINADO!': 'ELIMINATED!', '¡EMPATE!': 'DRAW!', '¡GANA EL EQUIPO ROJO!': 'RED TEAM WINS!', '¡GANA EL EQUIPO AZUL!': 'BLUE TEAM WINS!', 'GANASTE': 'YOU WON', 'PERDISTE': 'YOU LOST', 'NADIE GANÓ': 'NOBODY WON', 'MENÚ': 'MENU', 'NIVEL': 'LEVEL', 'NO DESBLOQUEADO': 'NOT UNLOCKED', 'Así estaba la última vez que lo viste conectado.': 'This is how it was the last time you saw them online.', 'Tu amigo tiene que conectarse para ver sus personajes.': 'Your friend has to come online to see their characters.', '¡NUEVO!': 'NEW!', 'Bien, hemos reparado la nave, iremos a rescatar a otros, protege esta zona, volveremos por ti.': 'Good, we have repaired the ship, we will go rescue others, protect this area, we will come back for you.', 'ARENA PRIVADA': 'PRIVATE ARENA', 'MULTIJUGADOR': 'MULTIPLAYER', 'ROJO': 'RED', 'AZUL': 'BLUE', 'FALTA UN EQUIPO': 'A TEAM IS EMPTY', 'Ese grupo está lleno': 'That group is full', 'máximo': 'max', 'Crea un grupo y peleen EQUIPO ROJO contra EQUIPO AZUL (hasta 6 jugadores).': 'Create a group and fight RED TEAM vs BLUE TEAM (up to 6 players).', 'EQUIPO ROJO': 'RED TEAM', 'EQUIPO AZUL': 'BLUE TEAM', 'ENTRANDO A LA ARENA…': 'ENTERING THE ARENA…', '¡YA!': 'GO!', 'SALIR': 'LEAVE', 'No se pudo conectar. Intenta de nuevo.': "Couldn't connect. Try again.", 'Los demás no llegaron. Intenta de nuevo.': "The others didn't arrive. Try again.", 'BUSCANDO JUGADORES': 'LOOKING FOR PLAYERS', 'BUSCANDO': 'SEARCHING', 'FALTAN': 'NEED', 'JUGADORES': 'PLAYERS', '¡PARTIDA ENCONTRADA!': 'MATCH FOUND!', 'EQUIPO 1': 'TEAM 1', 'EQUIPO 2': 'TEAM 2', '(TÚ)': '(YOU)', 'La batalla de la ARENA llega muy pronto.': 'The ARENA battle is coming very soon.', 'CANCELAR': 'CANCEL', 'JUGANDO': 'PLAYING', 'INVITAR': 'INVITE', 'INVITADO ✔': 'INVITED ✔', '👥 INVITAR AMIGOS': '👥 INVITE FRIENDS', 'TE INVITA A SU GRUPO!': 'INVITES YOU TO THEIR GROUP!', 'AHORA NO': 'NOT NOW', 'ARENA': 'ARENA', 'JUEGO RÁPIDO': 'QUICK PLAY', '🔒 PRIVADO': '🔒 PRIVATE', '¡LA ARENA LLEGA MUY PRONTO!': 'THE ARENA IS COMING VERY SOON!', 'JUGAR': 'PLAY', 'CAPÍTULOS': 'CHAPTERS', 'OTROS CAMBIOS:': 'OTHER CHANGES:', 'Salen 3 cajas cada 5 oleadas, la oleada 13 ya no tiene al jefe de muchas cabezas y los nombres pueden tener hasta 16 letras.': '3 crates appear every 5 waves, wave 13 no longer has the many-headed boss and names can be up to 16 letters.', 'HOLA': 'HI', '¡AYUDA!': 'HELP!', '¡REVÍVEME!': 'REVIVE ME!', '¡NECESITO BOTIQUÍN!': 'I NEED A MEDKIT!', '¡VAMOS!': "LET'S GO!", 'SÍGUEME': 'FOLLOW ME',
   '¡CUIDADO, JEFE!': 'WATCH OUT, BOSS!', '¡AQUÍ HAY UNA CAJA!': 'CRATE OVER HERE!', '¡GRACIAS!': 'THANKS!', '¡BIEN HECHO!': 'WELL DONE!', '¿CÓMO ESTÁS?': 'HOW ARE YOU?', 'BIEN': 'GOOD',
   'ME TENGO QUE IR': 'I HAVE TO GO', '¡ADIÓS!': 'BYE!', 'JUGADOR': 'PLAYER',
   'MENSAJES RÁPIDOS:': 'QUICK MESSAGES:', 'En multijugador toca 💬 para mandar mensajes a tu grupo: HOLA, ¡AYUDA!, ¡VAMOS! y más. En computadora, con la tecla T.': 'In multiplayer tap 💬 to send messages to your group: HI, HELP!, LET\'S GO! and more. On computer, with the T key.', 'YAKUZA': 'YAKUZA', 'Yakuza para el Parlante, con chaleco negro y mangas de camisa. Cuesta 180 monedas.': 'Yakuza for the Speaker, with a black vest and shirt sleeves. Costs 180 coins.', '¡NIVEL': 'LEVEL', 'EXPERIENCIA': 'EXPERIENCE', 'EXPERIENCIA:': 'EXPERIENCE:',
@@ -1788,6 +1820,94 @@ function darkenGround() {                           // pasa el suelo (calles y e
   w.putImageData(img, 0, 0);
 }
 let mapChap = 1;
+/* ---------- NAVIDAD: el mismo mapa con nieve, luces y adornos (sin quitar las cosas de guerra) ---------- */
+const XMAS_FROM = Date.parse('2026-12-01T00:00:00-03:00'), XMAS_TO = Date.parse('2026-12-26T12:00:00-03:00');   // hora de Santiago de Chile
+const XMAS = (() => {                                 // del 1 de diciembre hasta el 26 de diciembre de 2026 a las 12:00
+  try { const f = localStorage.getItem('skibidi_xmas_test'); if (f === '1') return true; if (f === '0') return false; } catch (e) {}
+  const now = Date.now(); return now >= XMAS_FROM && now < XMAS_TO;
+})();
+const xhash = (x, y) => { let h = (x * 374761393 + y * 668265263) | 0; h = (h ^ (h >>> 13)) * 1274126177 | 0; return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
+function xmasSnow(chap) {
+  const img = w.getImageData(0, 0, WORLD, WORLD), d = img.data;
+  // manchas de nieve suaves: ruido pequeño agrandado y difuminado
+  const nc = document.createElement('canvas'); nc.width = nc.height = WORLD; const nx = nc.getContext('2d');
+  for (const [cells, blur, al, off] of [[30, 16, 1, 0], [90, 5, .45, 500]]) {
+    const sc = document.createElement('canvas'); sc.width = sc.height = cells; const sx = sc.getContext('2d'), sd = sx.createImageData(cells, cells);
+    for (let q = 0; q < cells * cells; q++) { const v = xhash(q % cells + off, Math.floor(q / cells) + off) * 255; sd.data[q * 4] = sd.data[q * 4 + 1] = sd.data[q * 4 + 2] = v; sd.data[q * 4 + 3] = 255; }
+    sx.putImageData(sd, 0, 0);
+    nx.globalAlpha = al; nx.filter = 'blur(' + blur + 'px)'; nx.imageSmoothingEnabled = true; nx.drawImage(sc, -40, -40, WORLD + 80, WORLD + 80);
+  }
+  nx.filter = 'none'; nx.globalAlpha = 1;
+  const nd = nx.getImageData(0, 0, WORLD, WORLD).data;
+  const snow = chap === 2 ? [196, 203, 209] : [233, 239, 245];   // capítulo 2: nieve más sucia
+  for (let y = 0; y < WORLD; y++) for (let x = 0; x < WORLD; x++) {
+    const i = (y * WORLD + x) * 4, n = nd[i] / 255, ground = onGround(x, y);
+    let f = ground ? (chap === 2 ? .4 : .52) + (n - .5) * 1.1 : .38 + (n - .5) * .5;     // calles nevadas a manchas; techos con nieve
+    f = Math.max(.08, Math.min(.92, f));
+    d[i] += (snow[0] - d[i]) * f; d[i + 1] += (snow[1] - d[i + 1]) * f; d[i + 2] += (snow[2] - d[i + 2]) * f;
+  }
+  w.putImageData(img, 0, 0);
+  // huellas de neumáticos por las calles
+  w.fillStyle = chap === 2 ? 'rgba(70,78,86,.35)' : 'rgba(110,122,132,.35)';
+  for (let k = 0; k <= N; k++) { const c = k * CELL; for (const o of [8, 12, 20, 24]) { w.fillRect(c + o, 0, 1, WORLD); w.fillRect(0, c + o, WORLD, 1); } }
+}
+function xmasDecor(chap) {
+  let sd = 777; const xr = () => (sd = (sd * 16807) % 2147483647) / 2147483647;   // azar propio (no cambia el mapa)
+  const LC = ['#ff3b3b', '#3bff6b', '#ffd60a', '#3bb4ff', '#ff7bf0'];
+  for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) {
+    if (isClear(i, j)) continue;
+    const bx = ROAD + i * CELL, by = ROAD + j * CELL, ix = bx + WALK + 1, iy = by + WALK + 1, s = BLOCK - WALK * 2 - 2;
+    // guirnalda de luces alrededor de cada manzana
+    w.fillStyle = '#1b2a1f'; w.fillRect(ix, iy, s, 1); w.fillRect(ix, iy + s - 1, s, 1); w.fillRect(ix, iy, 1, s); w.fillRect(ix + s - 1, iy, 1, s);
+    let k = 0;
+    for (let t = 2; t < s - 2; t += 5, k++) {
+      const c = LC[k % LC.length];
+      w.fillStyle = c; w.fillRect(ix + t, iy + 1 + (k % 2), 2, 2); w.fillRect(ix + t, iy + s - 3 - (k % 2), 2, 2); w.fillRect(ix + 1 + (k % 2), iy + t, 2, 2); w.fillRect(ix + s - 3 - (k % 2), iy + t, 2, 2);
+    }
+    // adornos en los arbolitos de la vereda
+    for (let q = 20; q < BLOCK - 10; q += 34) for (const ty of [by + 3, by + BLOCK - 4]) {
+      w.fillStyle = 'rgba(255,255,255,.75)'; w.fillRect(bx + q - 2, ty - 3, 4, 1);
+      w.fillStyle = LC[Math.floor(xr() * LC.length)]; w.fillRect(bx + q - 2, ty, 1, 1);
+      w.fillStyle = LC[Math.floor(xr() * LC.length)]; w.fillRect(bx + q + 1, ty - 1, 1, 1);
+      w.fillStyle = '#ffd60a'; w.fillRect(bx + q, ty - 4, 1, 1);
+    }
+    // regalos y muñecos de nieve en algunas veredas (afuera de la zona de juego)
+    if (xr() < .45) present(bx + 10 + xr() * (BLOCK - 20), by + 2 + (xr() < .5 ? 0 : BLOCK - 7), LC[Math.floor(xr() * LC.length)]);
+    if (xr() < .3) snowman(bx + 2 + (xr() < .5 ? 0 : BLOCK - 7), by + 14 + xr() * (BLOCK - 28));
+  }
+  // nieve encima de las barricadas, camiones e inodoros caídos (siguen siendo las mismas cosas de guerra)
+  for (const v of vehicles) {
+    const L = (v.l || 40) / 2, Wd = (v.w || 14) / 2, ca = Math.cos(v.a || 0), sa = Math.sin(v.a || 0);
+    for (let n = 0; n < L * Wd * .35; n++) {
+      const u = (xr() * 2 - 1) * L * .9, q = (xr() * 2 - 1) * Wd * .9;
+      w.fillStyle = xr() < .7 ? '#f2f6fa' : '#cdd8e0'; w.fillRect(Math.round(v.x + u * ca - q * sa), Math.round(v.y + u * sa + q * ca), xr() < .3 ? 2 : 1, 1);
+    }
+  }
+  // regalos sueltos junto a las barricadas de escombros de las salidas
+  for (let k = 2; k <= 4; k++) { const c = k * CELL + ROAD / 2; present(c + 10, MIN - 20, LC[k % 5]); present(MAX + 14, c - 12, LC[(k + 2) % 5]); }
+}
+function present(x, y, col) {                        // regalo chiquito con cinta
+  x = Math.round(x); y = Math.round(y);
+  w.fillStyle = 'rgba(0,0,0,.35)'; w.fillRect(x + 1, y + 1, 6, 5);
+  w.fillStyle = col; w.fillRect(x, y, 6, 5);
+  w.fillStyle = '#fff3a0'; w.fillRect(x + 2, y, 2, 5); w.fillRect(x, y + 2, 6, 1);
+  w.fillStyle = '#ffd60a'; w.fillRect(x + 1, y - 1, 2, 1); w.fillRect(x + 3, y - 1, 2, 1);
+}
+function snowman(x, y) {                             // muñeco de nieve visto desde arriba
+  x = Math.round(x); y = Math.round(y);
+  w.fillStyle = 'rgba(0,0,0,.25)'; w.beginPath(); w.arc(x + 4, y + 5, 4, 0, 7); w.fill();
+  w.fillStyle = '#f4f8fb'; w.beginPath(); w.arc(x + 3, y + 4, 3.5, 0, 7); w.fill(); w.beginPath(); w.arc(x + 3, y, 2.5, 0, 7); w.fill();
+  w.fillStyle = '#1b1d21'; w.fillRect(x + 2, y - 1, 1, 1); w.fillRect(x + 4, y - 1, 1, 1); w.fillRect(x + 3, y + 3, 1, 1);
+  w.fillStyle = '#ff7a1a'; w.fillRect(x + 3, y, 2, 1);
+  w.fillStyle = '#d62828'; w.fillRect(x + 1, y + 1, 5, 1);
+}
+function drawSnowfall(t) {                           // nieve cayendo en la pantalla
+  g.fillStyle = 'rgba(255,255,255,.85)';
+  for (let i = 0; i < 70; i++) {
+    const sp = 14 + (i % 7) * 4, x = ((i * 97.3 + Math.sin(t * .8 + i) * 8 + t * (4 + i % 5)) % VW + VW) % VW, y = ((i * 53.7 + t * sp) % (VH + 4)) - 2;
+    const sz = i % 4 === 0 ? 2 : 1; g.fillRect(Math.round(x), Math.round(y), sz, sz);
+  }
+}
 function buildWorld(chap = 1) {
   drawRoads();
   for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) {
@@ -1819,8 +1939,10 @@ function buildWorld(chap = 1) {
     rubblePile(MAX + 8, c, 16, ROAD + 10);
   }
   if (chap === 2) darkenGround();                     // capítulo 2: calles más oscuras y grises
+  if (XMAS) xmasSnow(chap);                           // NAVIDAD: nieve sobre todo (antes de las barricadas)
   placeVehicles(chap === 2 ? 2 : 3, chap);                 // capítulo 2: menos barricadas…
   statueGray = chap === 2; placeStatues(chap === 2 ? 1 : 3); statueGray = false;                  // …y menos inodoros caídos
+  if (XMAS) xmasDecor(chap);                          // NAVIDAD: luces, adornos y nieve encima de las cosas de guerra
 }
 const S2_START = s2;
 buildWorld();
@@ -1863,6 +1985,72 @@ hero.src = HERO_SRC;
 /* chaquetas (skins): negra (predeterminada), gris y café; se generan recoloreando el traje */
 // solo cambia el torso; pantalones y zapatos negros en todas, salvo el científico (bata y pantalón blancos)
 const PANTS_BLACK = v => [v * .45, v * .45, v * .45];
+/* ---------- SKINS DE NAVIDAD (50 monedas cada una): gorro de Santa, gorro de elfo y cuernos de reno ---------- */
+const XC = { red: v => [Math.min(255, 70 + v * 2.1), v * .32 + 6, v * .32 + 6], green: v => [v * .35 + 6, Math.min(255, 60 + v * 1.55), v * .42 + 10], brown: v => [Math.min(255, 52 + v * 1.25), 26 + v * .72, 10 + v * .42], black: v => [v * .3, v * .3, v * .32] };
+function xmasRecolor(base, headFrac, fn, light) {   // light: también la ropa blanca/clara          // cambia el color del traje (lo oscuro y sin color debajo de la cabeza)
+  const W = base.width, H = base.height, pt = base.padT || 0, bh = H - pt;
+  const c = document.createElement('canvas'); c.width = W; c.height = H; c.padL = base.padL; c.padR = base.padR; c.padT = base.padT;
+  const x = c.getContext('2d'); x.drawImage(base, 0, 0);
+  const d = x.getImageData(0, 0, W, H), p = d.data, y0 = Math.floor(pt + bh * headFrac);
+  for (let y = y0; y < H; y++) for (let i = 0; i < W; i++) {
+    const k = (y * W + i) * 4; if (p[k + 3] < 100) continue;
+    const r = p[k], gg = p[k + 1], b = p[k + 2], lum = (r + gg + b) / 3, sat = Math.max(r, gg, b) - Math.min(r, gg, b);
+    if (lum >= 22 && (lum < 110 || light && lum < 250) && sat < 40) { const col = fn(light && lum >= 110 ? lum * .55 : lum, (y - pt) / bh); if (col) { p[k] = col[0]; p[k + 1] = col[1]; p[k + 2] = col[2]; } }
+  }
+  x.putImageData(d, 0, 0);
+  return c;
+}
+function xmasHat(base, kind, drop = 0) {           // drop: bajar el gorro (en proporción al ancho de la cabeza)                       // gorro / cuernos sobre la cabeza: el lienzo crece hacia arriba y a los lados
+  const W0 = base.width, H0 = base.height, d = base.getContext('2d').getImageData(0, 0, W0, H0).data;
+  let top = -1; for (let y = 0; y < H0 && top < 0; y++) for (let i = 0; i < W0; i++) if (d[(y * W0 + i) * 4 + 3] > 100) { top = y; break; }
+  if (top < 0) return base;
+  let hx0 = W0, hx1 = -1; const yEnd = Math.min(H0 - 1, top + Math.round((H0 - (base.padT || 0)) * .08));
+  for (let y = top; y <= yEnd; y++) for (let i = 0; i < W0; i++) if (d[(y * W0 + i) * 4 + 3] > 100) { if (i < hx0) hx0 = i; if (i > hx1) hx1 = i; }
+  const hw = hx1 - hx0 + 1, PT = Math.round(hw * (kind === 'elf' ? 1.05 : kind === 'reno' ? .75 : .8)), PL = Math.round(hw * .35);
+  const c = document.createElement('canvas'); c.width = W0 + PL * 2; c.height = H0 + PT;
+  c.padL = (base.padL || 0) + PL; c.padR = (base.padR || 0) + PL; c.padT = (base.padT || 0) + PT;
+  const x = c.getContext('2d'), cx = PL + (hx0 + hx1) / 2, ty = PT + top + hw * drop, L = Math.max(2, hw * .035);
+  const shape = (pts, fill) => { x.beginPath(); pts.forEach(([a, b], i) => i ? x.lineTo(a, b) : x.moveTo(a, b)); x.closePath(); x.lineJoin = 'round'; x.lineWidth = L * 2; x.strokeStyle = '#000'; x.stroke(); x.fillStyle = fill; x.fill(); };
+  const ball = (a, b, r, fill) => { x.beginPath(); x.arc(a, b, r, 0, 7); x.lineWidth = L * 2; x.strokeStyle = '#000'; x.stroke(); x.fillStyle = fill; x.fill(); };
+  if (kind === 'reno') {                             // cuernos de reno (detrás de la cabeza)
+    for (const sg of [-1, 1]) {
+      const bx = cx + sg * hw * .3, by = ty + hw * .04;
+      const seg = (a, b, e, f, wd) => { x.lineCap = 'round'; x.lineWidth = wd + L * 2; x.strokeStyle = '#000'; x.beginPath(); x.moveTo(a, b); x.lineTo(e, f); x.stroke(); x.lineWidth = wd; x.strokeStyle = '#8a5a2b'; x.beginPath(); x.moveTo(a, b); x.lineTo(e, f); x.stroke(); };
+      const wd = hw * .07, mx = bx + sg * hw * .12, my = by - hw * .36, tx = bx + sg * hw * .3, tyy = by - hw * .66;
+      seg(bx, by, mx, my, wd); seg(mx, my, tx, tyy, wd * .85);
+      seg(mx, my, mx - sg * hw * .1, my - hw * .2, wd * .7);                 // rama de adentro
+      seg(bx + sg * hw * .06, by - hw * .18, bx + sg * hw * .26, by - hw * .26, wd * .7);   // rama de afuera
+      seg(tx, tyy, tx + sg * hw * .1, tyy - hw * .02, wd * .6);
+    }
+    x.drawImage(base, PL, PT);
+    return c;
+  }
+  x.drawImage(base, PL, PT);
+  const bw = hw * 1.08, bh = hw * .17, by = ty - bh * .45;               // ala del gorro, apoyada arriba de la cabeza
+  if (kind === 'santa') {
+    shape([[cx - bw * .44, by], [cx - bw * .2, by - hw * .5], [cx + hw * .18, by - hw * .66], [cx + hw * .5, by - hw * .42], [cx + bw * .44, by]], '#d62828');
+    shape([[cx - bw * .1, by - hw * .5], [cx + hw * .18, by - hw * .62], [cx + hw * .3, by - hw * .55], [cx - bw * .02, by - hw * .42]], '#ef4b4b');   // brillo
+    ball(cx + hw * .52, by - hw * .4, hw * .1, '#f6f7f9');                 // pompón
+  } else {                                           // ELFO: gorro verde puntiagudo con cascabel
+    shape([[cx - bw * .4, by], [cx - hw * .05, by - hw * .55], [cx + hw * .35, by - hw * .92], [cx + hw * .12, by - hw * .5], [cx + bw * .4, by]], '#23a344');
+    shape([[cx - hw * .05, by - hw * .5], [cx + hw * .3, by - hw * .85], [cx + hw * .2, by - hw * .62], [cx + hw * .02, by - hw * .4]], '#4fd46c');
+    ball(cx + hw * .36, by - hw * .94, hw * .07, '#ffd60a');               // cascabel
+  }
+  x.lineWidth = L * 2; x.strokeStyle = '#000'; x.fillStyle = kind === 'santa' ? '#f6f7f9' : '#d62828';
+  x.beginPath(); x.roundRect(cx - bw / 2, by - bh / 2, bw, bh, bh * .45); x.stroke(); x.fill();
+  if (kind === 'elf') { x.fillStyle = '#f6f7f9'; for (let q = 0; q < 6; q++) x.fillRect(cx - bw / 2 + bw * (q + .3) / 6, by - bh * .2, bw / 14, bh * .4); }   // franjas blancas
+  return c;
+}
+function xmasNose(base, headFrac, rk = .075) {                  // nariz roja de reno en el centro de la pantalla
+  const W = base.width, H = base.height, pt = base.padT || 0, bh = H - pt, pl = base.padL || 0, bw = W - pl - (base.padR || 0);
+  const c = document.createElement('canvas'); c.width = W; c.height = H; c.padL = base.padL; c.padR = base.padR; c.padT = base.padT;
+  const x = c.getContext('2d'); x.drawImage(base, 0, 0);
+  const r = bw * rk, nx = pl + bw / 2, ny = pt + bh * headFrac * .55;
+  x.fillStyle = '#000'; x.beginPath(); x.arc(nx, ny, r + Math.max(2, r * .25), 0, 7); x.fill();
+  x.fillStyle = '#e01b24'; x.beginPath(); x.arc(nx, ny, r, 0, 7); x.fill();
+  x.fillStyle = '#ff8a8a'; x.beginPath(); x.arc(nx - r * .35, ny - r * .35, r * .3, 0, 7); x.fill();
+  return c;
+}
 const JACKETS = [
   { id: 'negra', name: 'PREDETERMINADO', torso: null, pants: PANTS_BLACK, price: 0 },
   { id: 'cafe',  name: 'CHAQUETA CAFÉ',  torso: v => [Math.min(255, 50 + v * 1.5), Math.min(255, 28 + v * 1.0), Math.min(255, 12 + v * .55)], pants: PANTS_BLACK, price: 0 },
@@ -1870,6 +2058,7 @@ const JACKETS = [
     pants: v => [Math.min(240, 165 + v * 1.2), Math.min(242, 168 + v * 1.2), Math.min(245, 172 + v * 1.2)], shoes: v => [v * .3, v * .3, v * .32], price: 120 },
   // DETECTIVE: gabardina gris oscuro, pantalón y zapatos negros, sombrero negro
   { id: 'detective', name: 'DETECTIVE', torso: v => [28 + v * .72, 29 + v * .72, 32 + v * .76], pants: PANTS_BLACK, shoes: v => [v * .28, v * .28, v * .3], price: 180, hat: true },
+  { id: 'santa', name: 'SANTA', torso: XC.red, pants: XC.red, shoes: XC.black, price: 25, xhat: 'santa', xmas: true },   // NAVIDAD
 ];
 // monedas y skins compradas (guardadas en el dispositivo)
 let coins = 0, owned = ['negra'];          // las skins gratis (que no son predeterminadas) también hay que comprarlas
@@ -1904,7 +2093,7 @@ function buildJackets() {
       if (lum >= 22 && lum < 110 && sat < 30) { const [nr, ng, nb] = fn(lum); p[k] = nr; p[k + 1] = ng; p[k + 2] = nb; }
     }
     x.putImageData(d, 0, 0);
-    heroSkins[j.id] = j.hat ? addFedora(c) : c;
+    heroSkins[j.id] = j.hat ? addFedora(c) : j.xhat ? xmasHat(c, j.xhat) : c;
   }
 }
 // sombrero de detective sobre la cámara (pixel art): el lienzo crece hacia arriba y a los lados
@@ -2014,6 +2203,7 @@ function buildSpkYakuza() {
 }
 function buildSpkSkins() {
   spkSkins.spk_default = speakerCv;
+  spkSkins.spk_elf = xmasHat(recolorSpk((z, v) => z === 'shirt' ? null : z === 'shoes' ? XC.brown(v * .7) : XC.green(z === 'pants' ? v * .8 : v)), 'elf');   // NAVIDAD
   spkSkins.spk_yakuza = addHeadphones(buildSpkYakuza(), true);     // con audífonos
   // CIENTÍFICO: bata y pantalón blancos, zapatos negros
   spkSkins.spk_sci = recolorSpk((z, v) => z === 'shirt' ? null : z === 'shoes' ? [v * .35, v * .35, v * .35] : [Math.min(250, 150 + v * .75), Math.min(252, 152 + v * .75), Math.min(255, 155 + v * .75)]);
@@ -2027,7 +2217,7 @@ function buildSpkSkins() {
   }));
 }
 (() => { const im = new Image(); im.onload = () => { speakerCv.width = im.width; speakerCv.height = im.height; speakerCv.getContext('2d').drawImage(im, 0, 0); buildSpkSkins(); }; im.src = SPEAKER_SRC; })();
-const SPK_SKINS = [{ id: 'spk_default', name: 'PREDETERMINADO', price: 0 }, { id: 'spk_sci', name: 'CIENTÍFICO', price: 120 }, { id: 'spk_yakuza', name: 'YAKUZA', price: 180 }, { id: 'spk_sci2', name: 'CIENTÍFICO V.2', price: 200 }];
+const SPK_SKINS = [{ id: 'spk_default', name: 'PREDETERMINADO', price: 0 }, { id: 'spk_sci', name: 'CIENTÍFICO', price: 120 }, { id: 'spk_yakuza', name: 'YAKUZA', price: 180 }, { id: 'spk_sci2', name: 'CIENTÍFICO V.2', price: 200 }, { id: 'spk_elf', name: 'ELFO', price: 25, xmas: true }];
 let spkSkin = 'spk_default';
 try { spkSkin = localStorage.getItem('skibidi_spkskin') || 'spk_default'; } catch (err) {}
 function setSpkSkin(id) { spkSkin = id; try { localStorage.setItem('skibidi_spkskin', id); } catch (err) {} }
@@ -2061,6 +2251,7 @@ function buildTvSkins() {
   x.putImageData(d, 0, 0);
   tvSkins.tv_sci = c;
   tvSkins.tv_scarf = buildTvScarf();
+  tvSkins.tv_reno = xmasHat(xmasRecolor(tvCv, .46, XC.brown), 'reno');   // NAVIDAD
 }
 // BUFANDA: abrigo negro/morado, hombreras metálicas detrás de los hombros, pantalla clara sin cara y una bufanda celeste con flecos
 function buildTvScarf() {
@@ -2111,7 +2302,7 @@ function buildTvScarf() {
   return f;
 }
 (() => { const im = new Image(); im.onload = () => { tvCv.width = im.width; tvCv.height = im.height; tvCv.getContext('2d').drawImage(im, 0, 0); buildTvSkins(); }; im.src = TV_SRC; })();
-const TV_SKINS = [{ id: 'tv_default', name: 'PREDETERMINADO', price: 0 }, { id: 'tv_sci', name: 'CIENTÍFICO', price: 120 }, { id: 'tv_scarf', name: 'BUFANDA', price: 220 }];
+const TV_SKINS = [{ id: 'tv_default', name: 'PREDETERMINADO', price: 0 }, { id: 'tv_sci', name: 'CIENTÍFICO', price: 120 }, { id: 'tv_scarf', name: 'BUFANDA', price: 220 }, { id: 'tv_reno', name: 'RENO', price: 25, xmas: true }];
 let tvSkin = 'tv_default';
 try { tvSkin = localStorage.getItem('skibidi_tvskin') || 'tv_default'; } catch (err) {}
 function setTvSkin(id) { tvSkin = id; try { localStorage.setItem('skibidi_tvskin', id); } catch (err) {} }
@@ -2130,9 +2321,15 @@ const BIG_SRC = { bigcam: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACUAAAB
 const BIG_SKIN_SRC = { bigcam_sci: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACcAAABMCAYAAADukK6sAAAKlElEQVR4nM2a308c1xXHP2dYq44N+4MFAzY/zI8lVptIcVR5HceApVZV8h4pitSHvvSf6kPf+jdUlfoQg5UakpCqqSIblsULsb0E2J394SiK2Tl9mJk7M/t7sR31oIFh5t5zv/fcc8+vO7KxtUt7EkDNvdJg9dYNtbBQUdY3H0untsF9P9S5r+U+aHcRuV/L/lr9e1FYvXVDgzZ06NfP1bmvbGzlBpilO7HV7LIqDgAbWznp0ePcZIHDQJco97eCJVUUdTGbCxxQUHGiz5WBxhpIcgqIKivZGxrWE2+xAVjf/E4QCwe4l72hqo7fk/XNx6IiWH2O1zc40QZ3szfUAq5MjREfSQJQrdYoFotMXR1DnRjFYpGNzV1ZyS7ryOURQHFwePHiheG1sbkrIIGadaBYt5dKAxBEhdXsb3RqMs3wyCjjV5JGbqoOxSKoM4QvzZVsRoeHRxhNJWBIKTz5ntnZWdzlsljJZtQFCN0Qtpecupp0L3tDHRwsxNOt4G4Qmp6eZvb6LKpnWGpxePiUg8PDnpvJgFMVRBRwUIV72bd1YmIS9bonRkZwUEQ8DZMGqhYiihoxguLyqdZsis9PPIm5dG12Cmm4998/fc7hwSH3N3fE59lMMZ/rWjajvmx8Ojoq4nhSKhafd5zh8vISAKMTKSxHOD4+ZWQkTvH5CahDfv8ACdnXldXbnvy7r4DROUUZS6cYufwrHBlCRFBV1+IC7fZYpVKjXK4AkB4bxRfh2Hiak+NTt5HlPltdu8P9zx+wtvoB6+v/YmFhAXrs28iGuDx8iULhmZFWL5q7ftWAM+bE24TjV9KIDLG7m2NhcYaZ6RlW1u4iIszPX+fw8Cn3N3c7rWgTOLGwRHBQRoYv4agwmkqgegYMAQ2EGOWyjYhF7UW9J/ix8SSwwM5OzpW8KKhwePg997ceiTgKXdC1mBK/aSoZB+DqxKR58+zoOclUgkq5CuAuey+AY2kAdnf3gj5iIY6FWg7CUMe+waKrQzyeACCZTCAC1ybGXKUVQJSpiUlEhOSo2y6dTAXd/b8hwAo44jA6niKzvEAms8jk5ASou+2sLsCi4EIMS6U6YPG0eGwGVFWe/3AMCOWSK7mGBmxOT0oBDw/g6ckppWOb0rGNa5Ms4vFhxHNnvahpWV2mlnVGuVQllRrh+dFJpEWpXDVsY95NtWoTjyc5OS7jhzv1us2zZ0cAiFigbky4vLwMfW64CLhKzcZCqNV/QlDqP9bMO9/+qfdbEE7tMgDF4gnF4g9tBxi5nOTB6gp3N9ap1StUq1WM0dPu/jUCrl79idn5q+BAIhH3Zt3a267WUKdBrfazB2DYtDM6J1CrVxE5Y2Xjc9RDcXR0zOeb3wlYPRfXgBOxOC3ZnJ6WcMPyp94Y0e5qWAZLU3tRbcPaQhCq9RehZ8L9Lx+JnGFi8G7UR8jkghHPyToA0mD11rK+//5vPX/sUjb7AQ8ffsH29jb3t3YkMBMaTFJcRyJ96F1vcKqsZjOKWJE8xA0iezAXq0M7YWMrJ444WDqAEQ5h4l42ow5KLl9oeb+0MEd8OE4qPUqh8MQ8n5mZwS5XqNWr7O7te7wCKfm6mVmcV0XYePi4WXO6gVNULe5ll3Un7w6aTCZRDcIl27YBSKVHSafHIuDGxyewrCHqL2qICIlEItLXB+oDX1qY1/XNnbY+thWcCveyS7qTf2JAJT1XVi5XIrtXVdne/irSfXv7K2ZnZ1tcm8/D7Rc839t/wuL8rD7Yyonr2gL+LR5iLZsxwJLJOKlUwpNW1dz7dHBQYHg4ztzcHABzc3OMXB7h4OAg0i7cz52g+yyVShCPx8nlC9y9taTNy9siuXbhUrlcoVKpGGn4f4eH46TTKQoFVycLhQJzc9dBhFq9atxeM59mwIaajHLPLK1cdq360sIclYq7rKlUily+QL1eZXxsPLLUY2NpavUquXyBRCJBMpmIAMssXqdSqZg4sBtFJdfG9AQ5Q6DQ/oC5fIGlhblI+6+//ppcvmDUopmPL8kwXzO5Tjqnqqxll3V370nPGYm4Cp5MJtnbj+rX3v6BJ7F4h95R8pc+ly+wcjsTEU8ATsDx6h/hWRu90fAuxWsXNwoNmKVs1qduMWkqlSCRaKN/9NC5sJ4gytKiq3eVSuBLmw1Uu+jYtgM+P/70kszidWzb7ql3geMnqlvh+2DAqPTaGc521tTP5FSVSxcvtLTtkbdC9wCwVTqBDmtH5v1Sp1yk34KPoWYgvs7s7R+wtDCHbdvYdrsQKsIlAqrT5AYG9zqpVW2i1Jrg9Ej3mt/7//aTJoZ6dX41iIf4xSmE24AT7YwzYsVb3p0HQed8VdqBW80uai5fIJVKkUzGse0qtm27Nq6p4vvq1DC+ulyumE2Vyxe4m82Ympopgfk4myOPgVRpIIqK3F8ddyUkDM4H2I7eGLroKGEpeLgH3BBv7MihLYXA/bID90Ndq+kuvSnQvdXl/8/OhciTXCcbJk3v3szmcCOcVgyWqrJ2K6O7+X0TKPpx3NLCHCJqrtdJwlDI8TeZMK9KYCFBxtUucAxfr5PUM8TVatWknb4hXsm+raravtbzqvGZAdDHfNpP2i9iOq8mkbCbOylVTEznJ8/noxYP0blRP6SqLC1cPy+athTTptpHzAoD6raLW8n2yrD9kIV75hHOe09K3oFLs/sSEVMqePfmO/zho99x87136RaRRCMXePDQPab0I45u4bqD8t7Nd/jo49/z3s13PX42EOhqzE9HF+eD072piQmmZ6565wT/CbF8vTt2cnKS6elpLyf+tqV6YHQuGU+AJdi2zczsFH/9y99a6sFheh2W5R9//yeIxZ/+/EcAEokEImIkGCzrkMXFixe9gV1Qs2MJ/HMFCwkVZ+KRnWgMaAcQfukily8g3g/A3FiKcHX4rbcuRfpZ5o2jJBKXAXj21D1bvZYc7zjrsL5Fy7LSNU0Mn7NeS15BtUHx0B0vkbgUboi1lnWLJ3a1YrbJUfEIUBpWqyz6KT/0601UXDdlDppFsG13U67ezmgMERYy01iO8viRW1n/ZvtbAB7u7BhG3Wrn3TxKN6Bf7LqfKv37m/8C8PhRjkxmBpwL7O7lsVQdLLUYH7uKJcK1qavcuZvlzt0sn372CY929iKn1M05RicA3SRsCTza2ePTzz7hw5U7fLhyh2vXprAQ0ul0YF5jsQva75XLF/SkVNGTUkVz+YKKiB6f2prLFxTQjYe7gJh2gObyBT1zVE9KFd3bP+h7rFjsgsbOzl4O4gG1XC6TSqWMNFqXtDXH9UMwEWGQ8c5VyPHtUL/kAxuU+sghAgpb8G5VgOY+5kuLAWkgyW18uSMAu3tPOD61ednofv515ignpQp+nfnB5mCfsw0ETh3XW5xXEoN+ZjQQuFePkAfrf+7U8HxA36DkzjNAhAbM4H7hpPqNL+sr6N2AQh8cXBO2yCl0CMHryHNjLWf85nuK1oORoIE7eMvhcBNg84WY30ZgYyvnDdHm4CX8oQLtPIS03BjE6jgGgZ8MhclxAqPc/r1gScP9uCr8tZ8ZMSqI7u7LK7BIw+LDDzLmaK45EdnJuef1L1/+bEAuL823sFu7vaQA61t74iBYNLpq8P8A7MlcrImjNeAAAAAASUVORK5CYII=',   // CIENTÍFICO: bata blanca (sin las armas de la imagen)
   bigcam_v2: 'data:image/png;base64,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' }, BIG_SKIN_PAD = { bigcam_v2: 7 };   // pad: píxeles extra a cada lado (las hombreras)
 for (const [id, url] of Object.entries(BIG_SKIN_SRC)) { const im = new Image(); im.onload = () => { const U = 8, c = document.createElement('canvas'); c.width = im.width * U; c.height = im.height * U; const x = c.getContext('2d'); x.imageSmoothingEnabled = false; x.drawImage(im, 0, 0, c.width, c.height); c.padL = c.padR = (BIG_SKIN_PAD[id] || 0) * U; bigSkins[id] = c; try { if (custScr.style.display === 'flex') { buildChars(); buildSkinList(); } } catch (e) {} }; im.src = url; }
-for (const [id, url] of Object.entries(BIG_SRC)) { const im = new Image(); im.onload = () => { const U = 8, c = document.createElement('canvas'); c.width = im.width * U; c.height = im.height * U; const x = c.getContext('2d'); x.imageSmoothingEnabled = false; x.drawImage(im, 0, 0, c.width, c.height); bigSkins[id + '_default'] = c; try { if (custScr.style.display === 'flex') buildChars(); } catch (e) {} }; im.src = url; }
-const BIG_SKINS = { bigcam: [{ id: 'bigcam_default', name: 'PREDETERMINADO', price: 0 }, { id: 'bigcam_sci', name: 'CIENTÍFICO', price: 120 }, { id: 'bigcam_v2', name: '2.0', price: 280 }],
- bigspk: [{ id: 'bigspk_default', name: 'PREDETERMINADO', price: 0 }], bigtv: [{ id: 'bigtv_default', name: 'PREDETERMINADO', price: 0 }] };
+for (const [id, url] of Object.entries(BIG_SRC)) { const im = new Image(); im.onload = () => { const U = 8, c = document.createElement('canvas'); c.width = im.width * U; c.height = im.height * U; const x = c.getContext('2d'); x.imageSmoothingEnabled = false; x.drawImage(im, 0, 0, c.width, c.height); bigSkins[id + '_default'] = c; buildBigXmas(id); try { if (custScr.style.display === 'flex') buildChars(); } catch (e) {} }; im.src = url; }
+const BIG_SKINS = { bigcam: [{ id: 'bigcam_default', name: 'PREDETERMINADO', price: 0 }, { id: 'bigcam_sci', name: 'CIENTÍFICO', price: 120 }, { id: 'bigcam_v2', name: '2.0', price: 280 }, { id: 'bigcam_santa', name: 'SANTA', price: 25, xmas: true }],
+ bigspk: [{ id: 'bigspk_default', name: 'PREDETERMINADO', price: 0 }, { id: 'bigspk_elf', name: 'ELFO', price: 25, xmas: true }], bigtv: [{ id: 'bigtv_default', name: 'PREDETERMINADO', price: 0 }, { id: 'bigtv_reno', name: 'RENO', price: 25, xmas: true }] };
+function buildBigXmas(id) {                          // NAVIDAD: skins de los grandes, hechas desde su imagen
+  const b = bigSkins[id + '_default']; if (!b) return;
+  if (id === 'bigcam') bigSkins.bigcam_santa = xmasHat(xmasRecolor(b, .3, XC.red), 'santa', .3);
+  if (id === 'bigspk') bigSkins.bigspk_elf = xmasHat(xmasRecolor(b, .3, XC.green, true), 'elf');
+  if (id === 'bigtv') bigSkins.bigtv_reno = xmasHat(xmasRecolor(b, .33, XC.brown), 'reno');
+}
 // dónde va el arma (esquina de arriba a la izquierda, respecto a los pies): en los grandes, en su mano
 const HAND = { bigcam: [.84, .77], bigspk: [.86, .78], bigtv: [.68, .755] };
 function gunAt(id) {
@@ -2226,9 +2423,16 @@ function buildGun(grip) {                     // grip = false: sin mango (el arm
 const GUN = buildGun(true), GUN_TV = buildGun(false);
 const GW = 11.5, GH = 6.5;                 // tamaño en el mundo
 // ARMAS: cómo se dibuja cada una en la mano (x, y respecto a donde va la pistola; w, h tamaño; mx, my punta del cañón)
-const WEAPON_DRAW = { rifle: { x: -5.6, y: -.6, w: 16.5, h: 7.2, mx: 10.9, my: 1.1 }, escopeta: { x: -6.4, y: -.4, w: 22, h: 6.1, mx: 15.6, my: 1.1 }, lanzacohetes: { x: -7, y: -1.6, w: 21, h: 7.2, mx: 14, my: 1.3 } };
+const WEAPON_DRAW = { rifle: { x: -5.6, y: -.6, w: 16.5, h: 7.2, mx: 10.9, my: 1.1 }, escopeta: { x: -6.4, y: -.4, w: 22, h: 6.1, mx: 15.6, my: 1.1 }, lanzacohetes: { x: -7, y: -1.6, w: 21, h: 7.2, mx: 14, my: 1.3 },
+  lanzallamas: { x: -6.5, y: -1.6, w: 20, h: 7.5, mx: 13.5, my: .65 }, minigun: { x: -7, y: -2.6, w: 21, h: 8.74, mx: 14, my: 2.4 } };
 const curWeapon = () => (typeof weaponSel === 'string' ? weaponSel : 'pistola');
-const curReload = () => { const w = typeof WEAPONS !== 'undefined' && WEAPONS.find(x => x.id === curWeapon()); return (w && w.reload) || RELOAD; };
+const curReload = () => { const w = typeof WEAPONS !== 'undefined' && WEAPONS.find(x => x.id === curWeapon()); if (w && w.mini) return MINI_RELOAD; if (w && w.fire) return fireReloading ? FIRE_RELOAD : w.reload; return (w && w.reload) || RELOAD; };
+// MINIGUN: empieza lento y acelera mientras disparas; mientras dispara caminas más lento
+const MINI_MAG = 5, MINI_RELOAD = 3, MINI_GAP = .09, MINI_DMG = 2;   // MINIGUN: con un toque dispara una ráfaga de 5 balas y recarga 3 s
+let miniSpin = 0, lastShotT = 0, miniAmmo = MINI_MAG, miniBurst = null;
+// LANZALLAMAS: llamas cortas que atraviesan y queman
+const FIRE_DMG = .5, FIRE_BURN = 1.5, FIRE_BURN_DPS = 1, FIRE_LIFE = .15, FIRE_SPEED = 160, FIRE_TIME = 7, FIRE_RELOAD = 3;   // llamas cortas; 7 s de fuego y 3 s de recarga
+let fireFuel = FIRE_TIME, fireReloading = false;
 function weaponDraw(id) { const d = WEAPON_DRAW[id], im = d && typeof weaponImgs !== 'undefined' && weaponImgs[id]; return im ? Object.assign({ im }, d) : { im: GUN, x: 0, y: 0, w: GW, h: GH, mx: GW + .3, my: GH * .27 }; }
 function drawWeaponAt(ctx, id, x, y) { const d = weaponDraw(id); ctx.drawImage(d.im, x + d.x, y + d.y, d.w, d.h); return d; }
 
@@ -2243,19 +2447,34 @@ let reload = 0, flash = 0;
 const bullets = [];
 const ammo = document.getElementById('ammo');
 
+function miniShot(angle) {                            // una bala de la ráfaga de la minigun (cada una con su sonido)
+  const gx = ball.x + muzX(), gy = ball.y + muzY(), a = angle + (Math.random() - .5) * .08, vx = Math.cos(a) * 260, vy = Math.sin(a) * 260;
+  bullets.push({ x: gx, y: gy, vx, vy, life: 1, dmg: MINI_DMG });
+  netLocal('shot', { x: r1(gx), y: r1(gy), vx: r1(vx), vy: r1(vy), d: MINI_DMG, k: 0 });
+  flash = .06; playShot();
+}
 function shoot(angle) {
   if (reload > 0 || over || paused) return;
   ball.aim = angle;
   const gx = ball.x + muzX(), gy = ball.y + muzY();     // sale desde la punta del arma
   const wp = WEAPONS.find(x => x.id === curWeapon()), spread = (wp && wp.pellets) || [0];   // ESCOPETA: 3 balas en abanico
-  for (const da of spread) {
-    const vx = Math.cos(angle + da) * 260, vy = Math.sin(angle + da) * 260;
+  lastShotT = performance.now();
+  if (wp && wp.mini) { if (!miniBurst) { miniBurst = { n: MINI_MAG, t: 0, a: angle }; reload = MINI_RELOAD; } return; }   // MINIGUN: empieza la ráfaga
+  if (wp && wp.fire) {                               // LANZALLAMAS: una llamarada corta
+    const a = angle + (Math.random() - .5) * .25, vx = Math.cos(a) * FIRE_SPEED, vy = Math.sin(a) * FIRE_SPEED;
+    bullets.push({ x: gx, y: gy, vx, vy, life: FIRE_LIFE, dmg: FIRE_DMG, fire: true, hits: [] });
+    netLocal('shot', { x: r1(gx), y: r1(gy), vx: r1(vx), vy: r1(vy), d: 1, k: 0, f: 1 });
+  } else for (const da of spread) {
+    const a = angle + da;
+    const vx = Math.cos(a) * 260, vy = Math.sin(a) * 260;
     const dmg = (wp && wp.dmg) || 1, rocket = !!(wp && wp.rocket);   // ESCOPETA: 2 de daño cada bala · LANZACOHETES: misil de 6
     bullets.push({ x: gx, y: gy, vx, vy, life: rocket ? 1.4 : 1, dmg, rocket });
     netLocal('shot', { x: r1(gx), y: r1(gy), vx: r1(vx), vy: r1(vy), d: dmg, k: rocket ? 1 : 0 });
   }
-  reload = curReload(); flash = .07;
-  playShot();
+  if (wp && wp.fire) { fireFuel -= wp.reload; if (fireFuel <= 0) { fireReloading = true; reload = FIRE_RELOAD; } else reload = wp.reload; }   // LANZALLAMAS: 7 s de fuego
+  else reload = curReload();
+  flash = .07;
+  if (!(wp && wp.fire) || Math.random() < .3) playShot();
 }
 
 const keys = {};
@@ -2314,14 +2533,20 @@ let lastTap = null;
 const DOUBLE_TAP_MS = 300, DOUBLE_TAP_PX = 45;
 
 game.addEventListener('pointerdown', e => {
-  pointers.set(e.pointerId, { sx: e.clientX, sy: e.clientY, t: performance.now() });
+  pointers.set(e.pointerId, { sx: e.clientX, sy: e.clientY, cx: e.clientX, cy: e.clientY, t: performance.now() });
   if (isPc() && e.pointerType === 'mouse' && e.button === 0) { mouse.x = e.clientX; mouse.y = e.clientY; mouse.has = true; mouse.down = !aimingSkill(); }
 });
-addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { mouse.x = e.clientX; mouse.y = e.clientY; mouse.has = true; } });
+addEventListener('pointermove', e => { const p = pointers.get(e.pointerId); if (p) { p.cx = e.clientX; p.cy = e.clientY; } if (e.pointerType === 'mouse') { mouse.x = e.clientX; mouse.y = e.clientY; mouse.has = true; } });
 addEventListener('pointerup', e => { if (e.pointerType === 'mouse') mouse.down = false; });
 addEventListener('blur', () => { mouse.down = false; for (const k in keys) keys[k] = false; });
 // mantener apretado el clic: dispara cada vez que el arma se recarga
-function pcAutoFire() { if (isPc() && mouse.down && !over && !paused && !aimingSkill() && reload <= 0) shoot(mouseAng()); }
+function pcAutoFire() {
+  if (isPc() && mouse.down && !over && !paused && !aimingSkill() && reload <= 0) { shoot(mouseAng()); return; }
+  const wp = WEAPONS.find(x => x.id === curWeapon());          // LANZALLAMAS / MINIGUN: en el celular, manteniendo el dedo apretado dispara solo
+  if (!wp || !wp.auto || over || paused || aimingSkill() || reload > 0) return;
+  const now = performance.now();
+  for (const p of pointers.values()) if (now - p.t > 140) { const wx = camX + p.cx / zoom, wy = camY + p.cy / zoom; shoot(Math.atan2(wy - (ball.y + muzY()), wx - (ball.x + muzX()))); break; }
+}
 function releasePointer(e, canceled) {
   const p = pointers.get(e.pointerId);
   if (!p) return;
@@ -2596,7 +2821,7 @@ const WAVES = { 1: { n: 5 }, 2: { n: 7 }, 3: { n: 7, m: 3 }, 4: { n: 10, m: 5 },
                 11: { n: 5, m: 4, r: 4, b: 2 }, 12: { n: 4, m: 4, r: 5, b: 2 }, 13: { r: 8, m: 3, n: 4, b: 1 }, 14: { r: 6, n: 4, m: 3, b: 1, g: 1 }, 15: { p: 1 } };   // las oleadas grandes ahora tienen 15   // oleada 15: solo la araña
 // CAPÍTULO 2: la misma ciudad, ahora con inodoros voladores (v) y con jetpack (j)
 const WAVES2 = { 1: { n: 6, m: 3, b: 1 }, 2: { n: 4, r: 3, m: 2, g: 1 }, 3: { r: 8, v: 5, g: 2 }, 4: { r: 7, m: 3, g: 2, j: 3 }, 5: { r: 6, b: 2, g: 1, v: 3, j: 3 },
-                 6: { r: 6, g: 3, j: 3, v: 3 }, 7: { r: 5, g: 3, j: 4, v: 3 }, 8: { r: 4, g: 3, j: 4, v: 4 }, 9: { r: 3, g: 4, j: 4, v: 4 },   // 6-9: 15 cada una
+                 6: { r: 6, g: 3, j: 3, v: 3 }, 7: { r: 5, g: 3, j: 4, v: 3 }, 8: { r: 6, g: 4, j: 3, v: 2 }, 9: { r: 6, g: 5, j: 2, v: 2 },   // 6-9: 15 cada una
                  10: { x: 1 },                                                      // 10: JEFE (se va la nave)
                  11: { r: 4, g: 3, v: 3, j: 4, w: 1 }, 12: { r: 3, g: 3, v: 4, j: 4, w: 1 }, 13: { r: 3, g: 2, v: 4, j: 5, w: 1 },
                  14: { r: 2, g: 2, v: 5, j: 5, w: 1 }, 15: { r: 2, g: 2, v: 4, j: 6, w: 1 },
@@ -2724,7 +2949,29 @@ function useInvDrink() {                         // bebida: velocidad 85 por 3 s
   floatTexts.push({ x: ball.x, y: ball.y - 26, t: 0, txt: '¡VELOCIDAD!', col: '#7fd8ff' });
   burst(ball.x, ball.y - 8, 12, ['#7fd8ff', '#2e86de', '#ffffff']); drawInv();
 }
+const GIFT_CANES = [3, 4, 5, 10];
+let xmCaneT = 4, xmGiftT = 40;
+function addCanes(n, x, y) {                          // +bastones: se guardan al tiro (aunque salgas de la partida)
+  canes += n; runCanes += n; saveCanes();
+  floatTexts.push({ x, y: y - 14, t: 0, txt: '+' + n + (n === 1 ? ' BASTÓN' : ' BASTONES'), col: '#ff6b6b' });
+}
+function pickXmas(item, x, y) {
+  if (item === 'cane') addCanes(1, x, y);
+  else { addCanes(GIFT_CANES[Math.floor(Math.random() * GIFT_CANES.length)], x, y); burst(x, y - 8, 16, ['#e01b24', '#3bff6b', '#ffd60a', '#ffffff']); }
+  playClick();
+}
+function spawnXmasItem(item) {                        // bastón de caramelo o regalo en un lugar libre del mapa
+  for (let tries = 0; tries < 200; tries++) {
+    const x = A0 + 30 + Math.random() * (A1 - A0 - 60), y = A0 + 30 + Math.random() * (A1 - A0 - 60);
+    if (!canStand(x, y) || hitsVehicle(x, y, 10) || Math.hypot(x - ball.x, y - ball.y) < 40) continue;
+    crates.push({ x, y, open: true, item, t: 0, flash: 0, hp: 1 }); return;
+  }
+}
 function updateCrates(dt) {
+  if (XMAS && !netClient() && !holdSpawn && !over && !storyOn && !paused && !arenaOn && game.style.display === 'block') {   // NAVIDAD: aparecen bastones y regalos
+    xmCaneT -= dt; if (xmCaneT <= 0) { xmCaneT = 5 + Math.random() * 4; if (crates.filter(c => c.item === 'cane').length < 6) spawnXmasItem('cane'); }
+    xmGiftT -= dt; if (xmGiftT <= 0) { xmGiftT = 45 + Math.random() * 30; if (!crates.some(c => c.item === 'gift')) spawnXmasItem('gift'); }
+  }
   if (!holdSpawn && !netClient()) for (let i = pendingCrates.length - 1; i >= 0; i--) { pendingCrates[i] -= dt; if (pendingCrates[i] <= 0) { pendingCrates.splice(i, 1); spawnCrate(); } }
   if (drinkT > 0) { drinkT = Math.max(0, drinkT - dt); if (drinkT === 0) drawInv(); }
   for (let i = crates.length - 1; i >= 0; i--) {
@@ -2733,6 +2980,7 @@ function updateCrates(dt) {
     const meHere = !over && Math.hypot(ball.x - c.x, ball.y - c.y) < 10;
     const mateHere = !meHere && netHost() ? [...NET.mates.values()].find(m => !m.down && Math.hypot(m.x - c.x, m.y - c.y) < 10) : null;
     if (mateHere) { netSend({ t: 'item', item: c.item }, mateHere.id); burst(c.x, c.y - 8, 10, ['#ffffff', '#ffe14d', '#ffd60a']); crates.splice(i, 1); continue; }
+    if (meHere && (c.item === 'cane' || c.item === 'gift')) { pickXmas(c.item, c.x, c.y); crates.splice(i, 1); continue; }
     if (meHere) {          // tocar lo que salió de la caja
       // se guarda en el inventario (abajo, junto a las habilidades)
       if (c.item === 'kit') { invKit++; floatTexts.push({ x: c.x, y: c.y - 14, t: 0, txt: '+1 BOTIQUÍN', col: '#7dff9a' }); }
@@ -2767,7 +3015,18 @@ function drawCrates(cx, cy) {
     } else {                                      // abierta: tablas rotas y el premio flotando
       const by = y - 6 + Math.sin(c.t * 4) * .8;    // en el suelo (ya sin caja)
       g.fillStyle = 'rgba(255,255,200,.25)'; g.beginPath(); g.arc(x, by, 7, 0, 7); g.fill();
-      if (c.item === 'kit') {
+      if (c.item === 'cane') {                     // BASTÓN DE CARAMELO
+        const K = '#000', W2 = '#ffffff', Rd = '#e01b24';
+        P(-2, -12, 6, 3, K); P(2, -10, 3, 3, K); P(-3, -11, 3, 15, K);
+        P(-1, -11, 4, 1, W2); P(2, -10, 1, 2, Rd); P(-2, -10, 1, 13, W2);
+        for (let q = 0; q < 13; q += 3) P(-2, -10 + q, 1, 1, Rd);
+        P(0, -11, 1, 1, Rd); P(3, -9, 1, 1, W2);
+      } else if (c.item === 'gift') {              // REGALO DE NAVIDAD
+        const sh = Math.sin(c.t * 6) > .85 ? 1 : 0;
+        P(-6, -11 - sh, 12, 11, '#000'); P(-5, -10 - sh, 10, 9, '#d62828'); P(-5, -10 - sh, 10, 2, '#ff5a5a');
+        P(-1, -10 - sh, 2, 9, '#ffd60a'); P(-5, -6 - sh, 10, 2, '#ffd60a');
+        P(-4, -14 - sh, 3, 3, '#000'); P(1, -14 - sh, 3, 3, '#000'); P(-3, -13 - sh, 2, 2, '#ffd60a'); P(2, -13 - sh, 2, 2, '#ffd60a');
+      } else if (c.item === 'kit') {
         g.fillStyle = '#000'; g.fillRect(x - 5, by - 4, 10, 8); g.fillStyle = '#f4f6f7'; g.fillRect(x - 4, by - 3, 8, 6);
         g.fillStyle = '#d81e2c'; g.fillRect(x - 1, by - 2, 2, 4); g.fillRect(x - 2.5, by - .5, 5, 1.5);
         g.fillStyle = '#000'; g.fillRect(x - 2, by - 6, 4, 2);
@@ -3362,7 +3621,7 @@ function startChapter2(mp) {
 /* ----- CAPÍTULO 2: DEFENDER LA NAVE -----
    La nave cayó al centro. Los enemigos que todavía no te vieron van a atacarla; si pasan cerca tuyo, te ven y te persiguen.
    Cada golpe a la nave le quita lo mismo que te quitaría a ti. Si llega a 0, pierdes. */
-const C2_SHIP_HP = 50, C2_SEE = 95, C2_SHIP_W = 62, C2_SHIP_RX = 31, C2_SHIP_RY = 11, C2_HIT_CD = 1;   // nave más chica, 50 de vida
+const C2_SHIP_HP = 75, C2_SEE = 95, C2_SHIP_W = 62, C2_SHIP_RX = 31, C2_SHIP_RY = 11, C2_HIT_CD = 1;   // nave más chica, 50 de vida
 var c2Ship = null, shipLost = false;   // (var: se usan desde antes en canStand/restart)
 const enemyDmg = e => e.bjet ? BJ_DMG : e.saw ? SAW_DMG : e.runner ? RUN_DMG : e.mini ? .5 : e.big ? 1.5 : e.boss ? 2 : 1;
 const inShipRing = (x, y, pad) => { const [sx, sy] = shipPos(), dx = (x - sx) / (C2_SHIP_RX + pad), dy = (y - sy) / (C2_SHIP_RY + pad); return dx * dx + dy * dy <= 1; };
@@ -3612,6 +3871,7 @@ function showRewards(win) {
   document.getElementById('rwKills').textContent = '● ' + runCoins;
   document.getElementById('rwTotal').textContent = '+' + total;
   document.getElementById('rwXp').textContent = '+' + runXp + ' XP';
+  document.getElementById('rwCanes').textContent = '+' + runCanes;
   runCoins = 0;
   document.getElementById('rewards').style.display = 'flex';
 }
@@ -4701,6 +4961,12 @@ function updateEnemies(dt) {
       const e = enemies[k];
       if (e.jump) continue;
       if (e.boss ? Math.hypot(b.x - e.x, b.y - (e.y - 20)) < 19 : e.spider ? Math.hypot(b.x - e.x, b.y - (e.y - 17)) < 18 : Math.hypot(b.x - e.x, b.y - (e.y - 8 * scaleOf(e) - (e.fly ? FLY_H : 0))) < e.r + 4) {
+        if (b.fire) {                                 // LANZALLAMAS: atraviesa, daña una vez a cada uno y lo deja quemándose
+          if (b.hits.includes(e)) continue;
+          b.hits.push(e); e.burn = FIRE_BURN; e.burnBy = b.own || null; e.hp -= b.dmg; e.flash = .06;
+          if (e.hp <= 0) { killBy = b.own || null; killEnemy(e, b.vx >= 0 ? 1 : -1); killBy = null; }
+          continue;
+        }
         bullets.splice(i, 1);
         if (b.rocket) rocketBoom(b.x, b.y, b, e);
         e.hp -= b.dmg || 1; e.flash = .1;
@@ -4708,6 +4974,13 @@ function updateEnemies(dt) {
         break;
       }
     }
+  }
+  // LANZALLAMAS: los que se queman pierden vida un rato
+  for (let k = enemies.length - 1; k >= 0; k--) {
+    const e = enemies[k]; if (!(e.burn > 0)) continue;
+    e.burn -= dt; e.hp -= FIRE_BURN_DPS * dt;
+    if (SET.parts && Math.random() < dt * 14) parts.push({ x: e.x + (Math.random() - .5) * 10, y: e.y - 6 - Math.random() * 10, vx: (Math.random() - .5) * 10, vy: -25, c: Math.random() < .5 ? '#ff8a1e' : '#ffd23a', life: .35 });   // se ve quemándose
+    if (e.hp <= 0) { killBy = e.burnBy || null; killEnemy(e, 1); killBy = null; }
   }
   // enemigos contra el jugador
   hurt = Math.max(0, hurt - dt);
@@ -4916,6 +5189,7 @@ function gameOver() {
   document.getElementById('finalScore').textContent = score;
   document.getElementById('overWave').textContent = wave;
   document.getElementById('overCoins').textContent = '● +' + grantCoins(waveBonus(wave)); runCoins = 0;
+  document.getElementById('overCanes').textContent = '+' + runCanes;
   document.getElementById('overXp').textContent = '+' + runXp + ' XP';
   setOverBtn();
   document.getElementById('overMenu').style.display = '';
@@ -4924,6 +5198,8 @@ function gameOver() {
 }
 
 function restart() {
+  miniAmmo = MINI_MAG; miniBurst = null; fireFuel = FIRE_TIME; fireReloading = false;
+  runCanes = 0; xmCaneT = 4; xmGiftT = 40;
   ensureMap(); goldWave = 0; endTok++;
   enemies.forEach(stopSound);
   grenades.length = 0; booms.length = 0; smokes.length = 0; shocks.length = 0; setNade(false); nadeCd = 0; drawNadeCd(); resetSkills();
@@ -5008,9 +5284,11 @@ function loop(now) {
 
   // recarga: la barra pasa a negra al disparar y se llena en 1 segundo
   reload = Math.max(0, reload - dt);
+  if (miniBurst) { if (over || paused || curWeapon() !== 'minigun') miniBurst = null; else { miniBurst.t -= dt; if (miniBurst.t <= 0) { miniShot(miniBurst.a); miniBurst.t = MINI_GAP; if (--miniBurst.n <= 0) miniBurst = null; } } }   // ráfaga de la minigun
   pcAutoFire();
   flash = Math.max(0, flash - dt);
-  ammo.style.width = ((1 - reload / curReload()) * 100) + '%';
+  if (fireReloading && reload <= 0) { fireReloading = false; fireFuel = FIRE_TIME; }
+  ammo.style.width = (curWeapon() === 'lanzallamas' && !fireReloading ? fireFuel / FIRE_TIME * 100 : (1 - reload / curReload()) * 100) + '%';   // lanzallamas: la barra es el combustible
 
   // balas
   for (let i = bullets.length - 1; i >= 0; i--) {
@@ -5119,11 +5397,19 @@ function loop(now) {
   for (const b of netClient() ? bullets.concat(NET.bul) : bullets) {
     const bx = Math.round(b.x - cx), by = Math.round(b.y - cy);
     if (b.rocket) { drawRocket(bx, by, Math.atan2(b.vy, b.vx)); continue; }
+    if (b.fire) {                                     // llama: crece y pasa de amarillo a rojo
+      const k = 1 - Math.max(0, b.life) / FIRE_LIFE, r = 1.5 + k * 3.5;
+      g.fillStyle = 'rgba(255,90,20,' + (.55 * (1 - k * .6)) + ')'; g.beginPath(); g.arc(bx, by, r + 1.2, 0, 7); g.fill();
+      g.fillStyle = k < .5 ? '#ffd23a' : '#ff8a1e'; g.beginPath(); g.arc(bx, by, r * .7, 0, 7); g.fill();
+      if (k < .4) { g.fillStyle = '#fff6c0'; g.beginPath(); g.arc(bx, by, r * .3, 0, 7); g.fill(); }
+      continue;
+    }
     g.fillStyle = 'rgba(255,214,10,.4)'; g.fillRect(bx - 1 - Math.round(b.vx / 110), by - 1 - Math.round(b.vy / 110), 3, 3);
     g.fillStyle = '#c99a00'; g.fillRect(bx - 2, by - 1, 4, 2); g.fillRect(bx - 1, by - 2, 2, 4);
     g.fillStyle = '#ffd60a'; g.fillRect(bx - 1, by - 1, 2, 2);
     g.fillStyle = '#fff'; g.fillRect(bx, by - 1, 1, 1);
   }
+  if (XMAS) drawSnowfall(t);                         // NAVIDAD: nieve cayendo
 
   requestAnimationFrame(loop);
 }
@@ -5811,9 +6097,9 @@ function netSnap() {
     e.slam ? [r1(e.slam.t)] : 0, e.headOrder || 0, e.dash ? 2 : e.aim ? 1 : 0, e.arm ? [r1(e.arm.t), r1(e.arm.tx), r1(e.arm.ty)] : 0]);
   const pl = [[NET.me, r1(ball.x), r1(ball.y), charSel, curSkin(charSel), over ? (NET.dead ? 2 : 1) : 0, lightT > 0 ? 1 : 0, NET.downW || 0, curWeapon()]];
   for (const m of NET.mates.values()) if (!m.gone) pl.push([m.id, r1(m.x), r1(m.y), m.char, m.skin, m.down ? (m.dead ? 2 : 1) : 0, m.lightT > 0 ? 1 : 0, m.downW || 0, m.wp || 'pistola']);
-  const cr = crates.map(c => [r1(c.x), r1(c.y), c.open ? 1 : 0, c.item === 'kit' ? 1 : 0, c.flash > 0 ? 1 : 0, c.gold ? 1 : 0]);
+  const cr = crates.map(c => [r1(c.x), r1(c.y), c.open ? 1 : 0, c.item === 'kit' ? 1 : c.item === 'cane' ? 2 : c.item === 'gift' ? 3 : 0, c.flash > 0 ? 1 : 0, c.gold ? 1 : 0]);
   const idx = new Map(pl.map((p, i) => [p[0], i]));     // balas de todos (para que se vea quién dispara)
-  const bl = bullets.slice(-30).map(b => [r1(b.x), r1(b.y), Math.round(b.vx), Math.round(b.vy), idx.get(b.own || NET.me) ?? 0, b.rocket ? 1 : 0]);
+  const bl = bullets.slice(-30).map(b => [r1(b.x), r1(b.y), Math.round(b.vx), Math.round(b.vy), idx.get(b.own || NET.me) ?? 0, b.rocket ? 1 : b.fire ? 2 : 0]);
   return { t: 'snap', w: wave, k: killed, en, pl, cr, bl, b: waveBreak > 0 ? Math.ceil(waveBreak) : 0, sh: c2Ship ? Math.round(c2Ship.hp * 2) / 2 : -1 };
 }
 /* ----- mensajes ----- */
@@ -5826,7 +6112,7 @@ function netMsg(from, m) {
       if (CHARS.some(c => c.id === m.c)) mt.char = m.c; if (typeof m.s === 'string') mt.skin = m.s; if (WEAPONS.some(x => x.id === m.w)) mt.wp = m.w;
       if (m.d && !mt.down && performance.now() - (mt.revAt || 0) > 2000) { mt.down = true; netCheckOver(); }   // (recién revivido: ignora avisos atrasados)
     } else if (m.t === 'shot') {
-      if ([m.x, m.y, m.vx, m.vy].every(v => typeof v === 'number')) bullets.push({ x: m.x, y: m.y, vx: m.vx, vy: m.vy, life: m.k ? 1.4 : 1, own: from, dmg: m.k ? 6 : m.d === 2 ? 2 : 1, rocket: !!m.k });
+      if ([m.x, m.y, m.vx, m.vy].every(v => typeof v === 'number')) bullets.push(m.f ? { x: m.x, y: m.y, vx: m.vx, vy: m.vy, life: FIRE_LIFE, own: from, dmg: FIRE_DMG, fire: true, hits: [] } : { x: m.x, y: m.y, vx: m.vx, vy: m.vy, life: m.k ? 1.4 : 1, own: from, dmg: m.k ? 6 : m.d === 2 ? 2 : 1, rocket: !!m.k });
     } else if (m.t === 'nade') {
       if (![m.sx, m.sy, m.tx, m.ty].every(v => typeof v === 'number')) return;
       const d = Math.hypot(m.tx - m.sx, m.ty - m.sy);
@@ -5870,6 +6156,7 @@ function netMsg(from, m) {
     score++; drawLives();
   } else if (m.t === 'hit') { hitPlayer(+m.a || 1, true); }
   else if (m.t === 'item') {
+    if (m.item === 'cane' || m.item === 'gift') { pickXmas(m.item, ball.x, ball.y); return; }
     if (m.item === 'kit') { invKit++; floatTexts.push({ x: ball.x, y: ball.y - 26, t: 0, txt: '+1 BOTIQUÍN', col: '#7dff9a' }); }
     else { invDrink++; floatTexts.push({ x: ball.x, y: ball.y - 26, t: 0, txt: '+1 BEBIDA', col: '#7fd8ff' }); }
     playClick(); drawInv();
@@ -5923,9 +6210,9 @@ function netApplySnap(m) {
   const inSnap = new Set((m.pl || []).map(p => p[0]));
   for (const id of [...NET.others.keys()]) if (!inSnap.has(id)) NET.others.delete(id);   // se fue del grupo
   const myIdx = (m.pl || []).findIndex(p => p[0] === NET.me);
-  NET.bul = (m.bl || []).filter(b => b[4] !== myIdx).map(b => ({ x: b[0], y: b[1], vx: b[2], vy: b[3], rocket: !!b[5] }));
+  NET.bul = (m.bl || []).filter(b => b[4] !== myIdx).map(b => ({ x: b[0], y: b[1], vx: b[2], vy: b[3], rocket: b[5] === 1, fire: b[5] === 2, life: FIRE_LIFE }));
   crates.length = 0;
-  for (const c of m.cr || []) crates.push({ x: c[0], y: c[1], open: !!c[2], item: c[3] ? 'kit' : 'drink', flash: c[4] ? .1 : 0, t: performance.now() / 1000, hp: 1, gold: !!c[5] });
+  for (const c of m.cr || []) crates.push({ x: c[0], y: c[1], open: !!c[2], item: ['drink', 'kit', 'cane', 'gift'][c[3]] || 'drink', flash: c[4] ? .1 : 0, t: performance.now() / 1000, hp: 1, gold: !!c[5] });
 }
 // invitado: los enemigos no se simulan, solo se acercan suave a donde dijo el anfitrión
 function netClientEnemies(dt) {
@@ -6347,6 +6634,7 @@ const BIGTV_PRICE = 850;
 const bigTvImg = new Image(); bigTvImg.onload = () => {
   const c = document.createElement('canvas'); c.width = bigTvImg.naturalWidth; c.height = bigTvImg.naturalHeight; c.getContext('2d').drawImage(bigTvImg, 0, 0);
   bigSkins.bigtv_default = c;                      // el TV Grande se dibuja igual que los otros grandes
+  buildBigXmas('bigtv');
   try { if (custScr.style.display === 'flex') buildChars(); } catch (e) {}
 }; bigTvImg.src = BIGTV_SRC;
 function drawPreview(t) {
@@ -6446,6 +6734,7 @@ function buildChars() {
 function buildSkinList() {
   const list = document.getElementById('skinList'); list.innerHTML = '';
   for (const j of skinsOf(pv.char)) {
+    if (j.xmas && !XMAS && !isOwned(j.id)) continue;   // las de navidad: solo en diciembre (o si ya la tienes)
     const equipped = charSel === pv.char && curSkin(pv.char) === j.id;
     const b = document.createElement('button');
     b.className = 'skin-opt' + (equipped ? ' on' : '') + (pv.kind === 'skin' && pv.skin === j.id ? ' sel' : '') + (isOwned(j.id) ? '' : ' locked');
@@ -6453,7 +6742,7 @@ function buildSkinList() {
     const src = charImg(pv.char, j.id);
     if (src) { const x = cv.getContext('2d'); x.imageSmoothingEnabled = false; const k = Math.min(40 / src.width, 52 / src.height), bw = baseW(src) * k, bh = baseH(src) * k; blitChar(x, src, 0, 1, 20 - bw / 2, 52 - bh, bw, bh); }
     const txt = document.createElement('div');
-    const status = equipped ? 'EQUIPADA' : isOwned(j.id) && charOwned(pv.char) ? '<span class="eq">EQUIPAR</span>' : '<span class="price">' + (j.price ? '● ' + j.price + ' MONEDAS' : 'GRATIS') + '</span>';
+    const status = equipped ? 'EQUIPADA' : isOwned(j.id) && charOwned(pv.char) ? '<span class="eq">EQUIPAR</span>' : j.xmas && !isOwned(j.id) ? '<span class="price">TIENDA DE NAVIDAD</span>' : '<span class="price">' + (j.price ? '● ' + j.price + ' MONEDAS' : 'GRATIS') + '</span>';
     txt.innerHTML = j.name + '<br><small>' + status + '</small>';
     b.append(cv, txt);
     b.addEventListener('click', () => { playClick(); pv = { char: pv.char, skin: j.id, kind: 'skin' }; confirmBuy = false; buildSkinList(); drawActions(); });
@@ -6472,6 +6761,7 @@ function drawActions() {
   const isDefault = pv.kind === 'skin' ? item.id === defSkin(pv.char) && pv.char === 'cam' : pv.char === 'cam';
   const btn = (cls, text, fn) => { const b = document.createElement('button'); b.className = cls; b.textContent = text; if (fn) b.addEventListener('click', () => { playClick(); fn(b); }); box.appendChild(b); return b; };
   const refresh = () => { buildChars(); buildSkinList(); drawActions(); };
+  if (!ownedIt && pv.kind === 'skin' && item.xmas && !isOwned(item.id)) { btn('done', T('EN LA TIENDA DE NAVIDAD')); return; }
   if (!ownedIt) {
     const price = pv.kind === 'skin' && charOwned(pv.char) ? item.price : ch.price + (pv.kind === 'skin' ? item.price : 0);
     if (confirmBuy) {
@@ -6577,7 +6867,22 @@ for (const [id, url] of Object.entries(WEAPON_SRC)) { const im = new Image(); im
 const WEAPONS = [{ id: 'pistola', name: 'PISTOLA', reload: RELOAD, img: () => GUN },
   { id: 'rifle', name: 'RIFLE', price: 460, reload: .5, img: () => weaponImgs.rifle },   // como la pistola, pero recarga en 0,5 s (por ahora gratis)
   { id: 'escopeta', name: 'ESCOPETA', price: 580, reload: 1.2, pellets: [0, -.22, .22], dmg: 2, img: () => weaponImgs.escopeta },   // 3 balas: recta, arriba y abajo; recarga 1,2 s (por ahora gratis)
-  { id: 'lanzacohetes', name: 'LANZACOHETES', price: 740, reload: 3, dmg: 6, rocket: true, img: () => weaponImgs.lanzacohetes }];   // misil de 6 de daño, recarga 3 s (por ahora gratis)
+  { id: 'lanzacohetes', name: 'LANZACOHETES', price: 740, reload: 3, dmg: 6, rocket: true, img: () => weaponImgs.lanzacohetes },
+  { id: 'lanzallamas', name: 'LANZALLAMAS', price: 820, reload: .1, fire: true, auto: true, img: () => weaponImgs.lanzallamas },   // llamas cortas que atraviesan y queman (1,5 s)
+  { id: 'minigun', name: 'MINIGUN', price: 950, mini: true, img: () => weaponImgs.minigun }];   // empieza lenta y acelera; caminas más lento mientras disparas
+// dibujos de las armas nuevas (pixel art hecho en el juego)
+function pixelGun(cols, rows, draw) { const cv = document.createElement('canvas'); cv.width = cols * 4; cv.height = rows * 4; const c = cv.getContext('2d'); draw((x, y, w, h, col) => { c.fillStyle = col; c.fillRect(x * 4, y * 4, w * 4, h * 4); }); return cv; }
+weaponImgs.lanzallamas = pixelGun(40, 15, P => {
+  const O = '#0b0c0e';
+  P(5, 7, 13, 8, O); P(6, 8, 11, 6, '#c0392b'); P(6, 8, 11, 1, '#ff6b5e'); P(6, 13, 11, 1, '#7b1f16'); P(8, 9, 2, 3, '#ff8a80');   // tanque rojo
+  P(3, 2, 29, 6, O); P(4, 3, 27, 4, '#6b737b'); P(4, 3, 27, 1, '#aab3bb'); P(4, 6, 27, 1, '#3e444a');                                // cuerpo
+  for (let x = 8; x < 28; x += 4) P(x, 4, 1, 2, '#4c535a');
+  P(20, 7, 4, 7, O); P(21, 7, 2, 6, '#2a2e33');                                                                                         // mango
+  P(31, 3, 7, 4, O); P(31, 4, 6, 2, '#3a3f45');                                                                                         // boquilla
+  P(37, 2, 3, 6, O); P(38, 3, 1, 4, '#2a2e33');
+  P(39, 4, 1, 2, '#4fc3ff');                                                                                                            // llamita piloto
+});
+{ const im = new Image(); im.onload = () => { weaponImgs.minigun = im; }; im.src = 'data:image/png;base64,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'; }   // MINIGUN: imagen que mandó el usuario   // misil de 6 de daño, recarga 3 s (por ahora gratis)
 let weaponSel = 'pistola';
 const weaponOwned = id => { const w = WEAPONS.find(x => x.id === id); return !!w && (!w.price || owned.includes('w_' + id)); };   // las armas compradas se guardan como 'w_rifle', etc.
 try { const w = localStorage.getItem('skibidi_weapon'); if (w && weaponOwned(w)) weaponSel = w; } catch (e) {}
@@ -6840,6 +7145,7 @@ function hudWeapon() {                            // arriba a la derecha: el arm
   else { img.style.display = 'none'; svg.style.display = 'block'; }
 }
 function startGame() {
+  document.getElementById('xmHud').style.display = XMAS && XMAS_TO > Date.now() ? 'block' : 'none';   // contador de Navidad en la partida
   setTimeout(() => { try { frPush(); } catch (e) {} }, 50);
   try { hudWeapon(); } catch (e) {}
   practice = false;
@@ -6907,6 +7213,7 @@ document.getElementById('yesBtn').addEventListener('click', () => {
 });
 document.getElementById('rwMenu').addEventListener('click', () => { if (mpGroup && netOn()) mpToGroup(); else goMenu(); });   // (ya se confirmó antes o la partida terminó: va directo)
 function goMenu() {
+  document.getElementById('xmHud').style.display = 'none';
   endTok++;
   try { c2FlyStop(); } catch (e) {}
   if (arenaOn) { arenaOn = false; arenaTeams = null; AQ.found = null; document.getElementById('arenaCd').style.display = 'none'; }
@@ -7030,17 +7337,14 @@ for (const [id, key, lbl] of [['setSfx', 'sfx', 'sfxVal']]) {
 drawSettings();
 /* ----- versión del juego y avisos de actualización ----- */
 // al subir una versión nueva a GitHub, se cambia este número
-const GAME_VERSION = '1.6';
+const GAME_VERSION = '1.7';
 // lo nuevo de esta versión (sale en el aviso de actualización)
 const NEWS = [
-  ['¡LLEGA EL CAPÍTULO 2!:', 'La nave cae en otro lugar: protégela mientras los científicos la reparan. 20 oleadas, un mapa más destruido y 2 jefes nuevos.'],
-  ['ENEMIGOS NUEVOS:', 'Inodoros con hélice, con jetpack, con brazos de metal y con sierras.'],
-  ['ARMAS:', 'En PERSONALIZAR ahora está ARMAS: Pistola, Rifle, Escopeta y Lanzacohetes.'],
-  ['TV GRANDE:', 'Nuevo personaje con Luz Blanca, Golpe Descendente y Teletransportación.'],
-  ['SKINS NUEVAS:', 'El Camarógrafo Grande tiene las skins Científico y 2.0.'],
-  ['ARENA:', 'Al crear una arena privada eliges 1 VS 1, 2 VS 2 o 3 VS 3.'],
-  ['MULTIJUGADOR:', 'Al terminar una partida todos vuelven al grupo. Si te eliminan, puedes espectar a tus compañeros y los enemigos ya no te persiguen.'],
-  ['OTROS CAMBIOS:', 'Objetos en el suelo en vez de cajas, la granada ahora es un rollo de papel, nuevos mensajes en el chat rápido y 5 s entre oleadas.'],
+  ['¡LLEGA LA NAVIDAD!:', 'Hasta el 26 de diciembre a las 12:00 los mapas de los Capítulos 1 y 2 se llenan de nieve, luces, regalos y muñecos de nieve.'],
+  ['BASTONES DE CARAMELO:', 'Recógelos en el mapa y abre los regalos para ganar 3, 4, 5 o 10 de una vez. También salen en multijugador.'],
+  ['TIENDA DE NAVIDAD:', 'Nuevo botón en el menú con 6 skins navideñas: Santa, Elfo y Reno, para los personajes normales y grandes. Cada una vale 25 bastones. Disponible hasta el 26 de diciembre a las 12:00.'],
+  ['ARMAS NUEVAS:', 'LANZALLAMAS (820 monedas): mantén apretado para lanzar llamas muy cortas que atraviesan y queman a los enemigos; 7 segundos de fuego y 3 de recarga. MINIGUN (950 monedas): con un toque dispara una ráfaga de 5 balas de 2 de daño y recarga 3 segundos.'],
+  ['CAPÍTULO 2:', 'La nave ahora aguanta 75 golpes y las oleadas 8 y 9 tienen menos hélices y jetpacks.'],
 ];
 document.querySelector('.ver').textContent = 'VERSIÓN ' + GAME_VERSION;
 try {
@@ -7059,7 +7363,7 @@ try {
 // AVISO de la 1.6: sale después de cerrar el registro de actualización
 const AVISO_16 = 'No pude hacer un “Admin Abuse” o todo eso porque enserio esta actualización me costo mucho hacerla, y no tuve tiempo. Intentaré hacerlo para la próxima actualización, mientras disfruten de esta actualización…';
 document.getElementById('avisoTxt').textContent = AVISO_16;
-document.getElementById('updOk').addEventListener('click', () => { document.getElementById('updScr').style.display = 'none'; document.getElementById('avisoScr').style.display = 'flex'; });
+document.getElementById('updOk').addEventListener('click', () => { document.getElementById('updScr').style.display = 'none'; });   // (el AVISO de la 1.6 ya no sale)
 document.getElementById('avisoOk').addEventListener('click', () => { document.getElementById('avisoScr').style.display = 'none'; });
 // mientras el juego está abierto: cada minuto revisa si en la página hay una versión más nueva
 if (/^https?:$/.test(location.protocol)) {
@@ -7622,6 +7926,57 @@ function msTick() {
   if (MS && MS.day !== msDay()) { msDraw(); msDot(); }
 }
 let msTimer = 0;
+/* ----- TIENDA DE NAVIDAD (solo en diciembre): las 6 skins navideñas a 50 monedas ----- */
+let canes = 0, runCanes = 0;                          // BASTONES DE CARAMELO (navidad)
+try { canes = Math.max(0, +(localStorage.getItem('skibidi_canes') || 0) || 0); } catch (e) {}
+function saveCanes() { try { localStorage.setItem('skibidi_canes', canes); } catch (e) {} drawCanes(); }
+function drawCanes() { const m = document.getElementById('menuCanes'); if (m) m.textContent = canes; const x = document.getElementById('xmCoins'); if (x) x.textContent = canes; }
+if (XMAS) document.body.classList.add('xm-on');
+drawCanes();
+const XMAS_SHOP = [['cam', 'santa', 'CAMARÓGRAFO SANTA'], ['bigcam', 'bigcam_santa', 'CAMARÓGRAFO GRANDE SANTA'], ['speaker', 'spk_elf', 'PARLANTE ELFO'], ['bigspk', 'bigspk_elf', 'PARLANTE GRANDE ELFO'], ['tv', 'tv_reno', 'TV RENO'], ['bigtv', 'bigtv_reno', 'TV GRANDE RENO']];
+const XMAS_PRICE = 25;                              // se pagan con BASTONES DE CARAMELO
+let xmAsk = null;
+function xmDraw() {
+  document.getElementById('xmCoins').textContent = canes;
+  const grid = document.getElementById('xmGrid'); grid.innerHTML = '';
+  for (const [ch, sk, name] of XMAS_SHOP) {
+    const card = document.createElement('div'); card.className = 'xm-card';
+    const cv = document.createElement('canvas'); cv.width = cv.height = 120; drawBustOn(cv, charImg(ch, sk));
+    const nm = document.createElement('div'); nm.className = 'nm'; nm.textContent = name;
+    const b = document.createElement('button'); b.className = 'fr-b';
+    const mine = owned.includes(sk), equipped = mine && charSel === ch && curSkin(ch) === sk;
+    if (!mine) {
+      if (xmAsk === sk) { b.textContent = '¿COMPRAR? SÍ'; b.classList.add('or'); }
+      else b.innerHTML = '<span class="cane"></span> ' + XMAS_PRICE;
+      b.addEventListener('click', () => {
+        playClick();
+        if (canes < XMAS_PRICE) { b.textContent = 'FALTAN ' + (XMAS_PRICE - canes); b.classList.add('red'); return; }
+        if (xmAsk !== sk) { xmAsk = sk; xmDraw(); return; }
+        canes -= XMAS_PRICE; saveCanes(); owned.push(sk); saveShop(); xmAsk = null; xmDraw();
+      });
+    } else if (!charOwned(ch)) { b.textContent = 'FALTA EL PERSONAJE'; b.classList.add('off'); }
+    else if (equipped) { b.textContent = 'EQUIPADA'; b.classList.add('gray'); }
+    else { b.textContent = 'EQUIPAR'; b.classList.add('blue'); b.addEventListener('click', () => { playClick(); setChar(ch); setSkin(ch, sk); xmDraw(); }); }
+    card.append(cv, nm, b); grid.appendChild(card);
+  }
+}
+if (XMAS) document.getElementById('xmasBtn').style.display = 'block';
+// CONTADOR hasta que termina la Navidad (26 de diciembre, 12:00 de Chile)
+function xmasLeft() {
+  const ms = Math.max(0, XMAS_TO - Date.now()), t = Math.floor(ms / 1000), d = Math.floor(t / 86400), h = Math.floor(t % 86400 / 3600), m = Math.floor(t % 3600 / 60), sc = t % 60, z = n => String(n).padStart(2, '0');
+  return (d > 0 ? d + 'D ' : '') + z(h) + ':' + z(m) + ':' + z(sc);
+}
+function xmasTick() {
+  if (!XMAS) return;
+  const txt = xmasLeft();
+  for (const id of ['xmBtnCd', 'xmShopCd', 'xmHudCd']) { const el = document.getElementById(id); if (el) el.textContent = (id === 'xmBtnCd' ? T('TERMINA EN') + ' ' : '') + txt; }
+  if (XMAS_TO - Date.now() <= 0) {                      // se acabó: se cierra la tienda (el mapa cambia al recargar)
+    document.getElementById('xmasBtn').style.display = 'none'; document.getElementById('xmScr').style.display = 'none'; document.getElementById('xmHud').style.display = 'none';
+  }
+}
+xmasTick(); setInterval(xmasTick, 1000);
+document.getElementById('xmasBtn').addEventListener('click', () => { playClick(); xmAsk = null; document.getElementById('xmScr').style.display = 'flex'; xmDraw(); });
+document.getElementById('xmClose').addEventListener('click', () => { playClick(); document.getElementById('xmScr').style.display = 'none'; });
 document.getElementById('msBtn').addEventListener('click', () => { playClick(); msScr.style.display = 'flex'; msDraw(); clearInterval(msTimer); msTimer = setInterval(msTick, 1000); });
 document.getElementById('msClose').addEventListener('click', () => { msScr.style.display = 'none'; clearInterval(msTimer); });
 setInterval(() => { if (MS && MS.day !== msDay()) msDot(); }, 60000);
