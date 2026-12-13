@@ -115,6 +115,13 @@
     text-shadow: 3px 3px 0 #5a0d0a, 5px 5px 0 #000;
     pointer-events: none;
   }
+  .snow-hud { display: none; position: absolute; right: 0; top: calc(100% + 6px); background: rgba(27,27,47,.85); border: 3px solid #000; padding: 4px 6px; font-size: 11px; color: #9fd8ff; text-shadow: 1px 1px 0 #000, -1px -1px 0 #000; font-family: 'Press Start 2P', monospace; }
+  .santa-hp { position: fixed; top: 12px; left: 50%; transform: translateX(-50%); display: none; flex-direction: column; align-items: center; gap: 6px; pointer-events: none; z-index: 5;
+    font-family: 'Press Start 2P', monospace; font-size: clamp(9px, 2.2vw, 14px); color: #fff; text-shadow: 2px 2px 0 #000; white-space: nowrap; }
+  .santa-hp .bar { width: min(56vw, 340px); height: 14px; background: #2a0b0b; border: 3px solid #000; box-shadow: 0 0 0 2px #f6f7f9, 3px 3px 0 2px #000; }
+  .santa-hp .bar i { display: block; height: 100%; width: 100%; background: linear-gradient(#ff5a4d, #d62828 60%, #9e1414); transition: width .15s; }
+  .santa-hp.hit .bar i { background: #fff; }
+  @media (max-aspect-ratio: 1/1) and (max-width: 600px) { .santa-hp { top: 80px; } }
   .wave.pop { animation: wavePop 1.2s ease-out; }
   @media (max-aspect-ratio: 1/1) and (max-width: 600px) { .wave { top: 80px; } }   /* celular vertical: debajo del botón MENU */
   @keyframes wavePop {
@@ -266,6 +273,14 @@
   .chap:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 #000; }
   .chap.locked { background: #4a5056; color: #9aa3a8; cursor: not-allowed; }
   .chap.locked small { font-size: clamp(7px, 1.8vw, 10px); color: #ffe14d; }
+  .xmas-chap { display: none; background: #b0242a; box-shadow: inset 0 -6px 0 #1e8449, 4px 4px 0 #000; }
+  .xm-on .xmas-chap { display: block; }
+  .mp-chaps:has(.mp-xmas) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .mp-chap.mp-xmas { background: #1f6b3a; color: #fff; border-color: #000; }
+  .mp-chap.mp-xmas small { color: #ffd60a; }
+  .mp-chap.mp-xmas.on { background: #c0392b; }
+  .chap-new { display: none; position: absolute; top: 8px; left: 8px; font-size: clamp(8px, 2vw, 11px); color: #1b1b2f; background: #ffd60a; border: 3px solid #000; padding: 4px 7px; box-shadow: 2px 2px 0 #000; }
+  .xm-on .chap-new { display: block; }
   .chap small.new { font-size: clamp(7px, 1.8vw, 10px); color: #ffe14d; display: block; margin-top: 4px; }
   .waves-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); width: min(560px, 92vw); }
   .wbtn {
@@ -277,6 +292,7 @@
   .wbtn.bossw { background: #c0392b; }
   .wbtn:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 #000; }
   /* --- botones secundarios del menú --- */
+  .made-by { position: absolute; left: 12px; bottom: 10px; font-family: 'Press Start 2P', monospace; font-size: 10px; color: #fff; text-shadow: 2px 2px 0 #000; pointer-events: none; }
   .ver { position: absolute; right: 12px; bottom: 10px; font-family: 'Press Start 2P', monospace; font-size: 10px; color: #fff; text-shadow: 2px 2px 0 #000; pointer-events: none; }
   .menu-btns { display: flex; flex-direction: column; align-items: center; gap: 2.2vh; }
   .sub {
@@ -583,6 +599,43 @@
   .xm-left { font-size: clamp(7px, 1.9vw, 10px); color: #fff; text-align: center; }
   .xm-left b { color: #ffe14d; font-weight: normal; }
   .xm-hud { position: fixed; left: 14px; top: 104px; z-index: 6; display: none; font-family: 'Press Start 2P', monospace; font-size: clamp(7px, 1.7vw, 9px); color: #ffe14d; background: rgba(27,27,47,.85); border: 3px solid #000; padding: 5px 8px; pointer-events: none; }
+  .wskin-row { flex-basis: 100%; width: 100%; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: clamp(7px, 1.8vw, 10px); color: #1b1b2f; margin-bottom: 4px; }
+  .wskin-row .fr-b { padding: 7px 10px; font-size: clamp(7px, 1.8vw, 10px); }
+  .wskin-lock { color: #7a1f1f; }
+  #custGuns.skins-view { flex-direction: column; flex-wrap: nowrap; align-items: stretch; }
+  .skin-opt.gun-skin canvas { width: 64px; height: 40px; image-rendering: pixelated; }
+  .wskin-note { font-size: clamp(6px, 1.6vw, 9px); color: #1b1b2f; opacity: .75; text-align: center; margin-top: 4px; }
+  .adv-btn { position: absolute; top: 186px; right: 80px; min-height: 40px; padding: 0 12px; cursor: pointer; font-family: 'Press Start 2P', monospace; font-size: clamp(8px, 2vw, 11px); color: #fff; background: #1e8449; border: 3px solid #1b1b2f; box-shadow: 3px 3px 0 #000, inset 0 -4px 0 #145a32; text-shadow: 2px 2px 0 #000; display: none; }
+  .adv-btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #000; }
+  .xm-on .adv-btn { display: block; }
+  .adv-box { width: min(620px, 96vw); border-color: #1e8449; max-height: 96vh; overflow-y: auto; }
+  .adv-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 7px; }
+  @media (min-aspect-ratio: 1/1) { .adv-grid { grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 6px; } }
+  .adv-door { position: relative; aspect-ratio: 1; font-family: inherit; cursor: pointer; border: 3px solid #000; box-shadow: 2px 2px 0 #000; color: #fff; text-shadow: 2px 2px 0 #000;
+    font-size: clamp(10px, 3vw, 16px); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 2px; background: #c0392b;
+    background-image: linear-gradient(90deg, transparent 44%, #ffd60a 44%, #ffd60a 56%, transparent 56%), linear-gradient(transparent 44%, #ffd60a 44%, #ffd60a 56%, transparent 56%); }
+  .adv-door:nth-child(even) { background-color: #1e8449; }
+  .adv-door > span { background: rgba(0,0,0,.6); padding: 2px 4px; }
+  .adv-door.open > span { background: none; }
+  .adv-door small { font-size: clamp(5px, 1.4vw, 8px); background: rgba(0,0,0,.55); padding: 2px 3px; line-height: 1.4; }
+  .adv-door.future { filter: grayscale(.7) brightness(.6); cursor: default; }
+  .adv-door.ready { animation: advGlow 1s infinite alternate; }
+  @keyframes advGlow { from { box-shadow: 2px 2px 0 #000, 0 0 0 0 #ffd60a; } to { box-shadow: 2px 2px 0 #000, 0 0 10px 3px #ffd60a; } }
+  .adv-door.open { background: #26263f; background-image: none; cursor: default; color: #ffd60a; }
+  .adv-door.big { grid-column: span 3; aspect-ratio: auto; flex-direction: row; gap: 8px; border-color: #000; background-color: #e0a800;
+    background-image: linear-gradient(transparent 42%, #c0392b 42%, #c0392b 58%, transparent 58%), radial-gradient(circle at 50% 50%, #fff1a8 0, #ffd60a 40%, #d99a00 100%); }
+  .adv-door.big canvas { flex: none; width: clamp(44px, 10vw, 84px); height: auto; image-rendering: pixelated; filter: drop-shadow(2px 2px 0 #000); position: relative; z-index: 1; }
+  .adv-door.big .col { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .adv-door.big .col > span { font-size: 1.35em; background: #c0392b; border: 2px solid #000; padding: 2px 6px; }
+  .adv-door.big .star { position: absolute; top: 2px; left: 4px; font-style: normal; font-size: .8em; animation: advStar 1.6s infinite ease-in-out; }
+  .adv-door.big .star.r { left: auto; right: 4px; animation-delay: .8s; }
+  @keyframes advStar { 0%, 100% { transform: scale(1) rotate(0); } 50% { transform: scale(1.3) rotate(20deg); } }
+  .adv-door.big small { background: #1b1b2f; color: #ffd60a; border: 2px solid #000; }
+  .adv-door.big.ready { animation: advGlowBig 1s infinite alternate; }
+  @keyframes advGlowBig { from { box-shadow: 2px 2px 0 #000, 0 0 4px 1px #fff1a8; } to { box-shadow: 2px 2px 0 #000, 0 0 16px 6px #ffd60a; } }
+  .adv-door.big.open { background: #26263f; background-image: radial-gradient(circle at 50% 50%, rgba(255,214,10,.4), transparent 75%); border-color: #ffd60a; }
+  .adv-door.big.future { filter: saturate(.7) brightness(.8); }
+  .adv-msg { min-height: 1.6em; text-align: center; color: #ffd60a; font-size: clamp(7px, 2vw, 11px); line-height: 1.6; }
   .xm-btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #000; }
   .xm-box { width: min(620px, 96vw); border-color: #e74c3c; }
   .xm-coins { color: #ffd60a; font-size: clamp(10px, 2.6vw, 14px); text-shadow: 2px 2px 0 #000; }
@@ -781,7 +834,7 @@
 <div class="modes" id="playScr">
   <h2>JUGAR</h2>
   <div class="cards">
-    <button class="mode-card solo chap-card" id="playChaps"><canvas id="sceneChaps" width="640" height="180"></canvas><div class="label">CAPÍTULOS</div></button>
+    <button class="mode-card solo chap-card" id="playChaps"><canvas id="sceneChaps" width="640" height="180"></canvas><div class="label">CAPÍTULOS</div><div class="chap-new" id="chapsNew">¡NUEVO!</div></button>
     <button class="mode-card arena-card chap-card" id="playArena"><canvas id="sceneArena" width="640" height="180"></canvas><div class="label">ARENA</div></button>
   </div>
   <button class="back" id="playBack">◀ VOLVER</button>
@@ -812,6 +865,7 @@
     <button class="chap" id="chap1">CAPÍTULO<b>1</b></button>
     <button class="chap" id="chap2">CAPÍTULO<b>2</b><small class="new">¡NUEVO!</small></button>
     <button class="chap locked">CAPÍTULO<b>3</b><small>PRÓXIMAMENTE</small></button>
+    <button class="chap xmas-chap" id="chapX">NAVIDAD<b>🎄</b><small class="new">¡NUEVO!</small></button>
   </div>
   <button class="back" id="chaptersBack">◀ VOLVER</button>
 </div>
@@ -909,6 +963,7 @@
   <div class="pl-card" id="plCard"><div class="pl-name"><span id="plName"></span><span class="lv-badge" id="plLv">1</span></div><div class="pl-bar"><i id="plBar"></i></div></div>
   <div class="coins-bar" style="font-family:'Press Start 2P',monospace"><span class="coin"></span><span id="menuCoins">0</span><span class="cane-box" id="caneBox"><span class="cane"></span><span id="menuCanes">0</span></span></div>
   <button class="xm-btn" id="xmasBtn">🎄 TIENDA DE NAVIDAD<small class="xm-cd" id="xmBtnCd"></small></button>
+  <button class="adv-btn" id="advBtn">📅 CALENDARIO<span class="fr-dot" id="advDot">!</span></button>
   <button class="ms-btn" id="msBtn">MISIONES<span class="fr-dot" id="msDot"></span></button>
   <button class="fr-btn" id="frBtn" aria-label="AMIGOS"><svg viewBox="0 0 38 30" shape-rendering="crispEdges"><circle cx="12" cy="8" r="6" fill="#fff"/><path d="M1 30 V26 A11 10 0 0 1 23 26 V30 Z" fill="#fff"/><circle cx="26" cy="9" r="5.5" fill="#fff" stroke="#1b1b2f" stroke-width="2"/><path d="M15 30 V27 A11 10 0 0 1 37 27 V30 Z" fill="#fff" stroke="#1b1b2f" stroke-width="2"/></svg><span class="fr-dot" id="frDot"></span></button>
   <h1>SKIBIDI<span>SURVIVAL</span></h1>
@@ -918,7 +973,8 @@
     <button class="sub set-btn" id="setBtn">AJUSTES</button>
     <button class="dbg-btn" id="dbgBtn" style="display:none">IR A OLEADA</button>
   </div>
-  <div class="ver">VERSIÓN 1.4</div>
+  <div class="ver">VERSIÓN 1.8</div>
+  <div class="made-by">CREADO POR C GAMES</div>
 </div>
 
 <div class="dmg" id="dmg"></div>
@@ -1000,10 +1056,12 @@
     <rect x="8" y="5" width="1" height="2" fill="#5b6168"/>
   </svg>
   <img class="hud-w" id="hudWeapon" alt="" style="display:none">
+  <div class="snow-hud" id="snowHud"></div>
   <div class="bar"><i id="ammo"></i></div>
 </div>
 
 <div class="wave" id="wave">OLEADA 1</div>
+<div class="santa-hp" id="santaHp"><span>🎅 INODORO SANTA</span><div class="bar"><i id="santaHpFill"></i></div></div>
 <div class="xm-hud" id="xmHud">🎄 <span id="xmHudCd"></span></div>
 <div class="ship-hp" id="shipHp"><span>NAVE</span><div class="bar"><i id="shipHpBar"></i></div><b id="shipHpTxt">75/75</b></div>
 <div class="left" id="left"><img id="leftIcon" alt=""><span>QUEDAN <b id="leftNum">5</b></span></div>
@@ -1036,6 +1094,15 @@
 <div class="upd-scr" id="avisoScr"><div class="upd-box"><div><b style="color:#ff6b5e">AVISO</b></div><p class="aviso-txt" id="avisoTxt"></p><button class="play" id="avisoOk">OK</button></div></div>
 <button class="upd-bar" id="updBar">¡HAY UNA ACTUALIZACIÓN! TOCA AQUÍ PARA RECARGAR</button>
 <!-- misiones diarias -->
+<div class="fr-scr" id="advScr">
+  <div class="fr-box adv-box">
+    <div class="fr-top"><h3>📅 CALENDARIO DE ADVIENTO</h3><span class="xm-coins"><span class="cane"></span> <b id="advCanes">0</b></span></div>
+    <div class="xm-left" id="advInfo">ABRE UNA PUERTA CADA DÍA HASTA EL 25 DE DICIEMBRE</div>
+    <div class="adv-grid" id="advGrid"></div>
+    <div class="adv-msg" id="advMsg"></div>
+    <div class="fr-bottom"><button class="fr-b gray" id="advClose">CERRAR</button></div>
+  </div>
+</div>
 <div class="fr-scr" id="xmScr">
   <div class="fr-box xm-box">
     <div class="fr-top"><h3>🎄 TIENDA DE NAVIDAD</h3><span class="xm-coins"><span class="cane"></span> <b id="xmCoins">0</b></span></div>
@@ -1129,6 +1196,9 @@
 <button class="nade skill-btn" id="beamBtn" aria-label="onda sonora"><canvas width="32" height="32"></canvas><span class="cd" id="beamCd"></span><span class="key"></span></button>
 <button class="nade skill-btn" id="chargeBtn" aria-label="embestida"><canvas width="32" height="32"></canvas><span class="cd" id="chargeCd"></span><span class="key"></span></button>
 <button class="nade skill-btn" id="kickBtn" aria-label="patada poderosa"><canvas width="32" height="32"></canvas><span class="cd" id="kickCd"></span><span class="key"></span></button>
+<button class="nade skill-btn" id="scanBtn" aria-label="escáner rojo"><canvas width="32" height="32"></canvas><span class="cd" id="scanCd"></span><span class="key"></span></button>
+<button class="nade skill-btn" id="boltBtn" aria-label="doble rifle de pernos"><canvas width="32" height="32"></canvas><span class="cd" id="boltCd"></span><span class="key"></span></button>
+<button class="nade skill-btn" id="plungBtn" aria-label="destapacaños con púas"><canvas width="32" height="32"></canvas><span class="cd" id="plungCd"></span><span class="cnt" id="plungCnt" style="display:none">3</span><span class="key"></span></button>
 <button class="nade skill-btn" id="teleBtn" aria-label="teletransportación"><canvas width="32" height="32"></canvas><span class="cd" id="teleCd"></span><span class="key"></span></button>
 <button class="nade skill-btn inv-btn" id="invKitBtn" aria-label="botiquín de la caja"><canvas width="32" height="32"></canvas><span class="cnt" id="invKitCnt">0</span><span class="key"></span></button>
 <button class="nade skill-btn inv-btn" id="invDrinkBtn" aria-label="bebida de velocidad"><canvas width="32" height="32"></canvas><span class="cnt" id="invDrinkCnt">0</span><span class="key"></span></button>
@@ -1196,7 +1266,7 @@ const EN = {
   '¡EL JUEGO SE ACTUALIZÓ!': 'THE GAME WAS UPDATED!', '¡HAY UNA ACTUALIZACIÓN! TOCA AQUÍ PARA RECARGAR': 'UPDATE AVAILABLE! TAP HERE TO RELOAD',
   'Mantén la calma, estamos preparando un equipo que irá por ti. Aguanta un poco.': 'Stay calm, we are getting a team ready to come for you. Hold on a little longer.',
   '¡Bien! Lo hiciste bien, estamos llegando por ti…': 'Great! You did well, we are coming for you…',
-  'NOVEDADES': "WHAT'S NEW", 'TERMINA EN': 'ENDS IN', 'LANZALLAMAS': 'FLAMETHROWER', 'MINIGUN': 'MINIGUN', 'EN LA TIENDA DE NAVIDAD': 'IN THE CHRISTMAS SHOP', '🎄 TIENDA DE NAVIDAD': '🎄 CHRISTMAS SHOP', 'ELFO': 'ELF', 'RENO': 'REINDEER', 'CAJA DE ORO': 'GOLD BOX', '¡CAJA DE ORO!': 'GOLD BOX!', '¡CAJA DE ORO! EL QUE LA ROMPA GANA 500 MONEDAS': 'GOLD BOX! WHOEVER BREAKS IT WINS 500 COINS', 'TERMINÓ LA CAJA DE ORO': 'THE GOLD BOX IS OVER', 'TERMINA EL CAPÍTULO 1': 'FINISH CHAPTER 1', 'VOLVER': 'BACK', 'Hemos rescatado a muchos, volvamos a la base…': "We have rescued many, let's go back to the base…", 'Bueno. Caímos en otro lugar, vamos a reparar la nave, protégela!': 'Well. We landed somewhere else, we are going to repair the ship, protect it!', '¡HAN DESTRUIDO LA NAVE!': 'THEY HAVE DESTROYED THE SHIP!', 'NAVE': 'SHIP', 'Bueno, te hemos salvado, ahora debemos ir a la base porque…': 'Well, we saved you, now we have to get to the base because…', 'EN LA PRÓXIMA ACTUALIZACIÓN': 'IN THE NEXT UPDATE', 'VOLVER AL GRUPO': 'BACK TO GROUP', '↻ VOLVER A JUGAR': '↻ PLAY AGAIN', 'ESPECTAR': 'SPECTATE', 'ESPECTANDO A': 'SPECTATING', 'ESPERANDO QUE TERMINEN…': 'WAITING FOR THEM TO FINISH…', '◀ VOLVER AL GRUPO': '◀ BACK TO GROUP', '¡AQUÍ HAY UN BOTIQUÍN!': 'MEDKIT HERE!', '¡AQUÍ HAY UNA BEBIDA!': 'SPEED DRINK HERE!', 'MAL': 'BAD', 'MODO': 'MODE', 'HAY MUCHOS JUGADORES': 'TOO MANY PLAYERS', 'TV GRANDE': 'BIG TV', '¿COMPRAR': 'BUY', 'POR': 'FOR', '¡LLEGA LA ARENA!:': 'THE ARENA IS HERE!:', 'En JUGAR ahora eliges entre CAPÍTULOS y ARENA. En la Arena peleas EQUIPO ROJO contra EQUIPO AZUL.': 'In PLAY you now choose between CHAPTERS and ARENA. In the Arena it is RED TEAM vs BLUE TEAM.', 'JUEGO RÁPIDO:': 'QUICK PLAY:', 'Elige 1 VS 1, 2 VS 2 o 3 VS 3 y el juego busca jugadores. Cada equipo aparece en su lado del mapa y… 3, 2, 1… ¡YA!': 'Pick 1 VS 1, 2 VS 2 or 3 VS 3 and the game finds players. Each team spawns on its side of the map and… 3, 2, 1… GO!', 'ARENA PRIVADA:': 'PRIVATE ARENA:', 'Crea un grupo con código para jugar con tus amigos (hasta 6) y cámbiate entre el equipo rojo y el azul.': 'Create a group with a code to play with your friends (up to 6) and switch between the red and blue team.', 'LA PELEA:': 'THE FIGHT:', 'Tus balas dañan al otro equipo. Si te eliminan, miras la pantalla de tus compañeros. El equipo que elimina a todos los del otro gana y cada ganador recibe 60 monedas.': 'Your bullets hurt the other team. If you get eliminated, you watch your teammates. The team that eliminates everyone on the other team wins and each winner gets 60 coins.', 'INVITAR AMIGOS:': 'INVITE FRIENDS:', 'Desde tu grupo toca 👥 INVITAR AMIGOS y a tu amigo le llega la invitación. Los amigos que están en una partida salen como JUGANDO.': 'From your group tap 👥 INVITE FRIENDS and your friend gets the invite. Friends in a match show as PLAYING.', 'PERFIL DE AMIGOS:': 'FRIEND PROFILES:', 'En AMIGOS toca a un amigo para ver su nombre, su nivel y los personajes y skins que tiene.': 'In FRIENDS tap a friend to see their name, level and the characters and skins they have.', 'CAJAS:': 'CRATES:', 'Ahora dan botiquín más seguido (75%) y bebida de velocidad el resto (25%).': 'They now give a medkit more often (75%) and a speed drink the rest of the time (25%).', 'CAPÍTULO 2:': 'CHAPTER 2:', 'AVISO:': 'NOTICE:', 'La Actualización 1.5 se ha dividido en 2. O bueno, algunas cosas no se pudieron incluir, pero vendrán en la 1.6, que no tardará tanto.': "Update 1.5 has been split in 2. Well, some things couldn't be included, but they will come in 1.6, which won't take long.", '¡Ya está MUY CERCA!': "It's VERY CLOSE!", 'RIFLE DE ASALTO': 'ASSAULT RIFLE', 'RIFLE': 'RIFLE', 'ESCOPETA': 'SHOTGUN', 'LANZACOHETES': 'ROCKET LAUNCHER', '¡TODAVÍA NO SE PUEDE USAR!': "YOU CAN'T USE IT YET!", 'PISTOLA': 'PISTOL', 'EQUIPADA': 'EQUIPPED', 'PERSONALIZAR': 'CUSTOMIZE', 'ARMAS': 'WEAPONS', 'MUY CERCA': 'VERY CLOSE', 'ELIMINADO · ESPECTANDO A': 'ELIMINATED · SPECTATING', '¡ELIMINADO!': 'ELIMINATED!', '¡EMPATE!': 'DRAW!', '¡GANA EL EQUIPO ROJO!': 'RED TEAM WINS!', '¡GANA EL EQUIPO AZUL!': 'BLUE TEAM WINS!', 'GANASTE': 'YOU WON', 'PERDISTE': 'YOU LOST', 'NADIE GANÓ': 'NOBODY WON', 'MENÚ': 'MENU', 'NIVEL': 'LEVEL', 'NO DESBLOQUEADO': 'NOT UNLOCKED', 'Así estaba la última vez que lo viste conectado.': 'This is how it was the last time you saw them online.', 'Tu amigo tiene que conectarse para ver sus personajes.': 'Your friend has to come online to see their characters.', '¡NUEVO!': 'NEW!', 'Bien, hemos reparado la nave, iremos a rescatar a otros, protege esta zona, volveremos por ti.': 'Good, we have repaired the ship, we will go rescue others, protect this area, we will come back for you.', 'ARENA PRIVADA': 'PRIVATE ARENA', 'MULTIJUGADOR': 'MULTIPLAYER', 'ROJO': 'RED', 'AZUL': 'BLUE', 'FALTA UN EQUIPO': 'A TEAM IS EMPTY', 'Ese grupo está lleno': 'That group is full', 'máximo': 'max', 'Crea un grupo y peleen EQUIPO ROJO contra EQUIPO AZUL (hasta 6 jugadores).': 'Create a group and fight RED TEAM vs BLUE TEAM (up to 6 players).', 'EQUIPO ROJO': 'RED TEAM', 'EQUIPO AZUL': 'BLUE TEAM', 'ENTRANDO A LA ARENA…': 'ENTERING THE ARENA…', '¡YA!': 'GO!', 'SALIR': 'LEAVE', 'No se pudo conectar. Intenta de nuevo.': "Couldn't connect. Try again.", 'Los demás no llegaron. Intenta de nuevo.': "The others didn't arrive. Try again.", 'BUSCANDO JUGADORES': 'LOOKING FOR PLAYERS', 'BUSCANDO': 'SEARCHING', 'FALTAN': 'NEED', 'JUGADORES': 'PLAYERS', '¡PARTIDA ENCONTRADA!': 'MATCH FOUND!', 'EQUIPO 1': 'TEAM 1', 'EQUIPO 2': 'TEAM 2', '(TÚ)': '(YOU)', 'La batalla de la ARENA llega muy pronto.': 'The ARENA battle is coming very soon.', 'CANCELAR': 'CANCEL', 'JUGANDO': 'PLAYING', 'INVITAR': 'INVITE', 'INVITADO ✔': 'INVITED ✔', '👥 INVITAR AMIGOS': '👥 INVITE FRIENDS', 'TE INVITA A SU GRUPO!': 'INVITES YOU TO THEIR GROUP!', 'AHORA NO': 'NOT NOW', 'ARENA': 'ARENA', 'JUEGO RÁPIDO': 'QUICK PLAY', '🔒 PRIVADO': '🔒 PRIVATE', '¡LA ARENA LLEGA MUY PRONTO!': 'THE ARENA IS COMING VERY SOON!', 'JUGAR': 'PLAY', 'CAPÍTULOS': 'CHAPTERS', 'OTROS CAMBIOS:': 'OTHER CHANGES:', 'Salen 3 cajas cada 5 oleadas, la oleada 13 ya no tiene al jefe de muchas cabezas y los nombres pueden tener hasta 16 letras.': '3 crates appear every 5 waves, wave 13 no longer has the many-headed boss and names can be up to 16 letters.', 'HOLA': 'HI', '¡AYUDA!': 'HELP!', '¡REVÍVEME!': 'REVIVE ME!', '¡NECESITO BOTIQUÍN!': 'I NEED A MEDKIT!', '¡VAMOS!': "LET'S GO!", 'SÍGUEME': 'FOLLOW ME',
+  'NOVEDADES': "WHAT'S NEW", 'SKIN DE ARMAS:': 'WEAPON SKIN:', 'DERROTA AL INODORO SANTA': 'DEFEAT SANTA TOILET', 'LA SKIN SE USA EN TODAS TUS ARMAS': 'THE SKIN IS USED ON ALL YOUR WEAPONS', 'ARMAS': 'WEAPONS', 'CADA ARMA TIENE SUS PROPIAS SKINS': 'EACH WEAPON HAS ITS OWN SKINS', 'ABIERTO': 'OPENED', '¡ÁBRELO!': 'OPEN IT!', '¡NAVIDAD!': 'CHRISTMAS!', 'SOLO PISTOLA': 'PISTOL ONLY', '¿COMPRAR LA SKIN': 'BUY THE SKIN', 'BASTONES': 'CANDY CANES', 'O': 'OR', 'SKIN DE ARMAS': 'WEAPON SKIN', '¡BOLAS DE NIEVE!': 'SNOWBALLS!', 'CREADO POR C GAMES': 'MADE BY C GAMES', 'NAVIDAD': 'CHRISTMAS', 'NAVIDAD: DERROTA AL INODORO SANTA': 'CHRISTMAS: DEFEAT SANTA TOILET', '¡INODORO SANTA DERROTADO!': 'SANTA TOILET DEFEATED!', 'TERMINA EN': 'ENDS IN', 'LANZALLAMAS': 'FLAMETHROWER', 'MINIGUN': 'MINIGUN', 'EN LA TIENDA DE NAVIDAD': 'IN THE CHRISTMAS SHOP', '🎄 TIENDA DE NAVIDAD': '🎄 CHRISTMAS SHOP', 'ELFO': 'ELF', 'RENO': 'REINDEER', 'CAJA DE ORO': 'GOLD BOX', '¡CAJA DE ORO!': 'GOLD BOX!', '¡CAJA DE ORO! EL QUE LA ROMPA GANA 500 MONEDAS': 'GOLD BOX! WHOEVER BREAKS IT WINS 500 COINS', 'TERMINÓ LA CAJA DE ORO': 'THE GOLD BOX IS OVER', 'TERMINA EL CAPÍTULO 1': 'FINISH CHAPTER 1', 'VOLVER': 'BACK', 'Hemos rescatado a muchos, volvamos a la base…': "We have rescued many, let's go back to the base…", 'Bueno. Caímos en otro lugar, vamos a reparar la nave, protégela!': 'Well. We landed somewhere else, we are going to repair the ship, protect it!', '¡HAN DESTRUIDO LA NAVE!': 'THEY HAVE DESTROYED THE SHIP!', 'NAVE': 'SHIP', 'Bueno, te hemos salvado, ahora debemos ir a la base porque…': 'Well, we saved you, now we have to get to the base because…', 'EN LA PRÓXIMA ACTUALIZACIÓN': 'IN THE NEXT UPDATE', 'VOLVER AL GRUPO': 'BACK TO GROUP', '↻ VOLVER A JUGAR': '↻ PLAY AGAIN', 'ESPECTAR': 'SPECTATE', 'ESPECTANDO A': 'SPECTATING', 'ESPERANDO QUE TERMINEN…': 'WAITING FOR THEM TO FINISH…', '◀ VOLVER AL GRUPO': '◀ BACK TO GROUP', '¡AQUÍ HAY UN BOTIQUÍN!': 'MEDKIT HERE!', '¡AQUÍ HAY UNA BEBIDA!': 'SPEED DRINK HERE!', 'MAL': 'BAD', 'MODO': 'MODE', 'HAY MUCHOS JUGADORES': 'TOO MANY PLAYERS', 'TV GRANDE': 'BIG TV', '¿COMPRAR': 'BUY', 'POR': 'FOR', '¡LLEGA LA ARENA!:': 'THE ARENA IS HERE!:', 'En JUGAR ahora eliges entre CAPÍTULOS y ARENA. En la Arena peleas EQUIPO ROJO contra EQUIPO AZUL.': 'In PLAY you now choose between CHAPTERS and ARENA. In the Arena it is RED TEAM vs BLUE TEAM.', 'JUEGO RÁPIDO:': 'QUICK PLAY:', 'Elige 1 VS 1, 2 VS 2 o 3 VS 3 y el juego busca jugadores. Cada equipo aparece en su lado del mapa y… 3, 2, 1… ¡YA!': 'Pick 1 VS 1, 2 VS 2 or 3 VS 3 and the game finds players. Each team spawns on its side of the map and… 3, 2, 1… GO!', 'ARENA PRIVADA:': 'PRIVATE ARENA:', 'Crea un grupo con código para jugar con tus amigos (hasta 6) y cámbiate entre el equipo rojo y el azul.': 'Create a group with a code to play with your friends (up to 6) and switch between the red and blue team.', 'LA PELEA:': 'THE FIGHT:', 'Tus balas dañan al otro equipo. Si te eliminan, miras la pantalla de tus compañeros. El equipo que elimina a todos los del otro gana y cada ganador recibe 60 monedas.': 'Your bullets hurt the other team. If you get eliminated, you watch your teammates. The team that eliminates everyone on the other team wins and each winner gets 60 coins.', 'INVITAR AMIGOS:': 'INVITE FRIENDS:', 'Desde tu grupo toca 👥 INVITAR AMIGOS y a tu amigo le llega la invitación. Los amigos que están en una partida salen como JUGANDO.': 'From your group tap 👥 INVITE FRIENDS and your friend gets the invite. Friends in a match show as PLAYING.', 'PERFIL DE AMIGOS:': 'FRIEND PROFILES:', 'En AMIGOS toca a un amigo para ver su nombre, su nivel y los personajes y skins que tiene.': 'In FRIENDS tap a friend to see their name, level and the characters and skins they have.', 'CAJAS:': 'CRATES:', 'Ahora dan botiquín más seguido (75%) y bebida de velocidad el resto (25%).': 'They now give a medkit more often (75%) and a speed drink the rest of the time (25%).', 'CAPÍTULO 2:': 'CHAPTER 2:', 'AVISO:': 'NOTICE:', 'La Actualización 1.5 se ha dividido en 2. O bueno, algunas cosas no se pudieron incluir, pero vendrán en la 1.6, que no tardará tanto.': "Update 1.5 has been split in 2. Well, some things couldn't be included, but they will come in 1.6, which won't take long.", '¡Ya está MUY CERCA!': "It's VERY CLOSE!", 'RIFLE DE ASALTO': 'ASSAULT RIFLE', 'RIFLE': 'RIFLE', 'ESCOPETA': 'SHOTGUN', 'LANZACOHETES': 'ROCKET LAUNCHER', '¡TODAVÍA NO SE PUEDE USAR!': "YOU CAN'T USE IT YET!", 'PISTOLA': 'PISTOL', 'EQUIPADA': 'EQUIPPED', 'PERSONALIZAR': 'CUSTOMIZE', 'ARMAS': 'WEAPONS', 'MUY CERCA': 'VERY CLOSE', 'ELIMINADO · ESPECTANDO A': 'ELIMINATED · SPECTATING', '¡ELIMINADO!': 'ELIMINATED!', '¡EMPATE!': 'DRAW!', '¡GANA EL EQUIPO ROJO!': 'RED TEAM WINS!', '¡GANA EL EQUIPO AZUL!': 'BLUE TEAM WINS!', 'GANASTE': 'YOU WON', 'PERDISTE': 'YOU LOST', 'NADIE GANÓ': 'NOBODY WON', 'MENÚ': 'MENU', 'NIVEL': 'LEVEL', 'NO DESBLOQUEADO': 'NOT UNLOCKED', 'Así estaba la última vez que lo viste conectado.': 'This is how it was the last time you saw them online.', 'Tu amigo tiene que conectarse para ver sus personajes.': 'Your friend has to come online to see their characters.', '¡NUEVO!': 'NEW!', 'Bien, hemos reparado la nave, iremos a rescatar a otros, protege esta zona, volveremos por ti.': 'Good, we have repaired the ship, we will go rescue others, protect this area, we will come back for you.', 'ARENA PRIVADA': 'PRIVATE ARENA', 'MULTIJUGADOR': 'MULTIPLAYER', 'ROJO': 'RED', 'AZUL': 'BLUE', 'FALTA UN EQUIPO': 'A TEAM IS EMPTY', 'Ese grupo está lleno': 'That group is full', 'máximo': 'max', 'Crea un grupo y peleen EQUIPO ROJO contra EQUIPO AZUL (hasta 6 jugadores).': 'Create a group and fight RED TEAM vs BLUE TEAM (up to 6 players).', 'EQUIPO ROJO': 'RED TEAM', 'EQUIPO AZUL': 'BLUE TEAM', 'ENTRANDO A LA ARENA…': 'ENTERING THE ARENA…', '¡YA!': 'GO!', 'SALIR': 'LEAVE', 'No se pudo conectar. Intenta de nuevo.': "Couldn't connect. Try again.", 'Los demás no llegaron. Intenta de nuevo.': "The others didn't arrive. Try again.", 'BUSCANDO JUGADORES': 'LOOKING FOR PLAYERS', 'BUSCANDO': 'SEARCHING', 'FALTAN': 'NEED', 'JUGADORES': 'PLAYERS', '¡PARTIDA ENCONTRADA!': 'MATCH FOUND!', 'EQUIPO 1': 'TEAM 1', 'EQUIPO 2': 'TEAM 2', '(TÚ)': '(YOU)', 'La batalla de la ARENA llega muy pronto.': 'The ARENA battle is coming very soon.', 'CANCELAR': 'CANCEL', 'JUGANDO': 'PLAYING', 'INVITAR': 'INVITE', 'INVITADO ✔': 'INVITED ✔', '👥 INVITAR AMIGOS': '👥 INVITE FRIENDS', 'TE INVITA A SU GRUPO!': 'INVITES YOU TO THEIR GROUP!', 'AHORA NO': 'NOT NOW', 'ARENA': 'ARENA', 'JUEGO RÁPIDO': 'QUICK PLAY', '🔒 PRIVADO': '🔒 PRIVATE', '¡LA ARENA LLEGA MUY PRONTO!': 'THE ARENA IS COMING VERY SOON!', 'JUGAR': 'PLAY', 'CAPÍTULOS': 'CHAPTERS', 'OTROS CAMBIOS:': 'OTHER CHANGES:', 'Salen 3 cajas cada 5 oleadas, la oleada 13 ya no tiene al jefe de muchas cabezas y los nombres pueden tener hasta 16 letras.': '3 crates appear every 5 waves, wave 13 no longer has the many-headed boss and names can be up to 16 letters.', 'HOLA': 'HI', '¡AYUDA!': 'HELP!', '¡REVÍVEME!': 'REVIVE ME!', '¡NECESITO BOTIQUÍN!': 'I NEED A MEDKIT!', '¡VAMOS!': "LET'S GO!", 'SÍGUEME': 'FOLLOW ME',
   '¡CUIDADO, JEFE!': 'WATCH OUT, BOSS!', '¡AQUÍ HAY UNA CAJA!': 'CRATE OVER HERE!', '¡GRACIAS!': 'THANKS!', '¡BIEN HECHO!': 'WELL DONE!', '¿CÓMO ESTÁS?': 'HOW ARE YOU?', 'BIEN': 'GOOD',
   'ME TENGO QUE IR': 'I HAVE TO GO', '¡ADIÓS!': 'BYE!', 'JUGADOR': 'PLAYER',
   'MENSAJES RÁPIDOS:': 'QUICK MESSAGES:', 'En multijugador toca 💬 para mandar mensajes a tu grupo: HOLA, ¡AYUDA!, ¡VAMOS! y más. En computadora, con la tecla T.': 'In multiplayer tap 💬 to send messages to your group: HI, HELP!, LET\'S GO! and more. On computer, with the T key.', 'YAKUZA': 'YAKUZA', 'Yakuza para el Parlante, con chaleco negro y mangas de camisa. Cuesta 180 monedas.': 'Yakuza for the Speaker, with a black vest and shirt sleeves. Costs 180 coins.', '¡NIVEL': 'LEVEL', 'EXPERIENCIA': 'EXPERIENCE', 'EXPERIENCIA:': 'EXPERIENCE:',
@@ -2000,12 +2070,13 @@ function xmasRecolor(base, headFrac, fn, light) {   // light: también la ropa b
   x.putImageData(d, 0, 0);
   return c;
 }
-function xmasHat(base, kind, drop = 0) {           // drop: bajar el gorro (en proporción al ancho de la cabeza)                       // gorro / cuernos sobre la cabeza: el lienzo crece hacia arriba y a los lados
+function xmasHat(base, kind, drop = 0, headOnly = false) {   // headOnly: busca la cabeza (sin la porcelana blanca), para los inodoros           // drop: bajar el gorro (en proporción al ancho de la cabeza)                       // gorro / cuernos sobre la cabeza: el lienzo crece hacia arriba y a los lados
   const W0 = base.width, H0 = base.height, d = base.getContext('2d').getImageData(0, 0, W0, H0).data;
-  let top = -1; for (let y = 0; y < H0 && top < 0; y++) for (let i = 0; i < W0; i++) if (d[(y * W0 + i) * 4 + 3] > 100) { top = y; break; }
+  const isP = k => { if (d[k + 3] <= 100) return false; if (!headOnly) return true; const r = d[k], gg = d[k + 1], b = d[k + 2], l = (r + gg + b) / 3, sa = Math.max(r, gg, b) - Math.min(r, gg, b); return !(l > 110 && sa < 40); };
+  let top = -1; for (let y = 0; y < H0 && top < 0; y++) for (let i = 0; i < W0; i++) if (isP((y * W0 + i) * 4)) { top = y; break; }
   if (top < 0) return base;
   let hx0 = W0, hx1 = -1; const yEnd = Math.min(H0 - 1, top + Math.round((H0 - (base.padT || 0)) * .08));
-  for (let y = top; y <= yEnd; y++) for (let i = 0; i < W0; i++) if (d[(y * W0 + i) * 4 + 3] > 100) { if (i < hx0) hx0 = i; if (i > hx1) hx1 = i; }
+  for (let y = top; y <= yEnd; y++) for (let i = 0; i < W0; i++) if (isP((y * W0 + i) * 4)) { if (i < hx0) hx0 = i; if (i > hx1) hx1 = i; }
   const hw = hx1 - hx0 + 1, PT = Math.round(hw * (kind === 'elf' ? 1.05 : kind === 'reno' ? .75 : .8)), PL = Math.round(hw * .35);
   const c = document.createElement('canvas'); c.width = W0 + PL * 2; c.height = H0 + PT;
   c.padL = (base.padL || 0) + PL; c.padR = (base.padR || 0) + PL; c.padT = (base.padT || 0) + PT;
@@ -2313,6 +2384,7 @@ const CHARS = [
   { id: 'bigcam', name: 'CAMARÓGRAFO GRANDE', price: 680, head: .3, size: 1.45, menu: .7, like: 'cam', hp: 7, speed: .85 },
   { id: 'bigspk', name: 'PARLANTE GRANDE', price: 760, head: .3, size: 1.6, menu: .78, like: 'speaker', hp: 7, speed: .85 },
   { id: 'bigtv', name: 'TV GRANDE', price: 850, head: .3, size: 1.75, menu: .86, like: 'tv', hp: 7, speed: .85 },
+  { id: 'mujer', name: 'MUJER CAMARÓGRAFO', price: 900, head: .36, hp: 5 },   // NUEVA
 ];
 // personajes grandes: imagen pixel art (skin 2.0 del camarógrafo grande: por ahora se ve igual)
 const bigSkins = {};
@@ -2323,23 +2395,36 @@ const BIG_SKIN_SRC = { bigcam_sci: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUg
 for (const [id, url] of Object.entries(BIG_SKIN_SRC)) { const im = new Image(); im.onload = () => { const U = 8, c = document.createElement('canvas'); c.width = im.width * U; c.height = im.height * U; const x = c.getContext('2d'); x.imageSmoothingEnabled = false; x.drawImage(im, 0, 0, c.width, c.height); c.padL = c.padR = (BIG_SKIN_PAD[id] || 0) * U; bigSkins[id] = c; try { if (custScr.style.display === 'flex') { buildChars(); buildSkinList(); } } catch (e) {} }; im.src = url; }
 for (const [id, url] of Object.entries(BIG_SRC)) { const im = new Image(); im.onload = () => { const U = 8, c = document.createElement('canvas'); c.width = im.width * U; c.height = im.height * U; const x = c.getContext('2d'); x.imageSmoothingEnabled = false; x.drawImage(im, 0, 0, c.width, c.height); bigSkins[id + '_default'] = c; buildBigXmas(id); try { if (custScr.style.display === 'flex') buildChars(); } catch (e) {} }; im.src = url; }
 const BIG_SKINS = { bigcam: [{ id: 'bigcam_default', name: 'PREDETERMINADO', price: 0 }, { id: 'bigcam_sci', name: 'CIENTÍFICO', price: 120 }, { id: 'bigcam_v2', name: '2.0', price: 280 }, { id: 'bigcam_santa', name: 'SANTA', price: 25, xmas: true }],
+ mujer: [{ id: 'mujer_default', name: 'PREDETERMINADO', price: 0 }, { id: 'mujer_santa', name: 'SANTA', price: 25, xmas: true }],
  bigspk: [{ id: 'bigspk_default', name: 'PREDETERMINADO', price: 0 }, { id: 'bigspk_elf', name: 'ELFO', price: 25, xmas: true }], bigtv: [{ id: 'bigtv_default', name: 'PREDETERMINADO', price: 0 }, { id: 'bigtv_reno', name: 'RENO', price: 25, xmas: true }] };
+{ // MUJER CAMARÓGRAFO: imagen pixel art que mandó el usuario (sin la cuadrícula de fondo)
+  const im = new Image();
+  im.onload = () => { const U = 8, c = document.createElement('canvas'); c.width = im.width * U; c.height = im.height * U; const x = c.getContext('2d'); x.imageSmoothingEnabled = false; x.drawImage(im, 0, 0, c.width, c.height); bigSkins.mujer_default = c; buildBigXmas('mujer'); try { if (custScr.style.display === 'flex') buildChars(); } catch (e) {} };
+  im.src = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABkAAAAzCAYAAABi3qMzAAAKYElEQVR4XoVYX2xbVxn/nRu3iR27TtiaNIMmsZ20xH8SO+3abAJtDwjtAWljhUemLal4YJOAF8SQOiRSBEg89QkxEh4paFO1B8RYGXQIZXZKxRrfazv+kyadnThru6SJ/yWNfdH3neMbp93gs6xz7/nz/ft933fOueKNC2/A6/Mim87BN+zFUm6J35eWluD1+pDL5jA05EMul4NvaBi5XAZejw9Lt3KYnp42fT45duHCBcHzc1lQH633eHy4dSsHzR/wI5/PIzgaQqFQQCAQxOrqKreFQh7BUAj5wiqCwSDy+dsIBkMorOYRCARApEHj1pofHEWhQOtDWOV5IWjUER4No1D4GGNjYWYwOjqKfF6+E+NIOIyP8x8jTOOFPMJjEVaIqK2tjdtmP80fG6P11I5xq0UiYSzfXsZ4ZBwrK8sIh8NYWVlBRL2PR07h1vISxsdPYZn6wxEsr9zieUSpdIrb8Kjsj0Qicv0Y8VvB+Pg4bNlMlhkmDB3h8BgSiSRee+01U4OAyb//TX3HerBW/AS5W1kWnEwmEQ5HkEgY/J5IJCCiH8ZgJAyEAiGcnXiSeTqdbrRhz+JumsJ6Fvy4L3qrVEFDvc/OzIoRv58ZE2a6HkcoOAYxOzuLgD+AsxNnzS6nk5ltlaqSqWgwP2JJvEcDPty5uwUhpJBSqYq6CbQpwZulMvdHozFhxA2EQiHoug4Ri8UwMTFhOh2daBMma9b/5FOAaeLcO+/iree/DiHa2HGF6/MIBj24c/c+GhZzQVMhhECJhZi4X64gOhcTRjKBYCAILWEYME0TxOZ+qYzvr2zj2PAw+k76kX7zNzh2MoC+E36cu/IuvnR6AguJJTz+WDfapN+kwQLIF+9gs1Ria4gfCfB/eQTxhQWI6FwMyVQCr0y+wj4YPP00Rr/xPP75i5+DvEKdX339J7iTyWAtm8Tt+RhM1A9Eg4CA29kBUpXChQRFo1FhGAZjo1EU+EdkYjXp2i+nIcQDvJJbhdDq+OBX0zCFiXNX3gPQwFjwBLqcDridThCObqcDDocTLqfd4kECKIGp1QKhIIykgfnYdbZf00w8++MLDPXvh3tgmm145vWfAo0G3v7m16ygdnR2MlOn046OTgfW7tzDavFTbJVqLIgEEOiEiU2GWYjDmOiFt/+CuR/9AMPnvo3ekyO4k8pgPbOIr/z6Eq688BzPuamnD1hO1OVwAJrM/s3SNlvAYWwYEPPz1xHXF0A1R48v4Pz58+bA6ac4Zl9866+48uJzgCaT8vb8dYwHvax1uVyFKTQICi0mE3VToFQu8VwOY0NnQWLmzVkEQn4YBiUQtQampqb+X6J/Ls3OvCnIVXFdJiTxE7HYdehx6TLdiCNArjPiCAboXVeJesYcHjrBCUmKZ3JpzMfmxZmzZ0wKV8oRctdmpYL5aFQQH16vGwiG/NAMnTqCzJBbxmhUCvRLyzgXWISwsj2ux7lf02SpJwGx2HWhs0cIizgCgTG2SMSiVLsSCIwEuKj5lYn+ET8SqQT8VIsMA5NTk5YLZ2dnRdAfRJw0ZsvJYlI0jlCAFPwI/pEwEskEe0LMzMzwhkNVOEBht2Dg/Hen2A0P0+lTp/DvGzeUVQT1Z0MXi84JdlUgsl+7DJ0soMSJM+gdHR0W/1qthu7ODmyUZfwTdTsdXAo2yhV0tttgt8skpF2yXK2ivLPL7zMzM4KqsI0EkCVGQrcE9HW7IUyNw3hpbQ2aEOh2ObCxXUGXyynRF7IyOxyd6LR3sHVkl6PTDnuljLsb2wiMkAsXoDVBmpycNO0dh9HX1SXLu6BdosEaNYQNbucRfj7icoGLmmhxliqWvMmZJpx2Bxzt7Zh4+qxJ2GmGnsBoaFQ5ooGGWkzKShEkkxwhQ1Uzge5OF9osOAQrRXNFc3MzAVdHO6+lYLDRxnLm7JOMQ093l9RQAFpDk27hxXuoy8rGzBoQqFugm9IwQf1yPq13OBxw7NQwOTVlagsLC9JEh72lRAANrQGT1JZS5GKzzhxW1tYkV2VnoylAddGGSh5xKGu0YEiVedrqZF5h4+49xeCzafCJvpYByZmAX1m7K8UqPk3SaOvtaLdzhJC+JGBrdw+f3Nv4TAk21NHGO2mTTIhGA8urRcZrZXUdWl3s40NOpohw2Q9bLiFf0nHI6ehoemmfWGmB3FrxgAKmaMPRLjej9XiXm121vzlbDlL7rCqATQAPzCQzeZqJwb4+Bl8BpnKfVtGkBoTWKsISos48KjL2HfGI60FBR/ZTSEuSOaOeVCuT1cJE9h6ULC2SoWkRJw2FNbBcKLae7xh0QYcIIZHidzoyqfVSCMWcRSpaKERbZdOrwsT3xdbokj5uPcE8fLxVwSaz9mE6AB9j0mAN63syYSWJ/WfmIa2l8YbCxnJXpSqPps16JbO9RTKvpVIALBfXWlxJUlvVk16pVuQhT4kFKrUqMyhXKihVHygFH8WJ9RYCX3A7VZlRmD+UfJVq5YBcGy2k+t/cA5qkUQVowWlre5tB2d6qPORVuTErz+HTzdIjbmcdenuPobenD729vfxMxAVROf7id17En/+uw2zU8c4/buDiS9+C/4kR6V5holSt4N7mNnqOHsXR3l71P4aenl6ew5awLpSldDhrhUEJ+eFv/4D2372NB2pQaA9QVzhUKjuwq5IkSeEgKCCkjcqbNCCvAGvFVWW5wEqxiEOHbHC7nGh3HILTcVjxseFIp4tLSIW32mYKCKyvr0NQqrYEjjb3rw9Fcb3IOcGlHMDjXS6UalLvw7ytNM2Tmklhrbkl16x/smbZQrlSLBYxNxcVtgX9Jq5d+0A8++wzlqPo+latqdsWNHy6ucXR1wzv2m5zTBnGbm3gMbcT9+6XsL4uhV27dk3c/Og/0OhiTxeV96++Ly5duqQCZV/LBjR0u12wHZKevfre36x5h2yHDuBAFpMgKi9X37sqFm7G+QODFo/r8PqGcDN+E16vV5rbUsv2GnVe3PwoQCdHmk+krvCoVndVJBKuUk86kXp9Huj6ArQh3zCfHKlNJZtXAmmJzWaD005nsP3EHPINIamuGTBtcLvdqO3uKlfKUk9En0ZSyRTz1RJJHV6vB4mkAY93gCfUavJ6bdPoJkmHB2HdEWle02KIPQjs8U7SXNMkuiJ6iK+RgI0+uiwuLuLE0EluiSq7O9bkJjVR8nmHkErJrxAyJG3odh3BxvbWgXWENfEbHj4BLZ1eZM2Siwk28eLFi+Ly5T8p/9CeUud/k1KLSfgUJnRikGMNdLuc6Dgsz1qXL/9RkCL0lSiVSkIbHPBgMZWGx+NBOpOBZ9BjWUSaUnTRv0nHj/db1wmIB2qsmXySFlmAB+nFRW61dCaNgf4BZDIZ9PcfB78PSGz26nXs7DzquoepUquhtruHuqo1g55BpNNpDAz2I72YhW1wcBDZpRx89GEtm2HJL7/8EifmXn2P/7UWjMrlMqanf8bjtZ06ajtblkxNHZRIgHfQh8xiFt4hDzSyYKC/H4RN//EBvpg+omoLvfrq9z53vKF2kX7yTC6NAc8gstks/guxOxCEzU3p8QAAAABJRU5ErkJggg==';
+}
+function mujerSanta(b) {                             // traje rojo con borde blanco y gorro de Santa sobre la cámara
+  const c = xmasRecolor(b, .36, XC.red);
+  return xmasHat(c, 'santa', .5, true);
+}
 function buildBigXmas(id) {                          // NAVIDAD: skins de los grandes, hechas desde su imagen
   const b = bigSkins[id + '_default']; if (!b) return;
   if (id === 'bigcam') bigSkins.bigcam_santa = xmasHat(xmasRecolor(b, .3, XC.red), 'santa', .3);
   if (id === 'bigspk') bigSkins.bigspk_elf = xmasHat(xmasRecolor(b, .3, XC.green, true), 'elf');
+  if (id === 'mujer') bigSkins.mujer_santa = mujerSanta(b);
   if (id === 'bigtv') bigSkins.bigtv_reno = xmasHat(xmasRecolor(b, .33, XC.brown), 'reno');
 }
 // dónde va el arma (esquina de arriba a la izquierda, respecto a los pies): en los grandes, en su mano
-const HAND = { bigcam: [.84, .77], bigspk: [.86, .78], bigtv: [.68, .755] };
+const GUN_FLIP = { mujer: true };                   // MUJER CAMARÓGRAFO: pistola en la mano izquierda, mirando hacia el otro lado
+const HAND = { mujer: [.1, .735], bigcam: [.84, .77], bigspk: [.86, .78], bigtv: [.68, .755] };
 function gunAt(id) {
   const hf = HAND[id], src = charImg(id, defSkin(id));
   if (!hf || !src) return [5.5, -5.2];
   const h = HH * charSize(id), w = h * aspect(src), hx = -w / 2 + hf[0] * w, hy = -19 - (h - HH) + hf[1] * h;
+  if (GUN_FLIP[id]) return [hx + GW * .25, hy - GH * .6];   // dada vuelta: la empuñadura sigue en la mano
   return [hx - GW * .25, hy - GH * .6];               // la empuñadura queda en la mano
 }
 // vuelve a dibujar el puño encima del arma (así se ve agarrándola)
-const FIST = { bigcam: [.7, .67, 1, .82], bigspk: [.7, .705, 1, .82], bigtv: [.6, .7, .73, .81] };
+const FIST = { mujer: [.02, .69, .19, .79], bigcam: [.7, .67, 1, .82], bigspk: [.7, .705, 1, .82], bigtv: [.6, .7, .73, .81] };
 function drawFist(c, id, src, px, py) {
   const f = FIST[id]; if (!f || !src) return;
   const h = HH * charSize(id), w = h * aspect(src), x0 = px - w / 2, y0 = py - 19 - (h - HH);
@@ -2424,16 +2509,122 @@ const GUN = buildGun(true), GUN_TV = buildGun(false);
 const GW = 11.5, GH = 6.5;                 // tamaño en el mundo
 // ARMAS: cómo se dibuja cada una en la mano (x, y respecto a donde va la pistola; w, h tamaño; mx, my punta del cañón)
 const WEAPON_DRAW = { rifle: { x: -5.6, y: -.6, w: 16.5, h: 7.2, mx: 10.9, my: 1.1 }, escopeta: { x: -6.4, y: -.4, w: 22, h: 6.1, mx: 15.6, my: 1.1 }, lanzacohetes: { x: -7, y: -1.6, w: 21, h: 7.2, mx: 14, my: 1.3 },
-  lanzallamas: { x: -6.5, y: -1.6, w: 20, h: 7.5, mx: 13.5, my: .65 }, minigun: { x: -7, y: -2.6, w: 21, h: 8.74, mx: 14, my: 2.4 } };
-const curWeapon = () => (typeof weaponSel === 'string' ? weaponSel : 'pistola');
-const curReload = () => { const w = typeof WEAPONS !== 'undefined' && WEAPONS.find(x => x.id === curWeapon()); if (w && w.mini) return MINI_RELOAD; if (w && w.fire) return fireReloading ? FIRE_RELOAD : w.reload; return (w && w.reload) || RELOAD; };
+  lanzallamas: { x: -6.5, y: -1.6, w: 20, h: 7.5, mx: 13.5, my: .65 }, nieve: { x: -6, y: -1.8, w: 19, h: 7.6, mx: 13, my: 1.4 }, minigun: { x: -7, y: -2.6, w: 21, h: 8.74, mx: 14, my: 2.4 } };
+let snowT = 0;                                       // NAVIDAD: segundos que te quedan con el lanzador de bolas de nieve
+const SNOW_TIME = 60, SNOW_RELOAD = .4, SNOW_FREEZE = 1.5, SNOW_SPEED = 210;
+const curWeapon = () => snowT > 0 ? 'nieve' : (typeof weaponSel === 'string' ? weaponSel : 'pistola');
+const curReload = () => { if (snowT > 0) return SNOW_RELOAD; const w = typeof WEAPONS !== 'undefined' && WEAPONS.find(x => x.id === curWeapon()); if (w && w.mini) return MINI_RELOAD; if (w && w.fire) return fireReloading ? FIRE_RELOAD : w.reload; return (w && w.reload) || RELOAD; };
 // MINIGUN: empieza lento y acelera mientras disparas; mientras dispara caminas más lento
 const MINI_MAG = 5, MINI_RELOAD = 3, MINI_GAP = .09, MINI_DMG = 2;   // MINIGUN: con un toque dispara una ráfaga de 5 balas y recarga 3 s
 let miniSpin = 0, lastShotT = 0, miniAmmo = MINI_MAG, miniBurst = null;
 // LANZALLAMAS: llamas cortas que atraviesan y queman
 const FIRE_DMG = .5, FIRE_BURN = 1.5, FIRE_BURN_DPS = 1, FIRE_LIFE = .15, FIRE_SPEED = 160, FIRE_TIME = 7, FIRE_RELOAD = 3;   // llamas cortas; 7 s de fuego y 3 s de recarga
 let fireFuel = FIRE_TIME, fireReloading = false;
-function weaponDraw(id) { const d = WEAPON_DRAW[id], im = d && typeof weaponImgs !== 'undefined' && weaponImgs[id]; return im ? Object.assign({ im }, d) : { im: GUN, x: 0, y: 0, w: GW, h: GH, mx: GW + .3, my: GH * .27 }; }
+function weaponDraw(id) { const d = WEAPON_DRAW[id], im = d && typeof weaponImgs !== 'undefined' && weaponImgs[id]; return im ? Object.assign({}, d, { im: wSkinImg(id, im) }) : { im: wSkinImg('pistola', GUN), x: 0, y: 0, w: GW, h: GH, mx: GW + .3, my: GH * .27 }; }
+// SKIN "NAVIDAD" PARA TODAS LAS ARMAS (premio del Inodoro Santa): nieve arriba, lucecitas de colores y una ramita de muérdago
+let wSkin = ''; try { wSkin = localStorage.getItem('skibidi_wskin') || ''; } catch (e) {}
+const wSkinCache = {};
+let pSkin = ''; try { pSkin = localStorage.getItem('skibidi_pskin') || ''; } catch (e) {}   // (viejo) skin de la pistola
+let wSkinMap = null;                                  // CADA ARMA TIENE SU SKIN: { pistola: 'santa', escopeta: 'navidad', ... }
+try { wSkinMap = JSON.parse(localStorage.getItem('skibidi_wskins') || 'null'); } catch (e) {}
+if (!wSkinMap || typeof wSkinMap !== 'object') {      // pasar lo que ya tenías equipado al sistema nuevo
+  wSkinMap = {}; for (const id of ['pistola', 'rifle', 'escopeta', 'lanzacohetes', 'lanzallamas', 'minigun']) if (wSkin) wSkinMap[id] = wSkin;
+  if (pSkin) wSkinMap.pistola = pSkin;
+}
+function wSkinImg(id, im, sk) {
+  if (sk === undefined) sk = wSkinMap[id] || '';
+  if (sk === 'santa' && id !== 'pistola') return im;
+  if ((sk !== 'navidad' && sk !== 'dulce' && sk !== 'santa') || !im || !(im.width > 0)) return im;
+  const key = sk + ':' + id + ':' + im.width;
+  return wSkinCache[key] || (wSkinCache[key] = sk === 'dulce' ? candyWeapon(im) : sk === 'santa' ? santaPistol(im) : xmasWeapon(im));
+}
+function santaPistol(im) {                           // PISTOLA SANTA: traje rojo, cinturón negro con hebilla dorada y piel blanca
+  const W = im.width, H = im.height, c = document.createElement('canvas'); c.width = W; c.height = H;
+  const x = c.getContext('2d'); x.imageSmoothingEnabled = false; x.drawImage(im, 0, 0);
+  const id = x.getImageData(0, 0, W, H), d = id.data;
+  let x0 = W, x1 = 0, y0 = H, y1 = 0;
+  for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) if (d[(j * W + i) * 4 + 3] > 100) { if (i < x0) x0 = i; if (i > x1) x1 = i; if (j < y0) y0 = j; if (j > y1) y1 = j; }
+  const bw = x1 - x0 + 1, bh = y1 - y0 + 1, bA = x0 + bw * .36, bB = x0 + bw * .46, slideY = y0 + bh * .42;
+  for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) {
+    const k = (j * W + i) * 4; if (d[k + 3] < 100) continue;
+    const l = (d[k] + d[k + 1] + d[k + 2]) / 3; if (l < 38) continue;
+    const sh = Math.min(1.2, .6 + l / 255); let col;
+    if (i > x1 - bw * .13 && j < slideY) col = [250, 250, 250];                     // piel blanca en la punta
+    else if (j > y1 - bh * .16) col = [245, 245, 245];                               // piel blanca abajo del mango
+    else if (i >= bA && i < bB && j < slideY) col = (j > y0 + bh * .1 && j < slideY - bh * .08 && i > bA + .5 && i < bB - 1) ? [255, 200, 40] : [30, 30, 30];   // cinturón y hebilla
+    else col = [214, 34, 40];                                                        // rojo Santa
+    d[k] = Math.min(255, col[0] * sh); d[k + 1] = Math.min(255, col[1] * sh); d[k + 2] = Math.min(255, col[2] * sh);
+  }
+  x.putImageData(id, 0, 0); return c;
+}
+function candyWeapon(im) {                           // SKIN "BASTÓN": rayas rojas y blancas de bastón de caramelo (premio del día 25)
+  const W = im.width, H = im.height, c = document.createElement('canvas'); c.width = W; c.height = H;
+  const x = c.getContext('2d'); x.imageSmoothingEnabled = false; x.drawImage(im, 0, 0);
+  const id = x.getImageData(0, 0, W, H), d = id.data, band = Math.max(3, Math.round(W / 10));
+  for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) {
+    const k = (j * W + i) * 4; if (d[k + 3] < 100) continue;
+    const l = (d[k] + d[k + 1] + d[k + 2]) / 3; if (l < 38) continue;          // el borde negro se queda
+    const sh = Math.min(1.15, .55 + l / 255), red = Math.floor((i + j) / band) % 2 === 0;
+    const col = red ? [226, 27, 36] : [255, 255, 255];
+    d[k] = Math.min(255, col[0] * sh); d[k + 1] = Math.min(255, col[1] * sh); d[k + 2] = Math.min(255, col[2] * sh);
+  }
+  x.putImageData(id, 0, 0); return c;
+}
+function xmasWeapon(im) {
+  const W = im.width, H = im.height, c = document.createElement('canvas'); c.width = W; c.height = H;
+  const x = c.getContext('2d'); x.imageSmoothingEnabled = false; x.drawImage(im, 0, 0);
+  const d = x.getImageData(0, 0, W, H).data, A = (i, j) => i >= 0 && j >= 0 && i < W && j < H && d[(j * W + i) * 4 + 3] > 100;
+  const u = Math.max(1, Math.round(Math.min(W / 46, H / 16)));                  // tamaño de un "pixel" del dibujo
+  const top = new Array(W).fill(-1), bot = new Array(W).fill(-1);
+  for (let i = 0; i < W; i++) { for (let j = 0; j < H; j++) if (A(i, j)) { if (top[i] < 0) top[i] = j; bot[i] = j; } }
+  // nieve encima (con algunas gotitas que caen)
+  for (let i = 0; i < W; i += u) {
+    if (top[i] < 0) continue;
+    const t = top[i], th = u * (2 + ((i / u) % 5 === 0 ? 1 : 0));
+    x.fillStyle = '#ffffff'; x.fillRect(i, t, u, th);
+    x.fillStyle = '#cfe3f2'; x.fillRect(i, t + th - u, u, u);
+    if ((i / u) % 7 === 3 && A(i, t + th + u)) { x.fillStyle = '#e8f3fb'; x.fillRect(i, t + th, u, u * 2); }
+  }
+  // guirnalda de luces de colores por el medio del arma
+  const LC = ['#ff3b3b', '#3bff6b', '#ffd60a', '#3bb4ff'];
+  let k = 0;
+  for (let i = u * 3; i < W - u * 3; i += u * 6) {
+    if (top[i] < 0 || bot[i] - top[i] < u * 5) continue;
+    const j = Math.round((top[i] + bot[i]) / 2);
+    x.fillStyle = '#123018'; x.fillRect(i - u * 3, j, u * 6, Math.max(1, Math.round(u / 2)));
+    x.fillStyle = '#000'; x.fillRect(i - u, j - u, u * 3, u * 3);
+    x.fillStyle = LC[k++ % LC.length]; x.fillRect(i, j, u, u);
+  }
+  // muérdago (hojas verdes y bayas rojas) arriba, hacia atrás
+  let hi = -1; for (let i = Math.floor(W * .15); i < W * .45; i++) if (top[i] >= 0) { hi = i; break; }
+  if (hi >= 0) {
+    const t = Math.max(0, top[hi] - u);
+    x.fillStyle = '#0d3b16'; x.fillRect(hi, t, u * 5, u * 2);
+    x.fillStyle = '#23a344'; x.fillRect(hi, t, u * 2, u); x.fillRect(hi + u * 3, t, u * 2, u);
+    x.fillStyle = '#e01b24'; x.fillRect(hi + u * 2, t, u, u); x.fillRect(hi + u * 2, t + u, u, u);
+  }
+  // copos de nieve chiquitos sobre el arma
+  for (let n = 0; n < Math.round(W * H / (u * u * 90)); n++) {
+    const i = Math.floor(((n * 97) % 89) / 89 * W), j = Math.floor(((n * 53) % 61) / 61 * H);
+    if (A(i, j)) { x.fillStyle = 'rgba(255,255,255,.85)'; x.fillRect(i - (i % u), j - (j % u), u, u); }
+  }
+  return c;
+}
+function giveXmasWeaponSkin() {
+  if (!owned.includes('wskin_navidad')) { owned.push('wskin_navidad'); saveShop(); }
+  if (!owned.includes('wskin_santa_pistola')) { owned.push('wskin_santa_pistola'); saveShop(); }   // y la skin especial de la pistola
+  for (const w of WEAPONS) if (!wSkinMap[w.id]) wSkinMap[w.id] = w.id === 'pistola' ? 'santa' : 'navidad';   // se equipan solas en las armas sin skin
+  saveWSkinMap();
+  try { hudWeapon(); } catch (e) {}
+}
+const WSKINS = [{ id: '', name: 'NORMAL' }, { id: 'navidad', name: 'NAVIDAD', own: 'wskin_navidad', how: 'DERROTA AL INODORO SANTA' }, { id: 'dulce', name: 'BASTÓN', own: 'wskin_dulce', how: 'CALENDARIO DE ADVIENTO: DÍA 25' }, { id: 'santa', name: 'SANTA', own: 'wskin_santa_pistola', how: 'DERROTA AL INODORO SANTA', only: 'pistola', nobuy: true }];   // skins de armas (sirven para todas las armas)
+const wSkinOwned = (j, gun) => !j.own || owned.includes(j.own) || (!!gun && owned.includes(j.own + ':' + gun));   // ganada (todas las armas) o comprada para ESA arma
+const WSKIN_PRICE = 15;                              // cada skin de arma también se compra con 25 bastones (durante Navidad)
+let wSkinAsk = null;
+function saveWSkinMap() { try { localStorage.setItem('skibidi_wskins', JSON.stringify(wSkinMap)); } catch (e) {} try { hudWeapon(); } catch (e) {} }
+const wSkinCur = gun => wSkinMap[gun] || '';         // la skin que se ve en esa arma
+function setWSkinFor(gun, v) { if (v) wSkinMap[gun] = v; else delete wSkinMap[gun]; saveWSkinMap(); }
+function buyWSkin(j, gun) { if (j.nobuy || wSkinOwned(j, gun) || canes < WSKIN_PRICE) return false; canes -= WSKIN_PRICE; saveCanes(); owned.push(j.own + ':' + gun); saveShop(); return true; }   // 15 bastones por cada arma
 function drawWeaponAt(ctx, id, x, y) { const d = weaponDraw(id); ctx.drawImage(d.im, x + d.x, y + d.y, d.w, d.h); return d; }
 
 /* ----- disparos ----- */
@@ -2442,7 +2633,7 @@ const MUZ_X = 17, MUZ_Y = -4;   // punta del arma respecto al jugador (el arma s
 // la tele lleva el arma montada al lado derecho de su pantalla (sin mango)
 // el arma de la tele se ve de frente: solo el cañón (el agujero por donde sale la bala)
 const TV_GUN_X = 9.2, TV_GUN_Y = -14.5;
-const muzX = () => charSel === 'tv' ? TV_GUN_X : (WEAPON_DRAW[curWeapon()] ? weaponDraw(curWeapon()).mx : MUZ_X - 5.5) + gunAt(charSel)[0], muzY = () => charSel === 'tv' ? TV_GUN_Y : (WEAPON_DRAW[curWeapon()] ? weaponDraw(curWeapon()).my - 1.75 + 1.2 : MUZ_Y + 5.2) + gunAt(charSel)[1];
+const muzX = () => charSel === 'tv' ? TV_GUN_X : (GUN_FLIP[charSel] ? -1 : 1) * (WEAPON_DRAW[curWeapon()] ? weaponDraw(curWeapon()).mx : MUZ_X - 5.5) + gunAt(charSel)[0], muzY = () => charSel === 'tv' ? TV_GUN_Y : (WEAPON_DRAW[curWeapon()] ? weaponDraw(curWeapon()).my - 1.75 + 1.2 : MUZ_Y + 5.2) + gunAt(charSel)[1];
 let reload = 0, flash = 0;
 const bullets = [];
 const ammo = document.getElementById('ammo');
@@ -2453,12 +2644,25 @@ function miniShot(angle) {                            // una bala de la ráfaga 
   netLocal('shot', { x: r1(gx), y: r1(gy), vx: r1(vx), vy: r1(vy), d: MINI_DMG, k: 0 });
   flash = .06; playShot();
 }
+function snowSound() {
+  if (!actx) return;
+  const t = actx.currentTime, n = actx.createBufferSource(), buf = actx.createBuffer(1, actx.sampleRate * .12, actx.sampleRate), ch = buf.getChannelData(0);
+  for (let i = 0; i < ch.length; i++) ch[i] = (Math.random() * 2 - 1) * (1 - i / ch.length);
+  const f = actx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 1400; const gn = actx.createGain(); gn.gain.value = .18;
+  n.buffer = buf; n.connect(f); f.connect(gn); gn.connect(sfx || actx.destination); n.start(t);
+}
 function shoot(angle) {
   if (reload > 0 || over || paused) return;
   ball.aim = angle;
   const gx = ball.x + muzX(), gy = ball.y + muzY();     // sale desde la punta del arma
   const wp = WEAPONS.find(x => x.id === curWeapon()), spread = (wp && wp.pellets) || [0];   // ESCOPETA: 3 balas en abanico
   lastShotT = performance.now();
+  if (snowT > 0) {                                   // NAVIDAD: bola de nieve (congela)
+    const vx = Math.cos(angle) * SNOW_SPEED, vy = Math.sin(angle) * SNOW_SPEED;
+    bullets.push({ x: gx, y: gy, vx, vy, life: .9, dmg: 1, snow: true });
+    netLocal('shot', { x: r1(gx), y: r1(gy), vx: r1(vx), vy: r1(vy), d: 1, k: 0, n: 1 });
+    reload = SNOW_RELOAD; flash = .05; snowSound(); return;
+  }
   if (wp && wp.mini) { if (!miniBurst) { miniBurst = { n: MINI_MAG, t: 0, a: angle }; reload = MINI_RELOAD; } return; }   // MINIGUN: empieza la ráfaga
   if (wp && wp.fire) {                               // LANZALLAMAS: una llamarada corta
     const a = angle + (Math.random() - .5) * .25, vx = Math.cos(a) * FIRE_SPEED, vy = Math.sin(a) * FIRE_SPEED;
@@ -2482,7 +2686,7 @@ const keys = {};
 const isPc = () => SET.device === 'pc';
 const mouse = { x: 0, y: 0, down: false, has: false };
 const mouseAng = () => Math.atan2(camY + mouse.y / zoom - (ball.y + muzY()), camX + mouse.x / zoom - (ball.x + muzX()));
-const aimingSkill = () => nadeSel || teleSel || bladeUses > 0 || (typeof punchSel !== 'undefined' && (punchSel || stompSel || bigAim));
+const aimingSkill = () => nadeSel || teleSel || bladeUses > 0 || (typeof scanSel !== 'undefined' && (scanSel || boltSel || plungOn)) || (typeof punchSel !== 'undefined' && (punchSel || stompSel || bigAim));
 // botones de habilidades visibles, en orden (1 2 3 / Q E R); el inventario va con F y G
 function skillKeyBtns() { return [...document.querySelectorAll('.abil-bar .nade')].filter(b => !b.classList.contains('inv-btn') && b.style.display !== 'none' && getComputedStyle(b).display !== 'none'); }
 function drawKeyLabels() {
@@ -2557,7 +2761,7 @@ function releasePointer(e, canceled) {
   const quick = now - p.t < 250 && Math.hypot(e.clientX - p.sx, e.clientY - p.sy) < 12;
   if (!quick) return;
   // AJUSTES > CONTROLES: disparar y usar habilidades con 1 o 2 toques
-  const skillAim = (nadeSel || teleSel || bladeUses > 0 || punchSel || stompSel || bigAim) && !over && !paused;
+  const skillAim = (nadeSel || teleSel || bladeUses > 0 || punchSel || stompSel || bigAim || scanSel || boltSel || plungOn) && !over && !paused;
   if (isPc() && e.pointerType === 'mouse' && !skillAim) return;     // computadora: el disparo es con el clic apretado
   const need = isPc() && e.pointerType === 'mouse' ? 1 : skillAim ? SET.skillTaps : SET.shotTaps;
   if (need === 1 || (lastTap && now - lastTap.t < DOUBLE_TAP_MS && Math.hypot(e.clientX - lastTap.x, e.clientY - lastTap.y) < DOUBLE_TAP_PX)) {
@@ -2566,6 +2770,9 @@ function releasePointer(e, canceled) {
     if (nadeSel && !over && !paused) throwGrenade(wx, wy);      // granada seleccionada: cae donde tocaste
     else if (teleSel && !over && !paused) startTeleport(wx, wy); // teletransportación: aparece donde tocaste
     else if (bladeUses > 0 && !over && !paused) bladeStrike(wx, wy);   // cuchilla: golpea donde tocaste
+    else if (scanSel && !over && !paused) scanFire();                  // escáner rojo: dispara a los marcados
+    else if (boltSel && !over && !paused) boltFire(null, false, wx, wy);   // pernos: al enemigo que tocaste
+    else if (plungOn && !over && !paused) plungStrike(wx, wy);   // destapacaños: golpea donde tocaste
     else if (punchSel && !over && !paused) doPunch(wx, wy);            // puñetazo: al enemigo cercano a donde tocaste
     else if (stompSel && !over && !paused) doStomp();                  // pisotón
     else if (bigAim && !over && !paused && !chargeAnim) fireBigAim(wx, wy);   // onda sonora / embestida / patada
@@ -2777,7 +2984,7 @@ function pickSkin(normal) {
 }
 const MINI = .6;                  // los minis miden 60% del normal
 const BIG = 1.4;                  // el grande mide 140% del normal
-const scaleOf = e => e.mini ? MINI : e.big ? BIG : e.boss ? 2 : e.spider ? 2 : e.arms ? ARMS_SC : e.runner ? RUN_SC : e.bjet ? BJ_SC : 1;
+const scaleOf = e => e.santa ? SANTA_SC : e.mini ? MINI : e.big ? BIG : e.boss ? 2 : e.spider ? 2 : e.arms ? ARMS_SC : e.runner ? RUN_SC : e.bjet ? BJ_SC : 1;
 const SAW_SPEED = 64, SAW_HP = 2, SAW_DMG = 3, SAW_X = 11, SAW_R = 4.5, SAW_CD = 1;   // INODORO DE SIERRAS: rápido, 2 de vida, cada sierra quita 3
 const ARMS_SC = 1.2, ARMS_REACH = 34, ARMS_T = .4, ARMS_CD = 1.6;
 const RUN_SC = 2.6, RUN_SPEED = 72, RUN_HP = 12, RUN_DMG = 3, RUN_REACH = 30, RUN_T = .4, RUN_CD = 1.2;   // JEFE DEL CAP. 2 (oleada 10): muy rápido (un poco más que tú), estira un poco el brazo (3 de daño), 12 de vida   // inodoro de brazos: un poco más grande que un normal (el grande es 1.4)
@@ -2809,7 +3016,42 @@ const RUN_SC = 2.6, RUN_SPEED = 72, RUN_HP = 12, RUN_DMG = 3, RUN_REACH = 30, RU
     document.getElementById('leftIcon').src = sil.toDataURL();
   };
   im.src = ENEMY_SRC;
+  im.addEventListener('load', () => { fillHatSkin(SKINS[SKIN_SANTA], 'santa'); fillHatSkin(SKINS[SKIN_ELF], 'elf'); });
 })();
+// NAVIDAD: el inodoro de siempre con gorro de Santa (el jefe) o de elfo (los ayudantes)
+const SKIN_SANTA = SKINS.push({ img: document.createElement('canvas'), hit: document.createElement('canvas'), w: 20, h: 22 }) - 1;
+const SKIN_ELF = SKINS.push({ img: document.createElement('canvas'), hit: document.createElement('canvas'), w: 20, h: 22 }) - 1;
+function toiletColor(base, kind) {                  // NAVIDAD: pinta la porcelana (rojo Santa / verde elfo) y a Santa le pone barba
+  const W = base.width, H = base.height, c = document.createElement('canvas'); c.width = W; c.height = H;
+  const x = c.getContext('2d'); x.drawImage(base, 0, 0);
+  const d = x.getImageData(0, 0, W, H), p = d.data;
+  const por = k => { const r = p[k], gg = p[k + 1], b = p[k + 2], l = (r + gg + b) / 3, sa = Math.max(r, gg, b) - Math.min(r, gg, b); return p[k + 3] > 100 && l > 95 && sa < 40; };
+  let fx0 = W, fx1 = -1, fy0 = H, fy1 = -1;           // la cara: los píxeles con color (piel)
+  for (let y = 0; y < H; y++) for (let i = 0; i < W; i++) { const k = (y * W + i) * 4; if (p[k + 3] > 100 && Math.max(p[k], p[k + 1], p[k + 2]) - Math.min(p[k], p[k + 1], p[k + 2]) >= 45) { if (i < fx0) fx0 = i; if (i > fx1) fx1 = i; if (y < fy0) fy0 = y; if (y > fy1) fy1 = y; } }
+  const fn = kind === 'santa' ? l => [Math.min(255, 45 + l * .85), l * .16, l * .16] : l => [l * .14, Math.min(255, 30 + l * .68), l * .26];   // conserva las sombras
+  for (let y = 0; y < H; y++) for (let i = 0; i < W; i++) {
+    const k = (y * W + i) * 4; if (!por(k)) continue;
+    if (i >= fx0 - 1 && i <= fx1 + 1 && y >= fy0 - 1 && y <= fy1 + 1) continue;   // dientes y ojos se quedan blancos
+    const l = (p[k] + p[k + 1] + p[k + 2]) / 3, col = fn(l); p[k] = col[0]; p[k + 1] = col[1]; p[k + 2] = col[2];
+  }
+  x.putImageData(d, 0, 0);
+  if (kind === 'santa' && fx1 > fx0) {               // barba blanca y esponjosa en la parte de abajo de la cara
+    const fw = fx1 - fx0 + 1, fh = fy1 - fy0 + 1, bx = fx0 + fw * .55, by = fy0 + fh * .72, u = fw * .16;
+    const puffs = [[-2.3, -1, .95], [-2, -.1, 1.05], [-1.5, .8, 1.15], [-.8, 1.6, 1.15], [0, 2.2, 1.05], [.8, 2.5, .95], [1.5, 2.6, .8], [-.9, 2.6, .9], [.1, 3.1, .85], [-1.9, 1.6, .85]];   // solo el lado de atrás y debajo: la boca queda a la vista
+    for (const pass of [0, 1, 2]) for (const [a, b, r] of puffs) {
+      x.beginPath(); x.arc(bx + a * u, by + b * u, r * u + (pass === 0 ? Math.max(1.5, u * .18) : pass === 2 ? -u * .35 : 0), 0, 7);
+      x.fillStyle = pass === 0 ? '#000' : pass === 1 ? '#dfe3ea' : '#ffffff'; x.fill();
+    }
+  }
+  return c;
+}
+function fillHatSkin(sk, kind) {
+  const c = xmasHat(toiletColor(enemyImg, kind), kind, .12, true);
+  sk.img.width = sk.hit.width = c.width; sk.img.height = sk.hit.height = c.height;
+  sk.img.getContext('2d').drawImage(c, 0, 0);
+  const h = sk.hit.getContext('2d'); h.drawImage(c, 0, 0); h.globalCompositeOperation = 'source-atop'; h.fillStyle = 'rgba(255, 25, 15, .7)'; h.fillRect(0, 0, c.width, c.height);
+  sk.w = EW * c.width / enemyImg.width; sk.h = 22 * c.height / enemyImg.height;
+}
 
 const enemies = [], parts = [], corpses = [];
 const MAX_LIVES = 5;               // barra de vida de 5 partes (el camarógrafo grande tiene 7)
@@ -2828,9 +3070,11 @@ const WAVES2 = { 1: { n: 6, m: 3, b: 1 }, 2: { n: 4, r: 3, m: 2, g: 1 }, 3: { r:
                  16: { r: 3, g: 3, v: 5, j: 6, w: 1, z: 2 }, 17: { r: 3, g: 3, v: 4, j: 6, w: 2, z: 2 },   // 16-19: 20 cada una, con INODOROS DE SIERRAS y hasta 3 de brazos
                  18: { r: 3, g: 3, v: 4, j: 5, w: 2, z: 3 }, 19: { r: 3, g: 3, v: 4, j: 4, w: 3, z: 3 },
                  20: { y: 1 } };   // 20: JEFE VOLADOR   // máximo 15: cada oleada cambia enemigos débiles por más peligrosos (el jetpack es el peor)
-const curWaves = () => curChap === 2 ? WAVES2 : WAVES;
+const XCHAP = 9;                                   // capítulo especial NAVIDAD (un solo combate: el Inodoro Santa)
+const WAVESX = { 1: { q: 1 } };
+const curWaves = () => curChap === 2 ? WAVES2 : curChap === XCHAP ? WAVESX : WAVES;
 const lastWave = () => Math.max(...Object.keys(curWaves()).map(Number));   // la última oleada del capítulo
-const waveSize = n => { const w = curWaves()[n]; return w ? (w.n || 0) + (w.m || 0) + (w.b || 0) + (w.r || 0) + (w.k || 0) + (w.g || 0) + (w.p || 0) + (w.v || 0) + (w.j || 0) + (w.w || 0) + (w.x || 0) + (w.z || 0) + (w.y || 0) : 0; };
+const waveSize = n => { const w = curWaves()[n]; return w ? (w.n || 0) + (w.m || 0) + (w.b || 0) + (w.r || 0) + (w.k || 0) + (w.g || 0) + (w.p || 0) + (w.v || 0) + (w.j || 0) + (w.w || 0) + (w.x || 0) + (w.z || 0) + (w.y || 0) + (w.q || 0) : 0; };
 let wavePlan = [];
 function makePlan(n) {     // lista mezclada de tipos en el orden en que van a salir
   const w = curWaves()[n] || {}, list = [];
@@ -2847,6 +3091,7 @@ function makePlan(n) {     // lista mezclada de tipos en el orden en que van a s
   for (let i = 0; i < (w.k || 0); i++) list.push('k');
   for (let i = 0; i < (w.x || 0); i++) list.push('x');
   for (let i = 0; i < (w.y || 0); i++) list.push('y');
+  for (let i = 0; i < (w.q || 0); i++) list.push('q');
   for (let i = list.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [list[i], list[j]] = [list[j], list[i]]; }
   return list;
 }
@@ -2854,6 +3099,7 @@ let wave = 1, spawned = 0, killed = 0;
 const waveEl = document.getElementById('wave'), leftNum = document.getElementById('leftNum');
 function drawWave() {
   try { drawShipHp(); } catch (e) {}
+  const noW = curChap === XCHAP; waveEl.style.visibility = noW ? 'hidden' : ''; document.getElementById('left').style.visibility = noW ? 'hidden' : '';   // NAVIDAD: sin oleadas
   waveEl.textContent = 'OLEADA ' + wave;            // (en la pausa de 7 s sigue diciendo la oleada que terminaste)
   leftNum.textContent = waveBreak > 0 ? 0 : waveSize(wave) - killed;
 }
@@ -2950,12 +3196,17 @@ function useInvDrink() {                         // bebida: velocidad 85 por 3 s
   burst(ball.x, ball.y - 8, 12, ['#7fd8ff', '#2e86de', '#ffffff']); drawInv();
 }
 const GIFT_CANES = [3, 4, 5, 10];
-let xmCaneT = 4, xmGiftT = 40;
+let xmCaneT = 4, xmGiftT = 40, xmSnowT = 25;
 function addCanes(n, x, y) {                          // +bastones: se guardan al tiro (aunque salgas de la partida)
   canes += n; runCanes += n; saveCanes();
   floatTexts.push({ x, y: y - 14, t: 0, txt: '+' + n + (n === 1 ? ' BASTÓN' : ' BASTONES'), col: '#ff6b6b' });
 }
+function drawSnowHud() { const el = document.getElementById('snowHud'); if (!el) return; el.style.display = snowT > 0 ? 'block' : 'none'; el.textContent = '❄ ' + Math.ceil(snowT) + 's'; }
 function pickXmas(item, x, y) {
+  if (item === 'snow') {                             // ¡LANZADOR DE BOLAS DE NIEVE por 1 minuto!
+    snowT = SNOW_TIME; miniBurst = null; reload = 0; hudWeapon(); drawSnowHud();
+    floatTexts.push({ x, y: y - 14, t: 0, txt: T('¡BOLAS DE NIEVE!'), col: '#9fd8ff' }); burst(x, y - 8, 14, ['#ffffff', '#cfefff', '#4aa3df']); playClick(); return;
+  }
   if (item === 'cane') addCanes(1, x, y);
   else { addCanes(GIFT_CANES[Math.floor(Math.random() * GIFT_CANES.length)], x, y); burst(x, y - 8, 16, ['#e01b24', '#3bff6b', '#ffd60a', '#ffffff']); }
   playClick();
@@ -2969,18 +3220,20 @@ function spawnXmasItem(item) {                        // bastón de caramelo o r
 }
 function updateCrates(dt) {
   if (XMAS && !netClient() && !holdSpawn && !over && !storyOn && !paused && !arenaOn && game.style.display === 'block') {   // NAVIDAD: aparecen bastones y regalos
-    xmCaneT -= dt; if (xmCaneT <= 0) { xmCaneT = 5 + Math.random() * 4; if (crates.filter(c => c.item === 'cane').length < 6) spawnXmasItem('cane'); }
+    xmCaneT -= dt; if (xmCaneT <= 0) { xmCaneT = 8 + Math.random() * 4; if (crates.filter(c => c.item === 'cane').length < 4) spawnXmasItem('cane'); }
     xmGiftT -= dt; if (xmGiftT <= 0) { xmGiftT = 45 + Math.random() * 30; if (!crates.some(c => c.item === 'gift')) spawnXmasItem('gift'); }
+    xmSnowT -= dt; if (xmSnowT <= 0) { xmSnowT = 60 + Math.random() * 40; if (!crates.some(c => c.item === 'snow')) spawnXmasItem('snow'); }   // lanzador de bolas de nieve
   }
   if (!holdSpawn && !netClient()) for (let i = pendingCrates.length - 1; i >= 0; i--) { pendingCrates[i] -= dt; if (pendingCrates[i] <= 0) { pendingCrates.splice(i, 1); spawnCrate(); } }
   if (drinkT > 0) { drinkT = Math.max(0, drinkT - dt); if (drinkT === 0) drawInv(); }
+  if (snowT > 0 && !paused) { const was = Math.ceil(snowT); snowT = Math.max(0, snowT - dt); if (Math.ceil(snowT) !== was) drawSnowHud(); if (snowT === 0) { reload = 0; hudWeapon(); } }
   for (let i = crates.length - 1; i >= 0; i--) {
     const c = crates[i]; c.t += dt; c.flash = Math.max(0, c.flash - dt);
     if (!c.open || netClient()) continue;          // en grupo, las cajas las maneja el anfitrión
     const meHere = !over && Math.hypot(ball.x - c.x, ball.y - c.y) < 10;
     const mateHere = !meHere && netHost() ? [...NET.mates.values()].find(m => !m.down && Math.hypot(m.x - c.x, m.y - c.y) < 10) : null;
     if (mateHere) { netSend({ t: 'item', item: c.item }, mateHere.id); burst(c.x, c.y - 8, 10, ['#ffffff', '#ffe14d', '#ffd60a']); crates.splice(i, 1); continue; }
-    if (meHere && (c.item === 'cane' || c.item === 'gift')) { pickXmas(c.item, c.x, c.y); crates.splice(i, 1); continue; }
+    if (meHere && (c.item === 'cane' || c.item === 'gift' || c.item === 'snow')) { pickXmas(c.item, c.x, c.y); crates.splice(i, 1); continue; }
     if (meHere) {          // tocar lo que salió de la caja
       // se guarda en el inventario (abajo, junto a las habilidades)
       if (c.item === 'kit') { invKit++; floatTexts.push({ x: c.x, y: c.y - 14, t: 0, txt: '+1 BOTIQUÍN', col: '#7dff9a' }); }
@@ -3021,6 +3274,11 @@ function drawCrates(cx, cy) {
         P(-1, -11, 4, 1, W2); P(2, -10, 1, 2, Rd); P(-2, -10, 1, 13, W2);
         for (let q = 0; q < 13; q += 3) P(-2, -10 + q, 1, 1, Rd);
         P(0, -11, 1, 1, Rd); P(3, -9, 1, 1, W2);
+      } else if (c.item === 'snow') {              // LANZADOR DE BOLAS DE NIEVE (flota)
+        const im = weaponImgs.nieve, bob = Math.sin(c.t * 4) * 1.2;
+        g.fillStyle = 'rgba(159,216,255,' + (.25 + Math.sin(c.t * 5) * .1) + ')'; g.beginPath(); g.arc(x, y - 7, 11, 0, 7); g.fill();
+        if (im) { g.imageSmoothingEnabled = false; g.drawImage(im, x - 10, Math.round(y - 12 + bob), 19, 7.5); }
+        if (Math.sin(c.t * 7) > .6) { P(7, -17, 1, 3, '#fff'); P(6, -16, 3, 1, '#fff'); }
       } else if (c.item === 'gift') {              // REGALO DE NAVIDAD
         const sh = Math.sin(c.t * 6) > .85 ? 1 : 0;
         P(-6, -11 - sh, 12, 11, '#000'); P(-5, -10 - sh, 10, 9, '#d62828'); P(-5, -10 - sh, 10, 2, '#ff5a5a');
@@ -3090,12 +3348,13 @@ function spawnEnemy() {
     { const rr = { m: 5, b: 9, g: 9, k: 12, p: 13, x: 9 }[wavePlan[spawned]] || 7;      // que aparezca con espacio para su tamaño
       x = Math.max(MIN + rr + 1, Math.min(MAX - rr - 1, x)); y = Math.max(MIN + rr + 1, Math.min(MAX - rr - 1, y));
       if (!enemyFree(x, y, rr)) continue; }
-    const T = wavePlan[spawned], mini = T === 'm', big = T === 'b' || T === 'g', tough = T === 'r' || T === 'g', boss = T === 'k', spider = T === 'p', fly = T === 'v', jet = T === 'j', arms = T === 'w', runner = T === 'x', saw = T === 'z', bjet = T === 'y';   // g = reforzado grande
+    const T = wavePlan[spawned], mini = T === 'm', big = T === 'b' || T === 'g', tough = T === 'r' || T === 'g', boss = T === 'k', spider = T === 'p', fly = T === 'v', jet = T === 'j', arms = T === 'w', runner = T === 'x', saw = T === 'z', bjet = T === 'y', santa = T === 'q';   // g = reforzado grande
     spawned++;
     recentSpawns.push([x, y]); if (recentSpawns.length > 3) recentSpawns.shift();
     // mini: más chico, muere de un disparo y quita media parte de la barra
     // grande: 5 disparos, quita una parte y media de la barra
     // jefe: 10 disparos (cada 2 se le cae una cabeza), quita 2 partes de la barra
+    if (santa) { enemies.push(makeSanta(x, y)); return; }   // NAVIDAD: el Inodoro Santa
     enemies.push({ id: ++enemySeq, x, y, r: mini ? 5 : big ? 9 : boss ? 12 : spider ? 13 : bjet ? 14 : runner ? 12 : arms ? 8 : 7, arms, runner, saw, bjet, bjN: 0, bjT: 1.5, armCd: 1, sawCd: 0, speed: bjet ? 0 : saw ? SAW_SPEED : runner ? RUN_SPEED : spider ? 70 : boss ? 62 : mini || fly ? 58 : arms ? 48 : (26 + Math.random() * 10 + Math.min(20, elapsed / 6)) * (big ? .5 : 1),   // velocidades fijas: araña 70, jefe de cabezas 62, mini 58 (jugador 70)
                    hp: bjet ? BJ_HP : saw ? SAW_HP : runner ? RUN_HP : mini ? 1 : big && tough ? 6 : big ? 5 : tough || arms ? 3 : boss ? 10 : spider ? 12 : 2, spider, jumpCd: 5, mini, big, tough, boss,
                    headOrder: boss ? [0, 1, 2, 3, 4].sort(() => Math.random() - .5) : null, fly, jet, chase: fly || undefined, jcd: 3 + Math.random() * 2,
@@ -3404,16 +3663,17 @@ function wander(e, dt) {
 // monedas por enemigo: 3 normal / reforzado / mini, 5 grande (normal y reforzado), 10 cada jefe
 let runCoins = 0, storyOn = false;
 // monedas por enemigo: 1 normal / mini / reforzado, 3 grande (normal y reforzado), 10 jefes
-const coinsFor = e => e.boss || e.spider || e.runner || e.bjet ? 10 : e.big ? 3 : 1;
+const SANTA_PRIZE = 700;                              // monedas por derrotar al Inodoro Santa (a cada jugador)
+const coinsFor = e => e.santa ? 0 : e.boss || e.spider || e.runner || e.bjet ? 10 : e.big ? 3 : 1;
 let killBy = null;                                 // en grupo: quién eliminó al enemigo (cada uno gana solo por los suyos)
 function killEnemy(e, dir) {
   if (netClient()) return;                         // en grupo, los enemigos los elimina el anfitrión
   const k = enemies.indexOf(e); if (k < 0) return;
   const by = killBy || (NET.exec ? NET.exec.id : NET.me);
-  if (!netOn() || by === NET.me) { runCoins += coinsFor(e); msnEv('kill', (e.mini ? 1 : 0) | (e.big ? 2 : 0) | (e.tough ? 4 : 0)); addXp(xpForKill((e.big ? 2 : 0) | (e.boss ? 8 : 0) | (e.spider ? 16 : 0) | (e.runner ? 256 : 0) | (e.saw ? 512 : 0) | (e.bjet ? 1024 : 0))); }
-  corpses.push({ x: e.x, y: e.y, flip: ball.x < e.x, dir, t: 0, skin: e.skin || 0, mini: !!e.mini, big: !!e.big, tough: !!e.tough, boss: !!e.boss, spider: !!e.spider, fly: !!e.fly, jet: !!e.jet, runner: !!e.runner, saw: !!e.saw, bjet: !!e.bjet });
+  if (!netOn() || by === NET.me) { runCoins += coinsFor(e); msnEv('kill', (e.mini ? 1 : 0) | (e.big ? 2 : 0) | (e.tough ? 4 : 0)); addXp(xpForKill((e.big ? 2 : 0) | (e.boss ? 8 : 0) | (e.spider ? 16 : 0) | (e.runner ? 256 : 0) | (e.saw ? 512 : 0) | (e.bjet ? 1024 : 0) | (e.santa ? 8 : 0))); }
+  corpses.push({ x: e.x, y: e.y, flip: ball.x < e.x, dir, t: 0, skin: e.skin || 0, mini: !!e.mini, big: !!e.big, tough: !!e.tough, boss: !!e.boss, spider: !!e.spider, fly: !!e.fly, jet: !!e.jet, runner: !!e.runner, saw: !!e.saw, bjet: !!e.bjet, santa: !!e.santa });
   stopSound(e);
-  enemies.splice(k, 1); score++; killed++; drawLives(); drawWave();
+  enemies.splice(k, 1); score++; if (!e.elf) killed++; drawLives(); drawWave();
   if (netHost()) netSend({ t: 'kill', id: e.id, x: r1(e.x), y: r1(e.y), dir, f: (e.mini ? 1 : 0) | (e.big ? 2 : 0) | (e.tough ? 4 : 0) | (e.boss ? 8 : 0) | (e.spider ? 16 : 0) | (e.fly ? 32 : 0) | (e.jet ? 64 : 0) | (e.arms ? 128 : 0) | (e.runner ? 256 : 0) | (e.saw ? 512 : 0) | (e.bjet ? 1024 : 0), sk: e.skin || 0, c: coinsFor(e), by });
   if (killed >= waveSize(wave)) { if (wave >= lastWave()) { if (netHost()) netSend({ t: 'win' }); bossEnding(); } else if (curChap === 2 && wave === C2_BOSS_WAVE && c2Ship) { if (netHost()) netSend({ t: 'c2leave' }); c2ShipLeaves(); } else { waveBreak = WAVE_BREAK; drawWave(); } }
 }
@@ -3450,11 +3710,12 @@ function bossSays(msg, done) {
   setTimeout(() => { if (!finished) addEventListener('pointerdown', tap, true); }, 300);
 }
 // al empezar el capítulo 1 (después de la historia): 1.5 s quietos, habla el jefe y la oleada parte al presionar
-function chapterHello(mp) {
+const XMAS_HELLO = '¡Cuidado! El Inodoro Santa está atacando la ciudad con regalos explosivos y sus inodoros elfos. ¡Derrótalo!';
+function chapterHello(mp, msg) {
   paused = true; holdSpawn = true; resetJoy(); lastTap = null;
   for (const id of ['joy', 'menuBtn', 'hint']) document.getElementById(id).style.display = 'none';
   showSkillBtns(false); document.getElementById('nade').style.display = 'none';
-  setTimeout(() => bossSays(BOSS_HELLO, () => {
+  setTimeout(() => bossSays(msg || BOSS_HELLO, () => {
     paused = false;                                   // ya te puedes mover
     document.getElementById('joy').style.display = 'flex'; document.getElementById('menuBtn').style.display = 'block';
     document.getElementById('nade').style.display = 'flex'; showSkillBtns(true);
@@ -3623,7 +3884,7 @@ function startChapter2(mp) {
    Cada golpe a la nave le quita lo mismo que te quitaría a ti. Si llega a 0, pierdes. */
 const C2_SHIP_HP = 75, C2_SEE = 95, C2_SHIP_W = 62, C2_SHIP_RX = 31, C2_SHIP_RY = 11, C2_HIT_CD = 1;   // nave más chica, 50 de vida
 var c2Ship = null, shipLost = false;   // (var: se usan desde antes en canStand/restart)
-const enemyDmg = e => e.bjet ? BJ_DMG : e.saw ? SAW_DMG : e.runner ? RUN_DMG : e.mini ? .5 : e.big ? 1.5 : e.boss ? 2 : 1;
+const enemyDmg = e => e.santa ? 2 : e.bjet ? BJ_DMG : e.saw ? SAW_DMG : e.runner ? RUN_DMG : e.mini ? .5 : e.big ? 1.5 : e.boss ? 2 : 1;
 const inShipRing = (x, y, pad) => { const [sx, sy] = shipPos(), dx = (x - sx) / (C2_SHIP_RX + pad), dy = (y - sy) / (C2_SHIP_RY + pad); return dx * dx + dy * dy <= 1; };
 function shipStepEnemy(e, dt) {
   const [sx, sy] = shipPos();
@@ -3751,6 +4012,7 @@ function bossEnding() {
   if (mpLobbyDuring || coopSpec) { mpFinishMatch(); return; }
   if (storyOn) return;
   msnWaveDone(); msnEv('win'); addXp(50);
+  if (curChap === XCHAP) giveXmasWeaponSkin();       // NAVIDAD: premio por derrotar al Inodoro Santa
   if (curChap === 1 && !practice) { try { localStorage.setItem(C1_DONE_KEY, '1'); } catch (e) {} refreshChap2(); try { if (mpGroup) mpGroup.presence({ c1: 1 }); } catch (e) {} }   // desbloquea el Capítulo 2 (desde la 1.6)
   setTimeout(musicStop, 1500);
   storyOn = true; setNade(false);
@@ -3776,7 +4038,7 @@ function bossEnding() {
     c.clearRect(0, 0, cv.width, cv.height);
     if (src) { const k = Math.min(cv.width / src.width, cv.height / src.height); c.imageSmoothingEnabled = false; c.drawImage(src, (cv.width - src.width * k) / 2, cv.height - src.height * k, src.width * k, src.height * k); }
     document.getElementById('story').style.display = 'block';
-    const msg = T(curChap === 2 ? 'Bien, hemos reparado la nave, iremos a rescatar a otros, protege esta zona, volveremos por ti.' : '¡Bien! Lo hiciste bien, estamos llegando por ti…'), el = document.getElementById('storyText');
+    const msg = T(curChap === XCHAP ? '¡Derrotaste al Inodoro Santa! Salvaste la Navidad. Como premio, todas tus armas tienen la skin NAVIDAD.' : curChap === 2 ? 'Bien, hemos reparado la nave, iremos a rescatar a otros, protege esta zona, volveremos por ti.' : '¡Bien! Lo hiciste bien, estamos llegando por ti…'), el = document.getElementById('storyText');
     el.textContent = ''; let i = 0;
     const type = setInterval(() => {
       el.textContent = msg.slice(0, ++i);
@@ -3865,8 +4127,8 @@ function grantCoins(bonus, win) {
 function showRewards(win) {
   if (!storyOn) return;                              // (si ya saliste de esa partida, no aparece en otra)
   document.getElementById('rwMenu').textContent = mpGroup && netOn() ? T('VOLVER AL GRUPO') : T('MENÚ');
-  const bonus = practice ? 0 : win ? WIN_BONUS : wave <= 1 ? 0 : waveBonus(wave), total = grantCoins(bonus, win);
-  document.getElementById('rwWaveTxt').textContent = win ? (lastWave() === 15 ? 'OLEADA 15 COMPLETADA' : T('OLEADA') + ' ' + lastWave() + ' ' + T('COMPLETADA')) : 'LLEGASTE A LA OLEADA ' + Math.min(wave, lastWave());
+  const bonus = practice ? 0 : win && curChap === XCHAP ? SANTA_PRIZE : win ? WIN_BONUS : wave <= 1 ? 0 : waveBonus(wave), total = grantCoins(bonus, win);
+  document.getElementById('rwWaveTxt').textContent = win && curChap === XCHAP ? T('¡INODORO SANTA DERROTADO!') : win ? (lastWave() === 15 ? 'OLEADA 15 COMPLETADA' : T('OLEADA') + ' ' + lastWave() + ' ' + T('COMPLETADA')) : 'LLEGASTE A LA OLEADA ' + Math.min(wave, lastWave());
   document.getElementById('rwBonus').textContent = '● ' + bonus;
   document.getElementById('rwKills').textContent = '● ' + runCoins;
   document.getElementById('rwTotal').textContent = '+' + total;
@@ -3921,7 +4183,7 @@ function blastEnemy(e, fromX, extra = 0) {
   else if (e.runner) { e.hp -= 3 + extra; e.flash = .15; if (e.hp > 0) return; }  // al corredor le quita 3
   killEnemy(e, e.x >= fromX ? 1 : -1);
 }
-const isBossy = e => e.boss || e.spider || e.runner || e.bjet;          // los jefes: a ellos no les afectan las LUCES de ninguna tele
+const isBossy = e => e.boss || e.spider || e.runner || e.bjet || e.santa;          // los jefes: a ellos no les afectan las LUCES de ninguna tele
 function explode(x, y, stun, lv, src) {
   if (Math.hypot(x - ball.x, y - ball.y) < 140) shakeScreen(stun ? 1.5 : 2.5, .25);
   if (lv === undefined) lv = skillLv('bomba');
@@ -3986,6 +4248,11 @@ SKILLS.bigcam = [
   { id: 'bloqueo', name: 'BLOQUEO', desc: 'Te tapas con los brazos y no recibes daño por 3 s. Te puedes mover, pero más lento. Se recarga en 30 s.' },
   { id: 'pisoton', name: 'PISOTÓN', desc: 'Toca el botón y aparece el área del pisotón. Toca de nuevo para golpear el suelo: hace 3 de daño a los enemigos cercanos. Se recarga en 45 s.' },
 ];
+SKILLS.mujer = [
+  { id: 'escaner', name: 'ESCÁNER ROJO', desc: 'Toca el botón: marca en rojo a los enemigos cercanos. Toca la pantalla (o el botón otra vez) y les dispara solo, a uno tras otro muy rápido: 5 de daño a cada uno. Se recarga en 30 s.' },
+  { id: 'pernos', name: 'DOBLE RIFLE DE PERNOS', desc: 'Toca el botón y toca al enemigo que quieres atacar (se marca). Dispara una ráfaga de 5 dardos de metal desde tus dos antebrazos: 1 de daño cada uno. Se recarga en 20 s.' },
+  { id: 'destapa', name: 'DESTAPACAÑOS CON PÚAS', desc: 'Como la cuchilla: saca un destapacaños con púas. Toca cerca de ti para golpear ahí y hacer 5 de daño. Tienes 3 golpes por partida y no se recargan; toca el botón otra vez para guardarlos y volver a disparar.' },
+];
 SKILLS.bigspk = [
   { id: 'ondasonora', name: 'ONDA SONORA', desc: 'Toca el botón y aparece la línea del ataque. Toca la pantalla (o el botón otra vez) y lanza una onda en línea recta que hace 3 de daño a todos los enemigos que toca. Se recarga en 45 s.' },
   { id: 'embestida', name: 'EMBESTIDA', desc: 'Toca el botón y aparece hacia dónde correrás. Toca la pantalla (o el botón otra vez): corres hacia adelante, chocas a los enemigos, les haces 2 de daño y los empujas. Llega más lejos que la onda. Se recarga en 45 s.' },
@@ -4001,6 +4268,7 @@ const UP_TXT = {                                  // qué mejora cada nivel
   luz: 'DURA 2 S MÁS.', luzblanca: 'DURA 1 S MÁS PRENDIDA.', golpe: 'EL ÁREA DEL GOLPE ES MÁS GRANDE.', cuchilla: '+1 GOLPE.', tele: 'APARECES 1 S ANTES.',
   punio: 'SE RECARGA 5 S MÁS RÁPIDO.', bloqueo: 'BLOQUEAS 1 S MÁS.', pisoton: 'EL ÁREA ES MÁS GRANDE.',
   ondasonora: '+1 DE DAÑO.', embestida: '+1 DE DAÑO.', patada: '+1 DE DAÑO.',
+  escaner: 'MARCA ENEMIGOS MÁS LEJOS.', pernos: '+1 DARDO POR RÁFAGA.', destapa: '+1 GOLPE POR PARTIDA (3, 4 Y 5).',
 };
 let skillLvs = {};
 try { skillLvs = JSON.parse(localStorage.getItem('skibidi_skilllv') || '{}') || {}; } catch (err) { skillLvs = {}; }
@@ -4153,6 +4421,19 @@ function drawLight(cx, cy) {                      // luz azul debajo de los enem
 function drawTvFx(cx, cy) {                       // golpes de cuchilla, cuchilla en la muñeca y destino de la teletransportación
   for (const sl of slashes) {
     const k = sl.t / .25, x = sl.x - cx, y = sl.y - cy;
+    if (sl.pl) {                                     // golpe con los 2 destapacaños: las bolas de pinchos caen donde tocaste
+      g.globalAlpha = Math.min(1, 2 - k * 2);
+      const sx = sl.ox - cx, sy = sl.oy - cy, L = Math.hypot(x - sx, y - sy);
+      for (const side of [-1, 1]) {
+        const hx = sx + side * 4, hy = sy + 2, a = Math.atan2(y - hy + side * 2, x - hx), len = Math.max(4, Math.hypot(x - hx, y - hy) - 3);
+        g.save(); g.translate(hx, hy); g.rotate(a);
+        g.fillStyle = '#000'; g.fillRect(-1, -1.3, len + 1, 2.6); g.fillStyle = '#9a6a35'; g.fillRect(-.2, -.6, len, 1.2); g.fillStyle = '#c48a4a'; g.fillRect(-.2, -.6, len, .5);
+        g.rotate(k * 2); g.imageSmoothingEnabled = false; g.drawImage(SPIKE_BALL, len - 4.5, -4.5 + side * 1.5, 9, 9);
+        g.restore();
+      }
+      g.strokeStyle = 'rgba(92,225,255,' + (1 - k) + ')'; g.lineWidth = 1.2; g.beginPath(); g.arc(x, y, 6 + k * 6, 0, 7); g.stroke();
+      g.globalAlpha = 1; continue;
+    }
     g.strokeStyle = sl.p ? 'rgba(214,120,255,' + (1 - k) + ')' : 'rgba(255,255,255,' + (1 - k) + ')'; g.lineWidth = sl.p ? 2 : 1.6;
     if (sl.p) { g.shadowColor = '#b84dff'; g.shadowBlur = 6; }
     for (const o of [-.5, .5]) { g.beginPath(); g.moveTo(x + Math.cos(sl.a + o + 1.57) * 7, y + Math.sin(sl.a + o + 1.57) * 7); g.lineTo(x - Math.cos(sl.a + o + 1.57) * 7, y - Math.sin(sl.a + o + 1.57) * 7); g.stroke(); }
@@ -4259,6 +4540,24 @@ function drawSkillIcon(cv, id) {                // íconos pixelados de 16x16 (s
   if (id === 'patada') {                         // pierna con zapato pateando
     P(1, 1, 5, 9, '#000'); P(2, 1, 3, 8, '#1b1b1f'); P(3, 8, 10, 6, '#000'); P(4, 9, 8, 4, '#2c2c30'); P(4, 9, 8, 1, '#4a4a52');
     P(13, 7, 2, 2, '#ffd60a'); P(14, 11, 2, 2, '#ffd60a'); P(12, 4, 2, 2, '#ffd60a');
+    return;
+  }
+  if (id === 'escaner') {                        // mira roja de escáner
+    P(2, 2, 12, 12, '#000'); P(3, 3, 10, 10, '#3a0d0d'); P(4, 4, 8, 8, '#000'); P(5, 5, 6, 6, '#5a1414');
+    P(7, 1, 2, 14, '#ff2b1c'); P(1, 7, 14, 2, '#ff2b1c'); P(7, 7, 2, 2, '#ffd0c8');
+    P(3, 3, 2, 1, '#ff2b1c'); P(3, 3, 1, 2, '#ff2b1c'); P(11, 3, 2, 1, '#ff2b1c'); P(12, 3, 1, 2, '#ff2b1c'); P(3, 12, 2, 1, '#ff2b1c'); P(3, 11, 1, 2, '#ff2b1c'); P(11, 12, 2, 1, '#ff2b1c'); P(12, 11, 1, 2, '#ff2b1c');
+    return;
+  }
+  if (id === 'pernos') {                         // dos dardos de metal
+    for (const y of [3, 9]) { P(1, y, 13, 4, '#000'); P(2, y + 1, 9, 2, '#9aa4ab'); P(2, y + 1, 9, 1, '#dfe6ea'); P(11, y + 1, 3, 2, '#5a6066'); P(14, y + 1, 1, 2, '#000'); P(1, y, 2, 1, '#ff2b1c'); P(1, y + 3, 2, 1, '#ff2b1c'); }
+    return;
+  }
+  if (id === 'destapa') {                        // la bola de pinchos
+    c.imageSmoothingEnabled = false; c.drawImage(SPIKE_BALL, 0, 0, cv.width, cv.height); return;
+    P(7, 1, 3, 9, '#000'); P(8, 1, 1, 9, '#b07a3c');
+    P(2, 9, 13, 6, '#000'); P(3, 10, 11, 4, '#c0392b'); P(3, 10, 11, 1, '#e8584a');
+    for (const x of [2, 5, 8, 11, 14]) P(x, 15, 1, 1, '#dfe6ea');
+    P(1, 11, 1, 1, '#dfe6ea'); P(15, 11, 1, 1, '#dfe6ea');
     return;
   }
   if (id === 'tele') {                           // nube de humo negro
@@ -4528,7 +4827,175 @@ function drawSpkBigFx(cx, cy) {
     if (e) { const ex = e.x - cx, ey = e.y - cy - 8, r = 5 + Math.sin(tt * 10); g.strokeStyle = '#ff2b1c'; g.lineWidth = 1.5; g.beginPath(); g.arc(ex, ey, r, 0, 7); g.stroke(); g.beginPath(); g.moveTo(ex - r - 2, ey); g.lineTo(ex + r + 2, ey); g.moveTo(ex, ey - r - 2); g.lineTo(ex, ey + r + 2); g.stroke(); }
   }
 }
+// BOLA DE PINCHOS (pinchos celestes) para el destapacaños de la Mujer Camarógrafo
+const SPIKE_BALL = (() => {
+  const c = document.createElement('canvas'); c.width = c.height = 16; const x = c.getContext('2d'), px = {};
+  const put = (i, j, col) => { px[i + ',' + j] = col; };
+  for (let j = 0; j < 16; j++) for (let i = 0; i < 16; i++) { const d = Math.hypot(i + .5 - 8, j + .5 - 8); if (d <= 3.7) put(i, j, d < 1.6 ? '#3a4a8a' : '#1d2448'); }
+  const C = '#5ce1ff', L = '#c8f6ff';
+  for (const [a, b] of [[7, 1], [8, 1], [7, 2], [8, 2], [6, 3], [7, 3], [8, 3], [9, 3]]) { put(a, b, b === 1 ? L : C); put(a, 15 - b, b === 1 ? L : C); put(b, a, b === 1 ? L : C); put(15 - b, a, b === 1 ? L : C); }
+  for (const [a, b] of [[3, 3], [4, 4], [4, 3], [3, 4]]) { const col = a === 3 && b === 3 ? L : C; put(a, b, col); put(15 - a, b, col); put(a, 15 - b, col); put(15 - a, 15 - b, col); }
+  put(7, 7, '#8fb2ff'); put(8, 8, '#c8f6ff');
+  x.fillStyle = '#000';
+  for (const k in px) { const [i, j] = k.split(',').map(Number); for (const [di, dj] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) if (!px[(i + di) + ',' + (j + dj)]) x.fillRect(i + di, j + dj, 1, 1); }
+  for (const k in px) { const [i, j] = k.split(',').map(Number); x.fillStyle = px[k]; x.fillRect(i, j, 1, 1); }
+  return c;
+})();
+function drawPlunger(c, hx, hy, ang, len, ball) {     // palo de madera desde la mano y la bola de pinchos en la punta
+  c.save(); c.translate(hx, hy); c.rotate(ang);
+  c.fillStyle = '#000'; c.fillRect(-1, -1.3, len + 1, 2.6);
+  c.fillStyle = '#9a6a35'; c.fillRect(-.2, -.6, len, 1.2); c.fillStyle = '#c48a4a'; c.fillRect(-.2, -.6, len, .5);
+  c.imageSmoothingEnabled = false; c.drawImage(SPIKE_BALL, len - ball / 2, -ball / 2, ball, ball);
+  c.restore();
+}
+function drawPlungersHeld(px, py) {                   // los 2 destapacaños, uno en cada mano
+  const src = heroImg(); if (!src) return;
+  const h = HH * charSize(charSel), w = h * aspect(src), top = py - 19 - (h - HH);
+  const t = performance.now() / 1000, sw = Math.sin(t * 5) * .08;
+  drawPlunger(g, px - w / 2 + .1 * w, top + .74 * h, -Math.PI / 2 - .45 + sw, 9, 8);
+  drawPlunger(g, px - w / 2 + .88 * w, top + .74 * h, -Math.PI / 2 + .45 - sw, 9, 8);
+}
+/* ----- MUJER CAMARÓGRAFO: ESCÁNER ROJO, DOBLE RIFLE DE PERNOS y DESTAPACAÑOS CON PÚAS ----- */
+const SCAN_R = 80, SCAN_MAX = 8, SCAN_GAP = .14, SCAN_DMG = 5, SCAN_RELOAD = 30;
+const BOLT_R = 130, BOLT_N = 5, BOLT_GAP = .11, BOLT_RELOAD = 20;
+const PLUNG_USES = 3, PLUNG_DMG = 5, PLUNG_HIT = 11, PLUNG_RELOAD = 30;
+let scanSel = false, scanCd = 0, boltSel = false, boltCd = 0, boltMark = null, plungLeft = PLUNG_USES, plungOn = false, plungCd = 0;   // destapacaños: 3 golpes por partida (4 y 5 con mejoras), sin recarga
+const mwShots = [];                                  // disparos del escáner (rojos) y dardos de metal
+const scanBtn = document.getElementById('scanBtn'), boltBtn = document.getElementById('boltBtn'), plungBtn = document.getElementById('plungBtn');
+drawSkillIcon(scanBtn.querySelector('canvas'), 'escaner'); drawSkillIcon(boltBtn.querySelector('canvas'), 'pernos'); drawSkillIcon(plungBtn.querySelector('canvas'), 'destapa');
+const scanRange = () => SCAN_R + 20 * skillLv('escaner');
+function scanTargets() {                             // enemigos cercanos marcados (los más cercanos primero)
+  const R = scanRange();
+  return enemies.filter(e => !e.jump && Math.hypot(e.x - ball.x, e.y - ball.y) <= R + e.r).sort((a, b) => Math.hypot(a.x - ball.x, a.y - ball.y) - Math.hypot(b.x - ball.x, b.y - ball.y)).slice(0, SCAN_MAX);
+}
+function setScan(on) { scanSel = on; scanBtn.classList.toggle('sel', on); if (on) { setBolt(false); setNade(false); } }
+function setBolt(on) { boltSel = on; boltBtn.classList.toggle('sel', on); if (on) { scanSel = false; scanBtn.classList.remove('sel'); setNade(false); } }
+function mwShoot(list, kind, own) {                  // list: [[enemigo, espera, lado]]
+  for (const [e, d, side] of list) mwShots.push({ x: ball.x + side * 6, y: ball.y - 9, id: e.id, d, kind, own, side, life: 1.2, tr: [] });
+}
+function scanFire(ids, remote) {
+  const tg = ids ? ids.map(id => enemies.find(e => e.id === id)).filter(Boolean) : scanTargets();
+  netLocal('mscan', { ids: tg.map(e => e.id) });
+  mwShoot(tg.map((e, i) => [e, i * SCAN_GAP, i % 2 ? 1 : -1]), 'scan', NET.exec ? NET.exec.id : null);
+  if (remote) return;
+  if (tg.length) scanSound();
+  setScan(false); scanCd = SCAN_RELOAD; msnAbil(); drawSkills();
+}
+function boltTarget(wx, wy) {                        // al que tocaste (o el más cercano a ti)
+  let best = null, bd = 1e9;
+  for (const e of enemies) {
+    if (e.jump || Math.hypot(e.x - ball.x, e.y - ball.y) > BOLT_R + e.r) continue;
+    const d = wx == null ? Math.hypot(e.x - ball.x, e.y - ball.y) : Math.hypot(e.x - wx, e.y - 8 - wy);
+    if (d < bd) { bd = d; best = e; }
+  }
+  return best;
+}
+function boltFire(id, remote, wx, wy) {
+  const e = id != null ? enemies.find(q => q.id === id) : boltTarget(wx, wy);
+  if (!e) { if (!remote) { boltBtn.classList.remove('nope'); void boltBtn.offsetWidth; boltBtn.classList.add('nope'); } return; }   // nadie cerca: no se gasta
+  const n = BOLT_N + skillLv('pernos');
+  netLocal('mbolt', { id: e.id, lv: skillLv('pernos') });
+  const list = []; for (let i = 0; i < n; i++) list.push([e, i * BOLT_GAP, i % 2 ? 1 : -1]);
+  mwShoot(list, 'bolt', NET.exec ? NET.exec.id : null);
+  boltMark = { id: e.id, t: n * BOLT_GAP + .4 };
+  if (remote) return;
+  setBolt(false); boltCd = BOLT_RELOAD; msnAbil(); drawSkills();
+}
+function plungStrike(wx, wy, remote) {               // como la cuchilla, pero 5 de daño
+  netLocal('mplung', { wx: r1(wx), wy: r1(wy) });
+  const ox = ball.x, oy = ball.y - 6;
+  let dx = wx - ox, dy = wy - oy; const d = Math.hypot(dx, dy) || 1;
+  if (d > BLADE_R) { dx = dx / d * BLADE_R; dy = dy / d * BLADE_R; }
+  const x = ox + dx, y = oy + dy;
+  slashes.push({ x, y, t: 0, a: Math.atan2(dy, dx), pl: true, ox, oy: oy - 6 });
+  for (const e of enemies.slice()) {
+    if (e.jump || Math.hypot(e.x - x, (e.y - 6) - y) > PLUNG_HIT + e.r) continue;
+    hurtEnemy(e, PLUNG_DMG, ox, [dx / (Math.hypot(dx, dy) || 1) * 14, dy / (Math.hypot(dx, dy) || 1) * 14]);
+  }
+  hitSound(true); if (SET.parts) burst(x, y, 10, ['#5ce1ff', '#c8f6ff', '#1d2448', '#9a6a35']);
+  if (remote) return;
+  plungLeft--; if (plungLeft <= 0) { plungLeft = 0; plungOn = false; plungBtn.classList.remove('sel'); }
+  drawSkills();
+}
+function scanSound() {
+  if (!actx) return;
+  const t = actx.currentTime, o = actx.createOscillator(), gn = actx.createGain();
+  o.type = 'square'; o.frequency.setValueAtTime(1400, t); o.frequency.setValueAtTime(1800, t + .06);
+  gn.gain.setValueAtTime(.06, t); gn.gain.exponentialRampToValueAtTime(.001, t + .14);
+  o.connect(gn); gn.connect(sfx || actx.destination); o.start(t); o.stop(t + .15);
+}
+function zapSound(bolt) {
+  if (!actx) return;
+  const t = actx.currentTime, o = actx.createOscillator(), gn = actx.createGain();
+  o.type = bolt ? 'triangle' : 'sawtooth'; o.frequency.setValueAtTime(bolt ? 900 : 1200, t); o.frequency.exponentialRampToValueAtTime(bolt ? 300 : 200, t + .08);
+  gn.gain.setValueAtTime(bolt ? .05 : .07, t); gn.gain.exponentialRampToValueAtTime(.001, t + .09);
+  o.connect(gn); gn.connect(sfx || actx.destination); o.start(t); o.stop(t + .1);
+}
+function updateMujerSkills(dt) {
+  for (const k of ['scanCd', 'boltCd', 'plungCd']) {
+    const v = k === 'scanCd' ? scanCd : k === 'boltCd' ? boltCd : plungCd; if (v <= 0) continue;
+    const nv = Math.max(0, v - dt);
+    if (k === 'scanCd') scanCd = nv; else if (k === 'boltCd') boltCd = nv; else plungCd = nv;
+    if (Math.ceil(nv) !== Math.ceil(v) || nv === 0) drawSkills();
+  }
+  if (boltMark) { boltMark.t -= dt; if (boltMark.t <= 0) boltMark = null; }
+  for (let i = mwShots.length - 1; i >= 0; i--) {
+    const s = mwShots[i];
+    if (s.d > 0) { s.d -= dt; if (s.d > 0) continue; }
+    if (!s.snd) { s.snd = true; playShot(); if (!s.own) flash = .05; }   // cada disparo suena como la pistola, uno tras otro
+    const e = enemies.find(q => q.id === s.id);
+    s.life -= dt; if (!e || s.life <= 0) { mwShots.splice(i, 1); continue; }
+    const tx = e.x, ty = e.y - 8 * scaleOf(e) - (e.fly ? FLY_H : e.santa ? SANTA_AIR : 0), dx = tx - s.x, dy = ty - s.y, d = Math.hypot(dx, dy), sp = (s.kind === 'bolt' ? 330 : 420) * dt;
+    s.tr.push([s.x, s.y]); if (s.tr.length > 4) s.tr.shift();
+    s.a = Math.atan2(dy, dx);
+    if (d <= sp + 2) {
+      killBy = s.own || null; hurtEnemy(e, s.kind === 'bolt' ? 1 : SCAN_DMG, s.x, [dx / (d || 1) * 6, dy / (d || 1) * 6]); killBy = null;
+      if (SET.parts) burst(tx, ty, s.kind === 'bolt' ? 3 : 6, s.kind === 'bolt' ? ['#dfe6ea', '#9aa4ab'] : ['#ff2b1c', '#ffd0c8', '#ff8a1c']);
+      mwShots.splice(i, 1); continue;
+    }
+    s.x += dx / d * sp; s.y += dy / d * sp;
+  }
+}
+function drawMujerFx(cx, cy) {
+  const tt = performance.now() / 1000;
+  const mark = (e, col, big) => {                    // corchetes alrededor del enemigo marcado
+    const ex = e.x - cx, ey = e.y - cy - 8 * scaleOf(e) - (e.fly ? FLY_H : e.santa ? SANTA_AIR : 0), r = (big ? 7 : 6) * Math.max(1, scaleOf(e) * .8) + Math.sin(tt * 10), L = 3;
+    g.strokeStyle = col; g.lineWidth = 1.5;
+    for (const [sx, sy] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) { g.beginPath(); g.moveTo(ex + sx * r, ey + sy * (r - L)); g.lineTo(ex + sx * r, ey + sy * r); g.lineTo(ex + sx * (r - L), ey + sy * r); g.stroke(); }
+    g.fillStyle = col; g.fillRect(ex - 1, ey - 1, 2, 2);
+  };
+  if (scanSel && !over) {                            // radar rojo y marcas
+    const x = ball.x - cx, y = ball.y - cy, R = scanRange(), sw = (tt * 3) % 6.283;
+    g.strokeStyle = 'rgba(255,43,28,.35)'; g.lineWidth = 1; g.setLineDash([3, 3]); g.beginPath(); g.ellipse(x, y, R, R * .62, 0, 0, 7); g.stroke(); g.setLineDash([]);
+    g.strokeStyle = 'rgba(255,43,28,.6)'; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(sw) * R, y + Math.sin(sw) * R * .62); g.stroke();
+    for (const e of scanTargets()) mark(e, '#ff2b1c');
+  }
+  if (boltSel && !over) {
+    const x = ball.x - cx, y = ball.y - cy;
+    g.strokeStyle = 'rgba(200,210,220,.4)'; g.lineWidth = 1; g.setLineDash([2, 2]); g.beginPath(); g.ellipse(x, y, BOLT_R, BOLT_R * .62, 0, 0, 7); g.stroke(); g.setLineDash([]);
+    const e = boltTarget(null, null); if (e) mark(e, '#ffd60a', true);
+  }
+  if (boltMark) { const e = enemies.find(q => q.id === boltMark.id); if (e) mark(e, '#ffd60a', true); }
+  for (const s of mwShots) {
+    if (s.d > 0) continue;
+    const x = s.x - cx, y = s.y - cy;
+    {                                                // igual que las balas de la pistola
+      const bx = Math.round(x), by = Math.round(y), vx = Math.cos(s.a || 0) * 330, vy = Math.sin(s.a || 0) * 330;
+      g.fillStyle = 'rgba(255,214,10,.4)'; g.fillRect(bx - 1 - Math.round(vx / 110), by - 1 - Math.round(vy / 110), 3, 3);
+      g.fillStyle = '#c99a00'; g.fillRect(bx - 2, by - 1, 4, 2); g.fillRect(bx - 1, by - 2, 2, 4);
+      g.fillStyle = '#ffd60a'; g.fillRect(bx - 1, by - 1, 2, 2);
+      g.fillStyle = '#fff'; g.fillRect(bx, by - 1, 1, 1);
+    }
+  }
+
+}
 function drawSkills() {
+  if (typeof scanBtn !== 'undefined') {
+    scanBtn.classList.toggle('cool', scanCd > 0); document.getElementById('scanCd').textContent = scanCd > 0 ? Math.ceil(scanCd) : '';
+    boltBtn.classList.toggle('cool', boltCd > 0); document.getElementById('boltCd').textContent = boltCd > 0 ? Math.ceil(boltCd) : '';
+    plungBtn.classList.toggle('on', plungOn); plungBtn.classList.toggle('cool', plungLeft <= 0); document.getElementById('plungCd').textContent = '';
+    const pc = document.getElementById('plungCnt'); pc.style.display = 'flex'; pc.textContent = plungLeft;   // cuántos golpes te quedan en la partida
+  }
   for (const [b, cd, id] of [[beamBtn, beamCd, 'beamCd'], [chargeBtn, chargeCd, 'chargeCd'], [kickBtn, kickCd, 'kickCd']]) { b.classList.toggle('cool', cd > 0); document.getElementById(id).textContent = cd > 0 ? Math.ceil(cd) : ''; }
   punchBtn.classList.toggle('cool', punchCd > 0); document.getElementById('punchCd').textContent = punchCd > 0 ? Math.ceil(punchCd) : '';
   blockBtn.classList.toggle('on', blockT > 0); blockBtn.classList.toggle('cool', blockT <= 0 && blockCd > 0);
@@ -4567,6 +5034,9 @@ function showSkillBtns(on) {
   beamBtn.style.display = on && hasSkill('ondasonora') ? 'flex' : 'none';
   chargeBtn.style.display = on && hasSkill('embestida') ? 'flex' : 'none';
   kickBtn.style.display = on && hasSkill('patada') ? 'flex' : 'none';
+  scanBtn.style.display = on && hasSkill('escaner') ? 'flex' : 'none';
+  boltBtn.style.display = on && hasSkill('pernos') ? 'flex' : 'none';
+  plungBtn.style.display = on && hasSkill('destapa') ? 'flex' : 'none';
   nadeBtn.style.display = on && (hasSkill('granada') || hasSkill('bomba')) ? 'flex' : 'none';   // la tele no usa granada
   if (!on) for (const id of ['invKitBtn', 'invDrinkBtn']) { const el = document.getElementById(id); if (el) el.style.display = 'none'; }
   else if (typeof drawInv === 'function') drawInv();
@@ -4577,7 +5047,9 @@ function showSkillBtns(on) {
 function resetSkills() { boostT = 0; boostCd = 0; kits = KITS + skillLv('botiquin'); waveCd = 0; pushCd = 0; sonics.length = 0;
   lightT = 0; lightCd = 0; bladeUses = 0; bladeCd = 0; teleT = 0; teleCd = 0; teleTo = null; slashes.length = 0; if (typeof teleBtn !== 'undefined') setTele(false);
   punchCd = 0; blockT = 0; blockCd = 0; stompCd = 0; slamCd = 0; if (typeof punchBtn !== 'undefined') { setPunch(false); setStomp(false); }
-  beamCd = 0; chargeCd = 0; kickCd = 0; chargeAnim = null; chargeSafe = 0; if (typeof beamBtn !== 'undefined') setBigAim(null); drawSkills(); }
+  beamCd = 0; chargeCd = 0; kickCd = 0; chargeAnim = null; chargeSafe = 0; if (typeof beamBtn !== 'undefined') setBigAim(null);
+  scanCd = 0; boltCd = 0; plungLeft = PLUNG_USES + skillLv('destapa'); plungOn = false; plungCd = 0; boltMark = null; mwShots.length = 0; if (typeof scanBtn !== 'undefined') { setScan(false); setBolt(false); }
+  drawSkills(); }
 const skillPress = (btn, fn) => {
   btn.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); if (!over && !paused) fn(); });
   btn.addEventListener('click', e => e.preventDefault());
@@ -4611,10 +5083,13 @@ skillPress(punchBtn, () => { if (punchCd > 0) return; playClick(); setPunch(!pun
 skillPress(blockBtn, () => { if (blockT > 0 || blockCd > 0) return; playClick(); msnAbil(); blockT = BLOCK_T + skillLv('bloqueo'); blockCd = BLOCK_RELOAD; drawSkills(); });
 skillPress(slamBtn, () => { if (slamCd > 0) return; playClick(); doSlam(); });
 skillPress(stompBtn, () => { if (stompCd > 0) return; playClick(); if (stompSel) doStomp(); else setStomp(true); });   // segundo toque al botón: pisotón
+skillPress(scanBtn, () => { if (scanCd > 0) return; playClick(); if (scanSel) scanFire(); else { setScan(true); scanSound(); } });   // segundo toque al botón: dispara
+skillPress(boltBtn, () => { if (boltCd > 0) return; playClick(); if (boltSel) boltFire(null, false, null, null); else setBolt(true); });
+skillPress(plungBtn, () => { if (plungLeft <= 0) return; playClick(); if (!plungOn) msnAbil(); plungOn = !plungOn; drawSkills(); });   // toca para sacarlos o guardarlos
 for (const [id, btn, cd] of [['beam', beamBtn, () => beamCd], ['charge', chargeBtn, () => chargeCd], ['kick', kickBtn, () => kickCd]])
   skillPress(btn, () => { if (cd() > 0 || chargeAnim) return; playClick(); if (bigAim === id) fireBigAim(); else setBigAim(id); });   // segundo toque al botón: ataca
 function updateSkills(dt) {
-  updateSonics(dt); updateTvSkills(dt); updateBigSkills(dt); updateSpkBigSkills(dt);
+  updateSonics(dt); updateTvSkills(dt); updateBigSkills(dt); updateSpkBigSkills(dt); updateMujerSkills(dt);
   for (const k of ['waveCd', 'pushCd']) {
     const v = k === 'waveCd' ? waveCd : pushCd; if (v <= 0) continue;
     const nv = Math.max(0, v - dt);
@@ -4833,6 +5308,7 @@ function stepEnemy(e, dt) {
       return;
     }
     if (e.stun > 0) { e.stun -= dt; return; }        // BOMBA ATURDIDORA: mareado y quieto
+    if (e.ice > 0) { e.ice -= dt; return; }          // BOLA DE NIEVE: congelado y quieto
     if (over) { e.aim = null; e.dash = null; e.arm = null; e.bAim = null; e.bd = null; if (!isBossy(e)) wander(e, dt); return; }   // estás eliminado (caído o muerto): ya no te persiguen, te ignoran y caminan por ahí
     { const wl = !isBossy(e) && whiteLight(e); if (wl > 0) { e.stun = Math.max(e.stun || 0, wl + WL_STUN); return; } }   // LUZ BLANCA: aturdido mientras está prendida
     e.para = !isBossy(e) && anyLight(e);   // LUZ AZUL: paralizado mientras lo toca la luz
@@ -4860,6 +5336,18 @@ function stepEnemy(e, dt) {
         return;
       }
       if (e.armCd <= 0 && d < RUN_REACH) { e.arm = { t: 0, tx: ball.x, ty: ball.y }; e.left = ball.x < e.x; return; }
+    }
+    if (e.santa) {                                   // INODORO SANTA: camina lento, tira regalos explosivos y llama a inodoros elfos
+      if (over) return;
+      e.left = ball.x < e.x;
+      e.gT -= dt; e.eT -= dt;
+      if (e.gT <= 0) { e.gT = SANTA_GIFT_CD * (.8 + Math.random() * .4); santaThrow(e); }
+      if (e.eT <= 0) { e.eT = SANTA_ELF_CD; if (enemies.filter(q => q.elf).length < SANTA_ELF_MAX) { spawnElf(e.x + (Math.random() < .5 ? -16 : 16), e.y + 4); } }
+      e.ph += dt;                                    // VUELA (sin jetpack): flota y pasa por encima de todo, lento y ondulando
+      const tx = ball.x + Math.cos(e.ph * .45) * SANTA_KEEP, ty = ball.y - SANTA_KEEP * .6 + Math.sin(e.ph * .7) * 30, dx = tx - e.x, dy = ty - e.y, dd = Math.hypot(dx, dy);
+      if (dd > 2) { const sp = Math.min(dd, e.speed * dt); e.x += dx / dd * sp; e.y += dy / dd * sp; }
+      e.x = Math.max(MIN + e.r, Math.min(MAX - e.r, e.x)); e.y = Math.max(MIN + e.r, Math.min(MAX - e.r, e.y));
+      return;
     }
     if (e.bjet) {                                    // JEFE VOLADOR (oleada 20): se tira contra ti MUY rápido, 1 s y se vuelve a parar; cada 5 tiradas espera 5 s
       if (over) return;
@@ -4960,7 +5448,7 @@ function updateEnemies(dt) {
     for (let k = enemies.length - 1; k >= 0; k--) {
       const e = enemies[k];
       if (e.jump) continue;
-      if (e.boss ? Math.hypot(b.x - e.x, b.y - (e.y - 20)) < 19 : e.spider ? Math.hypot(b.x - e.x, b.y - (e.y - 17)) < 18 : Math.hypot(b.x - e.x, b.y - (e.y - 8 * scaleOf(e) - (e.fly ? FLY_H : 0))) < e.r + 4) {
+      if (e.boss ? Math.hypot(b.x - e.x, b.y - (e.y - 20)) < 19 : e.spider ? Math.hypot(b.x - e.x, b.y - (e.y - 17)) < 18 : Math.hypot(b.x - e.x, b.y - (e.y - 8 * scaleOf(e) - (e.fly ? FLY_H : e.santa ? SANTA_AIR : 0))) < e.r + 4) {
         if (b.fire) {                                 // LANZALLAMAS: atraviesa, daña una vez a cada uno y lo deja quemándose
           if (b.hits.includes(e)) continue;
           b.hits.push(e); e.burn = FIRE_BURN; e.burnBy = b.own || null; e.hp -= b.dmg; e.flash = .06;
@@ -4969,12 +5457,14 @@ function updateEnemies(dt) {
         }
         bullets.splice(i, 1);
         if (b.rocket) rocketBoom(b.x, b.y, b, e);
+        if (b.snow) { if (!isBossy(e)) e.ice = SNOW_FREEZE; if (SET.parts) burst(b.x, b.y, 7, ['#ffffff', '#cfefff', '#9fd8ff']); }   // ¡congelado!
         e.hp -= b.dmg || 1; e.flash = .1;
         if (e.hp <= 0) { killBy = b.own || null; killEnemy(e, b.vx >= 0 ? 1 : -1); killBy = null; }   // cae hacia donde iba la bala
         break;
       }
     }
   }
+  if (santaGifts.length) updateSantaGifts(dt);        // NAVIDAD: regalos del Inodoro Santa
   // LANZALLAMAS: los que se queman pierden vida un rato
   for (let k = enemies.length - 1; k >= 0; k--) {
     const e = enemies[k]; if (!(e.burn > 0)) continue;
@@ -4986,7 +5476,7 @@ function updateEnemies(dt) {
   hurt = Math.max(0, hurt - dt);
   for (const e of enemies) { swapTo(e); try { if (e.boss) bossAttacks(e, dt); if (e.spider) spiderJump(e, dt); } finally { swapBack(); } }
   for (const e of enemies) { swapTo(e); try {
-    if (!over && !paused && hurt <= 0 && !e.jump && !(e.stun > 0) && !e.kb && !e.para && (Math.hypot(e.x - ball.x, e.y - ball.y) < e.r + ball.r - 1 || e.saw && sawTouch(e))) {
+    if (!over && !paused && hurt <= 0 && !e.jump && !(e.stun > 0) && !(e.ice > 0) && !e.kb && !e.para && (Math.hypot(e.x - ball.x, e.y - ball.y) < e.r + ball.r - 1 || e.saw && sawTouch(e))) {
       hitPlayer(enemyDmg(e));
       // empuja al enemigo hacia atrás
       const d = Math.hypot(e.x - ball.x, e.y - ball.y) || 1;
@@ -5119,6 +5609,47 @@ function drawBossJet(e, red, dead) {
   g.drawImage(im, -W / 2, -H, W, H);
   g.restore();
 }
+// ---------- NAVIDAD: INODORO SANTA (jefe de dificultad media) ----------
+const SANTA_AIR = 22, SANTA_HP = 30, SANTA_SC = 2.1, SANTA_SPEED = 26, SANTA_KEEP = 75, SANTA_GIFT_CD = 2.4, SANTA_ELF_CD = 10, SANTA_ELF_MAX = 3;
+const GIFT_FLY = 1.1, GIFT_R = 16, GIFT_DMG = 1;
+const santaGifts = [];
+function makeSanta(x, y) { return { id: ++enemySeq, x, y, r: 14, santa: true, hp: SANTA_HP, speed: SANTA_SPEED, gT: 2, eT: 4, flash: 0, ph: 0, skin: SKIN_SANTA }; }
+function spawnElf(x, y) {                            // inodoro elfo: chiquito y rápido
+  x = Math.max(MIN + 8, Math.min(MAX - 8, x)); y = Math.max(MIN + 8, Math.min(MAX - 8, y));
+  if (!enemyFree(x, y, 5)) return;
+  enemies.push({ id: ++enemySeq, x, y, r: 5, mini: true, elf: true, hp: 1, speed: 62, flash: 0, ph: Math.random() * 6, skin: SKIN_ELF });
+  burst(x, y - 6, 8, ['#23a344', '#ffd60a', '#ffffff']);
+}
+function santaThrow(e) {                             // tira un regalo que cae donde estás (se ve una marca roja antes)
+  const tx = ball.x + (Math.random() - .5) * 16, ty = ball.y + (Math.random() - .5) * 12;
+  addGift(e.x + (e.left ? -10 : 10), e.y - 34, tx, ty);
+}
+const GIFT_COLS = ['#d62828', '#23a344', '#3b7bff']; let giftSeq = 0; const giftGone = new Set();
+function addGift(sx, sy, tx, ty) { const ci = Math.floor(Math.random() * 3); santaGifts.push({ id: ++giftSeq, sx, sy, tx, ty, t: 0, ci, col: GIFT_COLS[ci] }); }
+function updateSantaGifts(dt) {
+  for (let i = santaGifts.length - 1; i >= 0; i--) {
+    const q = santaGifts[i]; q.t += dt;
+    if (q.t < GIFT_FLY) continue;
+    santaGifts.splice(i, 1);
+    burst(q.tx, q.ty - 4, 20, ['#ff5a1e', '#ffd23a', q.col, '#ffffff']); shakeScreen(3, .25);
+    if (netClient()) { giftGone.add(q.id); continue; }   // invitado: solo se ve (el daño lo cuenta el anfitrión)
+    if (!over && hurt <= 0 && Math.hypot(ball.x - q.tx, ball.y - q.ty) < GIFT_R) hitPlayer(GIFT_DMG);   // ¡te cayó encima!
+    if (netHost()) for (const m of NET.mates.values()) if (!m.down && !m.gone && Math.hypot(m.x - q.tx, m.y - q.ty) < GIFT_R) { netSend({ t: 'hit', a: GIFT_DMG }, m.id); }   // a los del grupo también
+  }
+}
+function drawSantaGifts(cx, cy) {
+  for (const q of santaGifts) {
+    const k = Math.min(1, q.t / GIFT_FLY), tx = q.tx - cx, ty = q.ty - cy;
+    const pulse = .5 + Math.sin(q.t * 14) * .25;                     // marca donde va a caer
+    g.strokeStyle = 'rgba(255,40,40,' + (.5 + pulse * .4) + ')'; g.lineWidth = 1.5; g.beginPath(); g.ellipse(tx, ty, GIFT_R * k, GIFT_R * .45 * k, 0, 0, 7); g.stroke();
+    g.fillStyle = 'rgba(255,40,40,.15)'; g.beginPath(); g.ellipse(tx, ty, GIFT_R * k, GIFT_R * .45 * k, 0, 0, 7); g.fill();
+    const x = q.sx + (q.tx - q.sx) * k - cx, y = q.sy + (q.ty - q.sy) * k - Math.sin(Math.PI * k) * 46 - cy;
+    g.save(); g.translate(Math.round(x), Math.round(y)); g.rotate(q.t * 6);
+    g.fillStyle = '#000'; g.fillRect(-5, -5, 10, 10); g.fillStyle = q.col; g.fillRect(-4, -4, 8, 8);
+    g.fillStyle = '#ffd60a'; g.fillRect(-1, -4, 2, 8); g.fillRect(-4, -1, 8, 2);
+    g.restore();
+  }
+}
 // JEFE DEL CAPÍTULO 2 (EL CORREDOR): el hombre calvo de corbata roja (imagen pixel art, mira a la derecha). Su brazo de adelante se estira un poco al atacar
 const RUN_IMG = new Image(); let runHit = null;
 RUN_IMG.onload = () => {                                  // versión blanca para cuando recibe un disparo
@@ -5148,8 +5679,8 @@ function drawEnemies(cx, cy) {
     const sk = SKINS[e.skin || 0], spr = e.flash > 0 ? sk.hit : sk.img, sc = scaleOf(e);
     // la imagen mira a la derecha: se voltea si el jugador está a la izquierda
     const left = e.left ?? ball.x < e.x;
-    const air = e.jump ? Math.sin(Math.PI * Math.min(1, e.jump.t / JUMP_T)) * 55 : e.fly ? FLY_H + Math.sin(e.ph * .5) * 2 : 0;     // altura del salto (o del vuelo)
-    g.save(); g.translate(ex, ey + 3 + (e.boss || e.spider || e.runner || e.bjet ? 0 : hop) - air); if (left) g.scale(-1, 1);
+    const air = e.jump ? Math.sin(Math.PI * Math.min(1, e.jump.t / JUMP_T)) * 55 : e.fly ? FLY_H + Math.sin(e.ph * .5) * 2 : e.santa ? SANTA_AIR + Math.sin(e.ph * 2.2) * 4 : 0;     // altura del salto (o del vuelo)
+    g.save(); g.translate(ex, ey + 3 + (e.boss || e.spider || e.runner || e.bjet || e.santa ? 0 : hop) - air); if (left) g.scale(-1, 1);
     g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
     if (e.boss) drawBoss(e.ph, e.flash > 0, e);
     else if (e.spider) drawSpider(e.jump ? null : e.ph, e.flash > 0);
@@ -5168,6 +5699,12 @@ function drawEnemies(cx, cy) {
     g.imageSmoothingEnabled = false;
     g.restore();
     if (e.stun > 0) drawDizzy(e, ex, ey);
+    if (e.ice > 0) {                                 // bloque de hielo encima del congelado
+      const iw = (sk.w * sc) * .62, ih = (sk.h * sc) * .9;
+      g.fillStyle = 'rgba(160,220,255,.45)'; g.fillRect(Math.round(ex - iw / 2), Math.round(ey - ih + 2), Math.round(iw), Math.round(ih));
+      g.strokeStyle = 'rgba(230,248,255,.9)'; g.lineWidth = 1; g.strokeRect(Math.round(ex - iw / 2) + .5, Math.round(ey - ih + 2) + .5, Math.round(iw) - 1, Math.round(ih) - 1);
+      g.fillStyle = '#fff'; g.fillRect(Math.round(ex - iw / 2) + 2, Math.round(ey - ih + 4), 2, 4);
+    }
     if (e.para) {                    // chispas azules de parálisis
       for (let i = 0; i < 3; i++) { const a = t * 9 + i * 2.1; g.fillStyle = i % 2 ? '#bfe4ff' : '#4aa3ff'; g.fillRect(Math.round(ex + Math.cos(a) * 7) - 1, Math.round(ey - 12 + Math.sin(a * 1.3) * 7) - 1, 2, 2); }
     }
@@ -5198,8 +5735,9 @@ function gameOver() {
 }
 
 function restart() {
+  santaGifts.length = 0;
   miniAmmo = MINI_MAG; miniBurst = null; fireFuel = FIRE_TIME; fireReloading = false;
-  runCanes = 0; xmCaneT = 4; xmGiftT = 40;
+  runCanes = 0; xmCaneT = 4; xmGiftT = 40; xmSnowT = 25; snowT = 0; try { drawSnowHud(); } catch (e) {}
   ensureMap(); goldWave = 0; endTok++;
   enemies.forEach(stopSound);
   grenades.length = 0; booms.length = 0; smokes.length = 0; shocks.length = 0; setNade(false); nadeCd = 0; drawNadeCd(); resetSkills();
@@ -5260,7 +5798,14 @@ function drawDead(px, py) {
 }
 
 let last = 0, t = 0, paused = false, running = false;
+const santaHpEl = document.getElementById('santaHp'), santaHpFill = document.getElementById('santaHpFill');
+function drawSantaHp() {                            // NAVIDAD: barra de vida del Inodoro Santa arriba de la pantalla
+  const e = curChap === XCHAP && game.style.display === 'block' && !over ? enemies.find(q => q.santa) : null;
+  santaHpEl.style.display = e ? 'flex' : 'none'; if (!e) return;
+  santaHpFill.style.width = Math.max(0, e.hp / SANTA_HP * 100) + '%'; santaHpEl.classList.toggle('hit', e.flash > 0);
+}
 function loop(now) {
+  try { drawSantaHp(); } catch (er) {}
   if (!running) return;
   // en pausa (cuadro de confirmación abierto) el tiempo del juego no avanza: nadie se mueve ni golpea
   const dt = paused ? 0 : Math.min(.05, (now - last) / 1000 || 0); last = now; t += dt;
@@ -5353,8 +5898,9 @@ function loop(now) {
       g.imageSmoothingEnabled = false;
       return;
     }
-    const ga = gunAt(charSel);                           // los grandes la tienen en su mano
-    g.save(); g.translate(px + ga[0] + recoil, py + ga[1] + bob);
+    const ga = gunAt(charSel), flip = GUN_FLIP[charSel];  // los grandes la tienen en su mano
+    if (charSel === 'mujer' && typeof plungOn !== 'undefined' && plungOn) { drawPlungersHeld(px, py + bob); return; }   // con los destapacaños en las manos no se ve la pistola
+    g.save(); g.translate(px + ga[0] + (flip ? -recoil : recoil), py + ga[1] + bob); if (flip) g.scale(-1, 1);
     g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
     const wd = drawWeaponAt(g, curWeapon(), 0, 0);
     if (flash > 0) {                                      // fogonazo en la punta del cañón
@@ -5374,6 +5920,7 @@ function loop(now) {
   drawLight(cx, cy);
   drawMateLights(cx, cy);
   if (c2Ship) drawCrashedShip(cx, cy);
+  if (santaGifts.length) drawSantaGifts(cx, cy);
   drawEnemies(cx, cy);
   drawMates(cx, cy);
   if (over) drawDead(px, py);
@@ -5390,6 +5937,7 @@ function loop(now) {
   drawBigFx(cx, cy);
   drawChatBubbles(cx, cy);
   drawSpkBigFx(cx, cy);
+  drawMujerFx(cx, cy);
   drawParts(cx, cy);
   drawGrenades(cx, cy);
 
@@ -5397,6 +5945,12 @@ function loop(now) {
   for (const b of netClient() ? bullets.concat(NET.bul) : bullets) {
     const bx = Math.round(b.x - cx), by = Math.round(b.y - cy);
     if (b.rocket) { drawRocket(bx, by, Math.atan2(b.vy, b.vx)); continue; }
+    if (b.snow) {                                     // bola de nieve
+      g.fillStyle = 'rgba(255,255,255,.35)'; g.fillRect(bx - 2 - Math.round(b.vx / 90), by - 2 - Math.round(b.vy / 90), 4, 4);
+      g.fillStyle = '#000'; g.fillRect(bx - 3, by - 2, 6, 4); g.fillRect(bx - 2, by - 3, 4, 6);
+      g.fillStyle = '#dff3ff'; g.fillRect(bx - 2, by - 2, 4, 4); g.fillStyle = '#fff'; g.fillRect(bx - 2, by - 2, 2, 2); g.fillStyle = '#9fd0f0'; g.fillRect(bx + 1, by + 1, 1, 1);
+      continue;
+    }
     if (b.fire) {                                     // llama: crece y pasa de amarillo a rojo
       const k = 1 - Math.max(0, b.life) / FIRE_LIFE, r = 1.5 + k * 3.5;
       g.fillStyle = 'rgba(255,90,20,' + (.55 * (1 - k * .6)) + ')'; g.beginPath(); g.arc(bx, by, r + 1.2, 0, 7); g.fill();
@@ -5764,6 +6318,7 @@ function mpPlayStart(stamp) {
   netStart();
   if (host && host.presence.arena) { startArena(); return; }
   if (chap === 2) { mpScr.style.display = 'none'; startChapter2(true); return; }
+  if (chap === XCHAP && XMAS) { mpScr.style.display = 'none'; curChap = XCHAP; practice = false; startAtWave(1); netSpread(); chapterHello(true, XMAS_HELLO); return; }   // NAVIDAD en grupo
   curChap = 1;
   playIntro(() => { mpScr.style.display = 'none'; startAtWave(1); netSpread(); chapterHello(true); }, team);
 }
@@ -5879,6 +6434,7 @@ async function mpRender() {
   // capítulo elegido por el anfitrión (por ahora solo existe el 1)
   const c2ok = c1Done() || peers.some(p => p.presence && p.presence.c1);   // basta con que uno del grupo haya terminado el Capítulo 1
   if (mpIsHost && mpChap === 2 && !c2ok) { mpChap = 1; try { mpGroup.presence({ chap: 1 }); } catch (e) {} }
+  if (mpIsHost && mpChap === XCHAP && !XMAS) { mpChap = 1; try { mpGroup.presence({ chap: 1 }); } catch (e) {} }   // NAVIDAD terminó
   const chap = mpIsHost ? mpChap : ((host && host.presence.chap) | 0) || 1;
   const cbox = document.getElementById('mpChaps'); cbox.innerHTML = '';
   if (arena) {                                       // ARENA PRIVADA: 1 VS 1 · 2 VS 2 · 3 VS 3 (el anfitrión lo cambia cuando quiera)
@@ -5899,6 +6455,14 @@ async function mpRender() {
     if (!ok) { const sm = document.createElement('small'); sm.textContent = T(n === 2 ? 'TERMINA EL CAPÍTULO 1' : 'PRÓXIMAMENTE'); b.append(sm); }
     if (mpIsHost && ok) b.addEventListener('click', () => { mpChap = n; mpGroup.presence({ chap: n }); mpRender(); });
     cbox.appendChild(b);
+    if (n === 3 && XMAS) {                           // NAVIDAD: el capítulo especial también en multijugador
+      const x = document.createElement('button');
+      x.className = 'mp-chap mp-xmas' + (chap === XCHAP ? ' on' : '') + (mpIsHost ? '' : ' view');
+      const xb = document.createElement('b'); xb.textContent = '🎄'; x.append(T('NAVIDAD'), xb);
+      const sm = document.createElement('small'); sm.textContent = T('¡NUEVO!'); x.append(sm);
+      if (mpIsHost) x.addEventListener('click', () => { playClick(); mpChap = XCHAP; mpGroup.presence({ chap: XCHAP }); mpRender(); });
+      cbox.appendChild(x);
+    }
   }
   const start = document.getElementById('mpStart');
   start.style.display = mpIsHost ? 'block' : 'none';
@@ -6090,17 +6654,18 @@ function netTick(dt) {
 const r1 = v => Math.round(v * 10) / 10;
 function netSnap() {
   const en = enemies.map(e => [e.id, r1(e.x), r1(e.y),
-    (e.mini ? 1 : 0) | (e.big ? 2 : 0) | (e.tough ? 4 : 0) | (e.boss ? 8 : 0) | (e.spider ? 16 : 0) | (e.fly ? 32 : 0) | (e.jet ? 64 : 0) | (e.arms ? 128 : 0) | (e.runner ? 256 : 0) | (e.saw ? 512 : 0) | (e.bjet ? 1024 : 0),
+    (e.mini ? 1 : 0) | (e.big ? 2 : 0) | (e.tough ? 4 : 0) | (e.boss ? 8 : 0) | (e.spider ? 16 : 0) | (e.fly ? 32 : 0) | (e.jet ? 64 : 0) | (e.arms ? 128 : 0) | (e.runner ? 256 : 0) | (e.saw ? 512 : 0) | (e.bjet ? 1024 : 0) | (e.santa ? 2048 : 0) | (e.elf ? 4096 : 0) | (e.ice > 0 ? 8192 : 0),
     e.skin || 0, e.hp, (e.left ?? ball.x < e.x) ? 1 : 0, e.stun > 0 ? 1 : 0, e.para ? 1 : 0, e.flash > 0 ? 1 : 0,
     e.jump ? [r1(e.jump.t), r1(e.jump.tx), r1(e.jump.ty)] : 0,
     e.bite ? [e.bite.i, r1(e.bite.t), r1(e.bite.dx), r1(e.bite.dy), e.bite.left ? 1 : 0] : 0,
     e.slam ? [r1(e.slam.t)] : 0, e.headOrder || 0, e.dash ? 2 : e.aim ? 1 : 0, e.arm ? [r1(e.arm.t), r1(e.arm.tx), r1(e.arm.ty)] : 0]);
   const pl = [[NET.me, r1(ball.x), r1(ball.y), charSel, curSkin(charSel), over ? (NET.dead ? 2 : 1) : 0, lightT > 0 ? 1 : 0, NET.downW || 0, curWeapon()]];
   for (const m of NET.mates.values()) if (!m.gone) pl.push([m.id, r1(m.x), r1(m.y), m.char, m.skin, m.down ? (m.dead ? 2 : 1) : 0, m.lightT > 0 ? 1 : 0, m.downW || 0, m.wp || 'pistola']);
-  const cr = crates.map(c => [r1(c.x), r1(c.y), c.open ? 1 : 0, c.item === 'kit' ? 1 : c.item === 'cane' ? 2 : c.item === 'gift' ? 3 : 0, c.flash > 0 ? 1 : 0, c.gold ? 1 : 0]);
+  const cr = crates.map(c => [r1(c.x), r1(c.y), c.open ? 1 : 0, c.item === 'kit' ? 1 : c.item === 'cane' ? 2 : c.item === 'gift' ? 3 : c.item === 'snow' ? 4 : 0, c.flash > 0 ? 1 : 0, c.gold ? 1 : 0]);
   const idx = new Map(pl.map((p, i) => [p[0], i]));     // balas de todos (para que se vea quién dispara)
-  const bl = bullets.slice(-30).map(b => [r1(b.x), r1(b.y), Math.round(b.vx), Math.round(b.vy), idx.get(b.own || NET.me) ?? 0, b.rocket ? 1 : b.fire ? 2 : 0]);
-  return { t: 'snap', w: wave, k: killed, en, pl, cr, bl, b: waveBreak > 0 ? Math.ceil(waveBreak) : 0, sh: c2Ship ? Math.round(c2Ship.hp * 2) / 2 : -1 };
+  const bl = bullets.slice(-30).map(b => [r1(b.x), r1(b.y), Math.round(b.vx), Math.round(b.vy), idx.get(b.own || NET.me) ?? 0, b.rocket ? 1 : b.fire ? 2 : b.snow ? 3 : 0]);
+  const sg = santaGifts.map(q => [q.id, r1(q.sx), r1(q.sy), r1(q.tx), r1(q.ty), r1(q.t), q.ci]);   // NAVIDAD: regalos de Santa
+  return { t: 'snap', w: wave, k: killed, en, pl, cr, bl, sg, b: waveBreak > 0 ? Math.ceil(waveBreak) : 0, sh: c2Ship ? Math.round(c2Ship.hp * 2) / 2 : -1 };
 }
 /* ----- mensajes ----- */
 function netMsg(from, m) {
@@ -6112,7 +6677,7 @@ function netMsg(from, m) {
       if (CHARS.some(c => c.id === m.c)) mt.char = m.c; if (typeof m.s === 'string') mt.skin = m.s; if (WEAPONS.some(x => x.id === m.w)) mt.wp = m.w;
       if (m.d && !mt.down && performance.now() - (mt.revAt || 0) > 2000) { mt.down = true; netCheckOver(); }   // (recién revivido: ignora avisos atrasados)
     } else if (m.t === 'shot') {
-      if ([m.x, m.y, m.vx, m.vy].every(v => typeof v === 'number')) bullets.push(m.f ? { x: m.x, y: m.y, vx: m.vx, vy: m.vy, life: FIRE_LIFE, own: from, dmg: FIRE_DMG, fire: true, hits: [] } : { x: m.x, y: m.y, vx: m.vx, vy: m.vy, life: m.k ? 1.4 : 1, own: from, dmg: m.k ? 6 : m.d === 2 ? 2 : 1, rocket: !!m.k });
+      if ([m.x, m.y, m.vx, m.vy].every(v => typeof v === 'number')) bullets.push(m.n ? { x: m.x, y: m.y, vx: m.vx, vy: m.vy, life: .9, own: from, dmg: 1, snow: true } : m.f ? { x: m.x, y: m.y, vx: m.vx, vy: m.vy, life: FIRE_LIFE, own: from, dmg: FIRE_DMG, fire: true, hits: [] } : { x: m.x, y: m.y, vx: m.vx, vy: m.vy, life: m.k ? 1.4 : 1, own: from, dmg: m.k ? 6 : m.d === 2 ? 2 : 1, rocket: !!m.k });
     } else if (m.t === 'nade') {
       if (![m.sx, m.sy, m.tx, m.ty].every(v => typeof v === 'number')) return;
       const d = Math.hypot(m.tx - m.sx, m.ty - m.sy);
@@ -6136,6 +6701,12 @@ function netMsg(from, m) {
       netAs({ id: from, x: mt.x, y: mt.y }, { patada: Math.max(0, Math.min(2, m.lv | 0)) }, () => doKick(typeof m.wx === 'number' ? m.wx : null, typeof m.wy === 'number' ? m.wy : null, true));
     } else if (m.t === 'blade') {
       if (typeof m.wx === 'number' && typeof m.wy === 'number') netAs({ id: from, x: mt.x, y: mt.y }, null, () => bladeStrike(m.wx, m.wy, true));
+    } else if (m.t === 'mscan') {
+      if (Array.isArray(m.ids)) netAs({ id: from, x: mt.x, y: mt.y }, null, () => scanFire(m.ids.slice(0, SCAN_MAX).filter(Number.isInteger), true));
+    } else if (m.t === 'mbolt') {
+      if (Number.isInteger(m.id)) netAs({ id: from, x: mt.x, y: mt.y }, { pernos: Math.max(0, Math.min(2, m.lv | 0)) }, () => boltFire(m.id, true));
+    } else if (m.t === 'mplung') {
+      if (typeof m.wx === 'number' && typeof m.wy === 'number') netAs({ id: from, x: mt.x, y: mt.y }, null, () => plungStrike(m.wx, m.wy, true));
     } else if (m.t === 'light') {
       mt.lightT = Math.max(0, Math.min(14, +m.d || 0));
     } else if (m.t === 'down') { if (performance.now() - (mt.revAt || 0) > 2000) { mt.down = true; netCheckOver(); } }
@@ -6156,7 +6727,7 @@ function netMsg(from, m) {
     score++; drawLives();
   } else if (m.t === 'hit') { hitPlayer(+m.a || 1, true); }
   else if (m.t === 'item') {
-    if (m.item === 'cane' || m.item === 'gift') { pickXmas(m.item, ball.x, ball.y); return; }
+    if (m.item === 'cane' || m.item === 'gift' || m.item === 'snow') { pickXmas(m.item, ball.x, ball.y); return; }
     if (m.item === 'kit') { invKit++; floatTexts.push({ x: ball.x, y: ball.y - 26, t: 0, txt: '+1 BOTIQUÍN', col: '#7dff9a' }); }
     else { invDrink++; floatTexts.push({ x: ball.x, y: ball.y - 26, t: 0, txt: '+1 BEBIDA', col: '#7fd8ff' }); }
     playClick(); drawInv();
@@ -6186,11 +6757,11 @@ function netApplySnap(m) {
     seen.add(id);
     let e = NET.mirror.get(id);
     if (!e) {
-      e = { id, x, y, ph: Math.random() * 6, flash: 0, mini: !!(f & 1), big: !!(f & 2), tough: !!(f & 4), boss: !!(f & 8), spider: !!(f & 16), fly: !!(f & 32), jet: !!(f & 64), arms: !!(f & 128), runner: !!(f & 256), saw: !!(f & 512), bjet: !!(f & 1024) };
-      e.r = e.mini ? 5 : e.big ? 9 : e.boss ? 12 : e.spider ? 13 : e.bjet ? 14 : e.runner ? 12 : e.arms ? 8 : 7;
+      e = { id, x, y, ph: Math.random() * 6, flash: 0, mini: !!(f & 1), big: !!(f & 2), tough: !!(f & 4), boss: !!(f & 8), spider: !!(f & 16), fly: !!(f & 32), jet: !!(f & 64), arms: !!(f & 128), runner: !!(f & 256), saw: !!(f & 512), bjet: !!(f & 1024), santa: !!(f & 2048), elf: !!(f & 4096) };
+      e.r = e.santa ? 14 : e.mini ? 5 : e.big ? 9 : e.boss ? 12 : e.spider ? 13 : e.bjet ? 14 : e.runner ? 12 : e.arms ? 8 : 7;
       NET.mirror.set(id, e); enemies.push(e);
     }
-    e.tx = x; e.ty = y; e.skin = sk; e.hp = hp; e.left = !!left; e.stun = st ? 1 : 0; e.para = !!para; if (fl) e.flash = .1;
+    e.tx = x; e.ty = y; e.skin = sk; e.hp = hp; e.left = !!left; e.stun = st ? 1 : 0; e.ice = f & 8192 ? 1 : 0; e.para = !!para; if (fl) e.flash = .1;
     e.headOrder = heads || null; e.dash = jst === 2 ? {} : null; e.aim = jst === 1 ? {} : null; e.arm = arm ? { t: arm[0], tx: arm[1], ty: arm[2] } : null;
     e.jump = jump ? { t: jump[0], tx: jump[1], ty: jump[2] } : null;
     e.bite = bite ? { i: bite[0], t: bite[1], dx: bite[2], dy: bite[3], left: !!bite[4] } : null;
@@ -6210,9 +6781,18 @@ function netApplySnap(m) {
   const inSnap = new Set((m.pl || []).map(p => p[0]));
   for (const id of [...NET.others.keys()]) if (!inSnap.has(id)) NET.others.delete(id);   // se fue del grupo
   const myIdx = (m.pl || []).findIndex(p => p[0] === NET.me);
-  NET.bul = (m.bl || []).filter(b => b[4] !== myIdx).map(b => ({ x: b[0], y: b[1], vx: b[2], vy: b[3], rocket: b[5] === 1, fire: b[5] === 2, life: FIRE_LIFE }));
+  NET.bul = (m.bl || []).filter(b => b[4] !== myIdx).map(b => ({ x: b[0], y: b[1], vx: b[2], vy: b[3], rocket: b[5] === 1, fire: b[5] === 2, snow: b[5] === 3, life: FIRE_LIFE }));
+  if (Array.isArray(m.sg)) {                         // NAVIDAD: regalos de Santa (como los ve el anfitrión)
+    const have = new Map(santaGifts.map(q => [q.id, q]));
+    santaGifts.length = 0;
+    for (const a of m.sg) {
+      const [id, sx, sy, tx, ty, t, ci] = a; if (giftGone.has(id)) continue;
+      const q = have.get(id) || { id, col: GIFT_COLS[ci | 0] || GIFT_COLS[0] };
+      Object.assign(q, { sx, sy, tx, ty, t: Math.max(q.t || 0, t) }); santaGifts.push(q);
+    }
+  }
   crates.length = 0;
-  for (const c of m.cr || []) crates.push({ x: c[0], y: c[1], open: !!c[2], item: ['drink', 'kit', 'cane', 'gift'][c[3]] || 'drink', flash: c[4] ? .1 : 0, t: performance.now() / 1000, hp: 1, gold: !!c[5] });
+  for (const c of m.cr || []) crates.push({ x: c[0], y: c[1], open: !!c[2], item: ['drink', 'kit', 'cane', 'gift', 'snow'][c[3]] || 'drink', flash: c[4] ? .1 : 0, t: performance.now() / 1000, hp: 1, gold: !!c[5] });
 }
 // invitado: los enemigos no se simulan, solo se acercan suave a donde dijo el anfitrión
 function netClientEnemies(dt) {
@@ -6221,16 +6801,17 @@ function netClientEnemies(dt) {
     if (e.tx === undefined) continue;
     const mv = Math.hypot(e.tx - e.x, e.ty - e.y);
     if (mv > 60) { e.x = e.tx; e.y = e.ty; } else { e.x += (e.tx - e.x) * k; e.y += (e.ty - e.y) * k; }
-    e.ph += dt * 8; e.flash = Math.max(0, e.flash - dt);
+    e.ph += e.santa ? dt : dt * 8; e.flash = Math.max(0, e.flash - dt);
     if (e.jump) e.jump.t += dt; if (e.bite) e.bite.t += dt; if (e.slam) e.slam.t += dt; if (e.arm) e.arm.t += dt;
   }
+  if (santaGifts.length) updateSantaGifts(dt);        // NAVIDAD: los regalos caen y explotan (solo se ven)
   // mis balas desaparecen al tocar a un enemigo (el daño lo cuenta el anfitrión)
   for (let i = bullets.length - 1; i >= 0; i--) {
     const b = bullets[i];
     if (arenaOn && [...NET.others.values()].some(o => !o.down && !o.gone && o.team !== arenaMyTeam() && Math.hypot(b.x - o.dx, b.y - (o.dy - 8)) < ARENA_HIT_R)) { bullets.splice(i, 1); continue; }
     for (const e of enemies) {
       if (e.jump) continue;
-      if (e.boss ? Math.hypot(b.x - e.x, b.y - (e.y - 20)) < 19 : e.spider ? Math.hypot(b.x - e.x, b.y - (e.y - 17)) < 18 : Math.hypot(b.x - e.x, b.y - (e.y - 8 * scaleOf(e) - (e.fly ? FLY_H : 0))) < e.r + 4) { if (b.rocket) rocketBoom(b.x, b.y); bullets.splice(i, 1); e.flash = .1; break; }
+      if (e.boss ? Math.hypot(b.x - e.x, b.y - (e.y - 20)) < 19 : e.spider ? Math.hypot(b.x - e.x, b.y - (e.y - 17)) < 18 : Math.hypot(b.x - e.x, b.y - (e.y - 8 * scaleOf(e) - (e.fly ? FLY_H : e.santa ? SANTA_AIR : 0))) < e.r + 4) { if (b.rocket) rocketBoom(b.x, b.y); bullets.splice(i, 1); e.flash = .1; break; }
     }
   }
   for (const b of NET.bul) { b.x += b.vx * dt; b.y += b.vy * dt; }
@@ -6420,7 +7001,7 @@ function drawMates(cx, cy) {
     if (m.down) { g.translate(px, py + 4); g.rotate(Math.PI / 2); g.globalAlpha = m.dead ? .3 : .75; if (m.dead) g.filter = 'grayscale(1)'; blitChar(g, src, 0, 1, -mh, -w / 2 - 4, w, mh); g.filter = 'none'; }
     else {
       blitChar(g, src, 0, 1, px - 9 + (HW - w) / 2, py - 19 - (mh - HH), w, mh);
-      if (m.char !== 'tv') { const ga = gunAt(m.char); drawWeaponAt(g, m.wp || 'pistola', px + ga[0], py + ga[1]); drawFist(g, m.char, src, px, py); }
+      if (m.char !== 'tv') { const ga = gunAt(m.char); g.save(); g.translate(px + ga[0], py + ga[1]); if (GUN_FLIP[m.char]) g.scale(-1, 1); drawWeaponAt(g, m.wp || 'pistola', 0, 0); g.restore(); drawFist(g, m.char, src, px, py); }
     }
     g.restore(); g.imageSmoothingEnabled = false;
     if (m.down && NET.rev && NET.rev.id === m.id) {   // barra de revivir
@@ -6638,10 +7219,21 @@ const bigTvImg = new Image(); bigTvImg.onload = () => {
   try { if (custScr.style.display === 'flex') buildChars(); } catch (e) {}
 }; bigTvImg.src = BIGTV_SRC;
 function drawPreview(t) {
-  const cv = document.getElementById('custPreview'), c = cv.getContext('2d'), src = charImg(pv.char, pv.skin);
+  const cv = document.getElementById('custPreview'), c = cv.getContext('2d'), src = pv.kind === 'gun' ? null : charImg(pv.char, pv.skin);
   c.clearRect(0, 0, cv.width, cv.height);
   const gr = c.createLinearGradient(0, 0, 0, cv.height); gr.addColorStop(0, '#3a4652'); gr.addColorStop(1, '#22282d');
   c.fillStyle = gr; c.fillRect(0, 0, cv.width, cv.height);
+  if (pv.kind === 'gun') {                           // ARMAS: el arma grande, flotando, con la skin elegida
+    const w = WEAPONS.find(x => x.id === pv.gun), im = w && wSkinImg(w.id, w.img(), pv.wskin);
+    const rx = cv.height * .3, ry = cv.height * .063, base = cv.height * .9;
+    c.fillStyle = '#4a5560'; c.beginPath(); c.ellipse(cv.width / 2, base + ry * .2, rx, ry, 0, 0, 7); c.fill();
+    c.fillStyle = '#5d6b77'; c.beginPath(); c.ellipse(cv.width / 2, base, rx, ry * .85, 0, 0, 7); c.fill();
+    if (!im || !(im.width > 0)) return;
+    const k = Math.min(cv.width * .86 / im.width, cv.height * .4 / im.height), gw = im.width * k, gh = im.height * k, bob = Math.sin(t * 2.2) * cv.height * .015;
+    c.imageSmoothingEnabled = w.id !== 'pistola'; c.imageSmoothingQuality = 'high';
+    c.drawImage(im, cv.width / 2 - gw / 2, cv.height * .47 - gh / 2 + bob, gw, gh);
+    return;
+  }
   const h = Math.min(cv.height * menuSize(pv.char), cv.width * .9 * (src ? 1 / aspect(src) : 1.3)), base = cv.height * .9;
   const rx = cv.height * .3, ry = cv.height * .063;
   c.fillStyle = '#4a5560'; c.beginPath(); c.ellipse(cv.width / 2, base + ry * .2, rx, ry, 0, 0, 7); c.fill();
@@ -6753,6 +7345,39 @@ function buildSkinList() {
 function drawActions() {
   const box = document.getElementById('pvActions'), nameEl = document.getElementById('pvName');
   box.innerHTML = '';
+  if (pv.kind === 'gun') {                           // ARMAS: EQUIPAR / EQUIPADA / bloqueada
+    const w = WEAPONS.find(x => x.id === pv.gun), j = WSKINS.find(q => q.id === pv.wskin) || WSKINS[0];
+    nameEl.textContent = T(w.name) + ' · ' + (j.id === 'navidad' ? '❄ ' : j.id === 'dulce' ? '🍬 ' : j.id === 'santa' ? '🎅 ' : '') + T(j.name);
+    const b = document.createElement('button');
+    if (!weaponOwned(w.id)) {                        // arma que no tienes: COMPRAR (con SÍ / NO)
+      if (confirmBuy) {
+        const q = document.createElement('div'); q.className = 'ask'; q.textContent = T('¿COMPRAR') + ' ' + T(w.name) + ' ' + T('POR') + ' ' + w.price + ' ' + T('MONEDAS') + '?'; box.appendChild(q);
+        const y = document.createElement('button'); y.className = 'yes'; y.textContent = T('SÍ');
+        y.addEventListener('click', () => { playClick(); if (coins >= w.price && !weaponOwned(w.id)) { coins -= w.price; owned.push('w_' + w.id); saveShop(); drawCoins(); setWeapon(w.id); } confirmBuy = false; buildGuns(); drawActions(); });
+        const n = document.createElement('button'); n.className = 'no'; n.textContent = T('NO');
+        n.addEventListener('click', () => { playClick(); confirmBuy = false; drawActions(); });
+        box.append(y, n); return;
+      }
+      b.className = 'buy'; b.textContent = T('COMPRAR') + ' ● ' + w.price;
+      b.addEventListener('click', () => { playClick(); if (coins < w.price) { b.classList.remove('nope'); void b.offsetWidth; b.classList.add('nope'); b.textContent = T('FALTAN') + ' ' + (w.price - coins); return; } confirmBuy = true; drawActions(); });
+    }
+    else if (!wSkinOwned(j, w.id) && XMAS && !j.nobuy) {               // se compra con bastones (o se gana)
+      if (wSkinAsk === j.id) {
+        const q = document.createElement('div'); q.className = 'ask'; q.textContent = T('¿COMPRAR LA SKIN') + ' ' + T(j.name) + ' ' + T('POR') + ' ' + WSKIN_PRICE + ' ' + T('BASTONES') + '?'; box.appendChild(q);
+        const y = document.createElement('button'); y.className = 'yes'; y.textContent = T('SÍ');
+        y.addEventListener('click', () => { playClick(); if (buyWSkin(j, w.id)) setWSkinFor(w.id, j.id); wSkinAsk = null; buildGuns(); drawActions(); });
+        const n = document.createElement('button'); n.className = 'no'; n.textContent = T('NO');
+        n.addEventListener('click', () => { playClick(); wSkinAsk = null; drawActions(); });
+        box.append(y, n); return;
+      }
+      b.className = 'buy'; b.textContent = T('COMPRAR') + ' 🍬 ' + WSKIN_PRICE;
+      b.addEventListener('click', () => { playClick(); if (canes < WSKIN_PRICE) { b.classList.remove('nope'); void b.offsetWidth; b.classList.add('nope'); b.textContent = T('FALTAN') + ' ' + (WSKIN_PRICE - canes) + ' 🍬'; return; } wSkinAsk = j.id; drawActions(); });
+    }
+    else if (!wSkinOwned(j, w.id)) { b.className = 'done'; b.textContent = '🔒 ' + T(j.how); }
+    else if (wSkinCur(w.id) === j.id) { b.className = 'done'; b.textContent = T('EQUIPADA'); }
+    else { b.className = 'equip'; b.textContent = T('EQUIPAR'); b.addEventListener('click', () => { playClick(); setWSkinFor(w.id, j.id); buildGuns(); drawActions(); }); }
+    box.appendChild(b); return;
+  }
   const ch = CHARS.find(c => c.id === pv.char);
   const item = pv.kind === 'skin' ? skinsOf(pv.char).find(j => j.id === pv.skin) : ch;
   nameEl.textContent = pv.kind === 'skin' ? ch.name + ' · ' + item.name : ch.name;
@@ -6871,7 +7496,17 @@ const WEAPONS = [{ id: 'pistola', name: 'PISTOLA', reload: RELOAD, img: () => GU
   { id: 'lanzallamas', name: 'LANZALLAMAS', price: 820, reload: .1, fire: true, auto: true, img: () => weaponImgs.lanzallamas },   // llamas cortas que atraviesan y queman (1,5 s)
   { id: 'minigun', name: 'MINIGUN', price: 950, mini: true, img: () => weaponImgs.minigun }];   // empieza lenta y acelera; caminas más lento mientras disparas
 // dibujos de las armas nuevas (pixel art hecho en el juego)
+let snowHudUrl = null; const snowHudSrc = () => snowHudUrl || (weaponImgs.nieve ? (snowHudUrl = weaponImgs.nieve.toDataURL()) : null);
 function pixelGun(cols, rows, draw) { const cv = document.createElement('canvas'); cv.width = cols * 4; cv.height = rows * 4; const c = cv.getContext('2d'); draw((x, y, w, h, col) => { c.fillStyle = col; c.fillRect(x * 4, y * 4, w * 4, h * 4); }); return cv; }
+weaponImgs.nieve = pixelGun(38, 15, P => {             // NAVIDAD: lanzador de bolas de nieve (se encuentra en el mapa)
+  const O = '#0b0c0e';
+  P(2, 3, 30, 7, O); P(3, 4, 28, 5, '#4aa3df'); P(3, 4, 28, 1, '#9fd8ff'); P(3, 8, 28, 1, '#2a6f9e');        // tubo azul
+  P(30, 2, 7, 9, O); P(31, 3, 5, 7, '#dff3ff'); P(31, 3, 5, 2, '#ffffff'); P(34, 6, 2, 3, '#9fd0f0');         // boca con nieve
+  P(8, 0, 10, 4, O); P(9, 1, 8, 3, '#ffffff'); P(9, 3, 8, 1, '#cfe8f6');                                     // tolva de nieve arriba
+  P(6, 9, 7, 6, O); P(7, 9, 5, 5, '#5a3a1c'); P(7, 9, 5, 1, '#8a5a2b');                                     // mango
+  P(15, 9, 5, 3, O); P(16, 9, 3, 2, '#2a6f9e');                                                             // gatillo
+  for (const x of [12, 18, 24]) { P(x, 5, 2, 2, '#ffffff'); P(x + 1, 5, 1, 1, '#cfefff'); }                   // copos
+});
 weaponImgs.lanzallamas = pixelGun(40, 15, P => {
   const O = '#0b0c0e';
   P(5, 7, 13, 8, O); P(6, 8, 11, 6, '#c0392b'); P(6, 8, 11, 1, '#ff6b5e'); P(6, 13, 11, 1, '#7b1f16'); P(8, 9, 2, 3, '#ff8a80');   // tanque rojo
@@ -6888,13 +7523,41 @@ const weaponOwned = id => { const w = WEAPONS.find(x => x.id === id); return !!w
 try { const w = localStorage.getItem('skibidi_weapon'); if (w && weaponOwned(w)) weaponSel = w; } catch (e) {}
 let gunBuy = null;                                 // arma que se está por comprar (pregunta SÍ / NO)
 function setWeapon(id) { weaponSel = id; try { localStorage.setItem('skibidi_weapon', id); } catch (e) {} }
+let gunView = null;                                // arma abierta: se ven sus SKINS (como los personajes)
+function buildGunSkins(box) {
+  const w = WEAPONS.find(x => x.id === gunView), im = w && w.img();
+  const back = document.createElement('button'); back.className = 'char-back'; back.style.display = 'block'; back.textContent = '◀ ' + T('ARMAS');
+  back.addEventListener('click', () => { playClick(); gunView = null; pv = { kind: 'gun', gun: weaponSel, wskin: wSkinCur(weaponSel) }; buildGuns(); drawActions(); });
+  const tabs = document.createElement('div'); tabs.className = 'cust-tabs'; tabs.style.display = 'flex'; tabs.innerHTML = '<button class="on">' + T('SKINS') + '</button>';
+  const list = document.createElement('div'); list.className = 'cust-list'; list.style.display = 'flex';
+  for (const j of WSKINS) {
+    if (j.only && j.only !== w.id) continue;            // la SANTA es solo para la pistola
+    if (j.own && !XMAS && !wSkinOwned(j, w.id)) continue;      // la de navidad: solo en diciembre (o si ya la tienes)
+    const equipped = wSkinCur(w.id) === j.id, ow = wSkinOwned(j, w.id);
+    const b = document.createElement('button');
+    b.className = 'skin-opt gun-skin' + (equipped ? ' on' : '') + (pv.kind === 'gun' && pv.wskin === j.id ? ' sel' : '') + (ow ? '' : ' locked');
+    const cv = document.createElement('canvas'); cv.width = 64; cv.height = 40;
+    const src = wSkinImg(w.id, im, j.id);
+    if (src) { const x = cv.getContext('2d'), k = Math.min(60 / src.width, 36 / src.height); x.imageSmoothingEnabled = w.id !== 'pistola'; x.imageSmoothingQuality = 'high'; x.drawImage(src, 32 - src.width * k / 2, 20 - src.height * k / 2, src.width * k, src.height * k); }
+    const txt = document.createElement('div');
+    const status = equipped ? T('EQUIPADA') : ow ? '<span class="eq">' + T('EQUIPAR') + '</span>' : XMAS && !j.nobuy ? '<span class="price">🍬 ' + WSKIN_PRICE + ' · ' + T('O') + ' ' + T(j.how) + '</span>' : '<span class="price">🔒 ' + T(j.how) + '</span>';
+    txt.innerHTML = (j.id === 'navidad' ? '❄ ' : j.id === 'dulce' ? '🍬 ' : j.id === 'santa' ? '🎅 ' : '') + T(j.name) + (j.only ? ' <small class="only">(' + T('SOLO PISTOLA') + ')</small>' : '') + '<br><small>' + status + '</small>';
+    b.append(cv, txt);
+    b.addEventListener('click', () => { playClick(); pv = { kind: 'gun', gun: w.id, wskin: j.id }; buildGuns(); drawActions(); });
+    list.appendChild(b);
+  }
+  const note = document.createElement('div'); note.className = 'wskin-note'; note.textContent = T('CADA ARMA TIENE SUS PROPIAS SKINS');
+  box.append(back, tabs, list, note);
+}
 function buildGuns() {
   const box = document.getElementById('custGuns'); box.innerHTML = '';
+  box.classList.toggle('skins-view', !!gunView);
+  if (gunView) { buildGunSkins(box); return; }
   const msg = document.createElement('div'); msg.id = 'gunMsg'; msg.className = 'gun-msg';
   for (const w of WEAPONS) {
     const b = document.createElement('button'); b.className = 'bust' + (weaponSel === w.id ? ' on' : '');
     const cv = document.createElement('canvas'); cv.width = 180; cv.height = 180;
-    const c = cv.getContext('2d'), im = w.img();
+    const c = cv.getContext('2d'), im = wSkinImg(w.id, w.img());
     c.fillStyle = '#3a4046'; c.fillRect(0, 0, 180, 180);
     if (im) { const k = Math.min(150 / im.width, 110 / im.height); c.imageSmoothingEnabled = w.id !== 'pistola'; c.imageSmoothingQuality = 'high'; c.drawImage(im, 90 - im.width * k / 2, 80 - im.height * k / 2, im.width * k, im.height * k); }
     const tag = document.createElement('div'); tag.className = 'tag'; tag.textContent = T(w.name);
@@ -6903,7 +7566,8 @@ function buildGuns() {
     if (!weaponOwned(w.id)) { const e = document.createElement('div'); e.className = 'eqb free'; e.textContent = '● ' + w.price; b.appendChild(e); }
     b.addEventListener('click', () => {
       playClick();
-      if (weaponOwned(w.id)) { gunBuy = null; setWeapon(w.id); buildGuns(); return; }
+      gunBuy = null; confirmBuy = false; if (weaponOwned(w.id)) setWeapon(w.id);   // aunque no la tengas, se abre para verla (y comprarla abajo)
+      gunView = w.id; pv = { kind: 'gun', gun: w.id, wskin: wSkinCur(w.id) }; buildGuns(); drawActions(); return;
       if (coins < w.price) { gunBuy = null; buildGuns(); const nb = document.querySelectorAll('#custGuns .bust')[WEAPONS.indexOf(w)]; if (nb) { nb.classList.remove('nope'); void nb.offsetWidth; nb.classList.add('nope'); } document.getElementById('gunMsg').textContent = T('FALTAN') + ' ' + (w.price - coins) + ' ' + T('MONEDAS'); return; }
       gunBuy = w.id; buildGuns();
     });
@@ -6916,7 +7580,7 @@ function buildGuns() {
     const q = document.createElement('div'); q.textContent = T('¿COMPRAR') + ' ' + T(w.name) + ' ' + T('POR') + ' ' + w.price + ' ' + T('MONEDAS') + '?';
     const yes = document.createElement('button'); yes.className = 'fr-b'; yes.textContent = T('SÍ');
     const no = document.createElement('button'); no.className = 'fr-b red'; no.textContent = T('NO');
-    yes.addEventListener('click', () => { playClick(); if (coins >= w.price && !weaponOwned(w.id)) { coins -= w.price; owned.push('w_' + w.id); saveShop(); drawCoins(); setWeapon(w.id); } gunBuy = null; buildGuns(); });
+    yes.addEventListener('click', () => { playClick(); if (coins >= w.price && !weaponOwned(w.id)) { coins -= w.price; owned.push('w_' + w.id); saveShop(); drawCoins(); setWeapon(w.id); pv = { kind: 'gun', gun: w.id, wskin: wSkinCur(w.id) }; drawActions(); } gunBuy = null; buildGuns(); });
     no.addEventListener('click', () => { playClick(); gunBuy = null; buildGuns(); });
     const row = document.createElement('div'); row.className = 'row'; row.append(yes, no);
     msg.append(q, row);
@@ -6924,7 +7588,10 @@ function buildGuns() {
 }
  const GUNS_SOON = false;                           // ARMAS: por ahora solo dice PRÓXIMAMENTE (las armas ya están hechas en buildGuns)
 function custSection(guns) {
-  gunBuy = null;
+  gunBuy = null; gunView = null;
+  if (guns) pv = { kind: 'gun', gun: weaponSel, wskin: wSkinCur(weaponSel) };
+  else if (pv && pv.kind === 'gun') pv = { char: charSel, skin: curSkin(charSel), kind: 'char' };
+  try { drawActions(); } catch (e) {}
   if (guns && GUNS_SOON) document.getElementById('custGuns').innerHTML = '<div class="cust-soon" style="display:block;flex:1">' + T('PRÓXIMAMENTE') + '</div>';
   else if (guns) buildGuns();
   document.getElementById('secChars').classList.toggle('on', !guns); document.getElementById('secGuns').classList.toggle('on', guns);
@@ -6954,6 +7621,11 @@ const chaptersEl = document.getElementById('chapters');
 document.getElementById('modeSolo').addEventListener('click', () => { hideModes(); refreshChap2(); chaptersEl.style.display = 'flex'; });
 document.getElementById('chaptersBack').addEventListener('click', () => { chaptersEl.style.display = 'none'; showModes(); });
 // el capítulo 1 siempre empieza desde la oleada 1
+document.getElementById('chapX').addEventListener('click', () => {   // NAVIDAD: directo contra el Inodoro Santa
+  if (!XMAS) return;
+  curChap = XCHAP; practice = false; chaptersEl.style.display = 'none';
+  startAtWave(1); chapterHello(false, XMAS_HELLO);
+});
 document.getElementById('chap1').addEventListener('click', () => { curChap = 1; chaptersEl.style.display = 'none'; playIntro(() => { startAtWave(1); chapterHello(false); }); });
 document.getElementById('chap2').addEventListener('click', () => { if (!c1Done()) { playClick(); return; } chaptersEl.style.display = 'none'; startChapter2(false); });
 refreshChap2();
@@ -7140,7 +7812,7 @@ function startAtWave(n) {
 let practice = false;                            // true = partida empezada desde IR A OLEADA (sin monedas)
 function hudWeapon() {                            // arriba a la derecha: el arma que llevas
   const id = curWeapon(), img = document.getElementById('hudWeapon'), svg = document.querySelector('#hud svg');
-  const src = id !== 'pistola' && WEAPON_SRC[id];
+  const src = id === 'nieve' ? snowHudSrc() : id === 'pistola' ? (wSkinCur('pistola') ? wSkinImg('pistola', GUN).toDataURL() : null) : (wSkinCur(id) && weaponImgs[id] ? wSkinImg(id, weaponImgs[id]).toDataURL() : WEAPON_SRC[id]);
   if (src) { if (img.getAttribute('src') !== src) img.src = src; img.style.display = 'block'; svg.style.display = 'none'; }
   else { img.style.display = 'none'; svg.style.display = 'block'; }
 }
@@ -7337,14 +8009,20 @@ for (const [id, key, lbl] of [['setSfx', 'sfx', 'sfxVal']]) {
 drawSettings();
 /* ----- versión del juego y avisos de actualización ----- */
 // al subir una versión nueva a GitHub, se cambia este número
-const GAME_VERSION = '1.7';
+const GAME_VERSION = '1.8';
 // lo nuevo de esta versión (sale en el aviso de actualización)
 const NEWS = [
-  ['¡LLEGA LA NAVIDAD!:', 'Hasta el 26 de diciembre a las 12:00 los mapas de los Capítulos 1 y 2 se llenan de nieve, luces, regalos y muñecos de nieve.'],
-  ['BASTONES DE CARAMELO:', 'Recógelos en el mapa y abre los regalos para ganar 3, 4, 5 o 10 de una vez. También salen en multijugador.'],
-  ['TIENDA DE NAVIDAD:', 'Nuevo botón en el menú con 6 skins navideñas: Santa, Elfo y Reno, para los personajes normales y grandes. Cada una vale 25 bastones. Disponible hasta el 26 de diciembre a las 12:00.'],
-  ['ARMAS NUEVAS:', 'LANZALLAMAS (820 monedas): mantén apretado para lanzar llamas muy cortas que atraviesan y queman a los enemigos; 7 segundos de fuego y 3 de recarga. MINIGUN (950 monedas): con un toque dispara una ráfaga de 5 balas de 2 de daño y recarga 3 segundos.'],
-  ['CAPÍTULO 2:', 'La nave ahora aguanta 75 golpes y las oleadas 8 y 9 tienen menos hélices y jetpacks.'],
+  ['CAPÍTULO NAVIDAD:', 'Nuevo capítulo especial al lado del Capítulo 3, sin oleadas. Enfrenta al INODORO SANTA: vuela, lanza regalos explosivos y llama a sus inodoros elfos. Tiene su propia barra de vida. Derrotarlo da 700 monedas.'],
+  ['SKIN NAVIDAD PARA ARMAS:', 'Derrota al Inodoro Santa y todas tus armas se cubren de nieve, luces y muérdago. Y tu PISTOLA gana una skin especial: SANTA.'],
+  ['SKINS DE ARMAS A 15 BASTONES:', 'Cada arma tiene sus propias skins: compra la Navidad o la Bastón para el arma que quieras por 15 bastones cada una.'],
+  ['SKINS DE ARMAS:', 'En Personalizar > Armas toca un arma para ver sus skins, igual que con los personajes. También puedes ver las armas que todavía no tienes.'],
+  ['NUEVO PERSONAJE:', 'MUJER CAMARÓGRAFO: 900 monedas y 5 de vida. Lleva la pistola en la mano izquierda.'],
+  ['ESCÁNER ROJO:', 'Marca a los enemigos cercanos y les dispara uno tras otro (5 de daño a cada uno).'],
+  ['DOBLE RIFLE DE PERNOS:', 'Elige un enemigo y dispárale una ráfaga de 5 balas desde los dos brazos.'],
+  ['DESTAPACAÑOS CON PÚAS:', 'Dos destapacaños con bolas de pinchos celestes: 3 golpes de 5 de daño por partida (sube a 4 y 5 con mejoras).'],
+  ['NUEVA SKIN DE NAVIDAD:', 'MUJER CAMARÓGRAFO SANTA en la Tienda de Navidad por 25 bastones de caramelo.'],
+  ['CALENDARIO DE ADVIENTO:', 'Abre una puerta cada día hasta el 25 de diciembre: todas dan monedas, muchas también bastones, y el día 25 la skin BASTÓN para todas tus armas.'],
+  ['LANZADOR DE BOLAS DE NIEVE:', 'Búscalo en el mapa: lo usas por 1 minuto y sus bolas de nieve congelan a los enemigos.'],
 ];
 document.querySelector('.ver').textContent = 'VERSIÓN ' + GAME_VERSION;
 try {
@@ -7933,7 +8611,7 @@ function saveCanes() { try { localStorage.setItem('skibidi_canes', canes); } cat
 function drawCanes() { const m = document.getElementById('menuCanes'); if (m) m.textContent = canes; const x = document.getElementById('xmCoins'); if (x) x.textContent = canes; }
 if (XMAS) document.body.classList.add('xm-on');
 drawCanes();
-const XMAS_SHOP = [['cam', 'santa', 'CAMARÓGRAFO SANTA'], ['bigcam', 'bigcam_santa', 'CAMARÓGRAFO GRANDE SANTA'], ['speaker', 'spk_elf', 'PARLANTE ELFO'], ['bigspk', 'bigspk_elf', 'PARLANTE GRANDE ELFO'], ['tv', 'tv_reno', 'TV RENO'], ['bigtv', 'bigtv_reno', 'TV GRANDE RENO']];
+const XMAS_SHOP = [['cam', 'santa', 'CAMARÓGRAFO SANTA'], ['bigcam', 'bigcam_santa', 'CAMARÓGRAFO GRANDE SANTA'], ['speaker', 'spk_elf', 'PARLANTE ELFO'], ['bigspk', 'bigspk_elf', 'PARLANTE GRANDE ELFO'], ['tv', 'tv_reno', 'TV RENO'], ['bigtv', 'bigtv_reno', 'TV GRANDE RENO'], ['mujer', 'mujer_santa', 'MUJER CAMARÓGRAFO SANTA']];
 const XMAS_PRICE = 25;                              // se pagan con BASTONES DE CARAMELO
 let xmAsk = null;
 function xmDraw() {
@@ -7959,6 +8637,29 @@ function xmDraw() {
     else { b.textContent = 'EQUIPAR'; b.classList.add('blue'); b.addEventListener('click', () => { playClick(); setChar(ch); setSkin(ch, sk); xmDraw(); }); }
     card.append(cv, nm, b); grid.appendChild(card);
   }
+  for (const w of WEAPONS) for (const j of WSKINS) {    // SKINS DE ARMAS: 15 bastones cada una, para cada arma
+    if (!j.own || j.nobuy) continue;                    // todas las armas, aunque todavía no las tengas
+    const card = document.createElement('div'); card.className = 'xm-card';
+    const cv = document.createElement('canvas'); cv.width = cv.height = 120;
+    { const x = cv.getContext('2d'), im = wSkinImg(w.id, w.img(), j.id); x.fillStyle = '#3a4046'; x.fillRect(0, 0, 120, 120);   // mismo fondo que las de personajes
+      if (im && im.width) { const k = Math.min(112 / im.width, 64 / im.height), gw = im.width * k, gh = im.height * k; x.imageSmoothingEnabled = false;
+        x.save(); x.translate(60, 62); x.rotate(-.35); x.drawImage(im, -gw / 2, -gh / 2, gw, gh); x.restore(); } }   // el arma grande y en diagonal, llenando el cuadro
+    const nm = document.createElement('div'); nm.className = 'nm'; nm.textContent = T(w.name) + ' ' + T(j.name);
+    const b = document.createElement('button'); b.className = 'fr-b';
+    const mine = wSkinOwned(j, w.id), on = wSkinCur(w.id) === j.id, key = 'w:' + w.id + ':' + j.id;
+    if (!mine) {
+      if (xmAsk === key) { b.textContent = '¿COMPRAR? SÍ'; b.classList.add('or'); }
+      else b.innerHTML = '<span class="cane"></span> ' + WSKIN_PRICE;
+      b.addEventListener('click', () => {
+        playClick();
+        if (canes < WSKIN_PRICE) { b.textContent = 'FALTAN ' + (WSKIN_PRICE - canes); b.classList.add('red'); return; }
+        if (xmAsk !== key) { xmAsk = key; xmDraw(); return; }
+        if (buyWSkin(j, w.id)) setWSkinFor(w.id, j.id); xmAsk = null; xmDraw();
+      });
+    } else if (on) { b.textContent = 'EQUIPADA'; b.classList.add('gray'); }
+    else { b.textContent = 'EQUIPAR'; b.classList.add('blue'); b.addEventListener('click', () => { playClick(); setWSkinFor(w.id, j.id); xmDraw(); }); }
+    card.append(cv, nm, b); grid.appendChild(card);
+  }
 }
 if (XMAS) document.getElementById('xmasBtn').style.display = 'block';
 // CONTADOR hasta que termina la Navidad (26 de diciembre, 12:00 de Chile)
@@ -7972,9 +8673,61 @@ function xmasTick() {
   for (const id of ['xmBtnCd', 'xmShopCd', 'xmHudCd']) { const el = document.getElementById(id); if (el) el.textContent = (id === 'xmBtnCd' ? T('TERMINA EN') + ' ' : '') + txt; }
   if (XMAS_TO - Date.now() <= 0) {                      // se acabó: se cierra la tienda (el mapa cambia al recargar)
     document.getElementById('xmasBtn').style.display = 'none'; document.getElementById('xmScr').style.display = 'none'; document.getElementById('xmHud').style.display = 'none';
+    document.getElementById('advBtn').style.display = 'none'; document.getElementById('advScr').style.display = 'none';
   }
 }
 xmasTick(); setInterval(xmasTick, 1000);
+/* ----- CALENDARIO DE ADVIENTO: una puerta por día (1 al 25 de diciembre, hora de Chile). Puedes abrir hoy y los días que te perdiste ----- */
+const ADV_KEY = 'skibidi_advent';
+let advOpen = []; try { advOpen = JSON.parse(localStorage.getItem(ADV_KEY) || '[]').filter(Number.isInteger); } catch (e) {}
+function advToday() {
+  try { const t = localStorage.getItem('skibidi_adv_day'); if (t) return +t; } catch (e) {}   // (pruebas)
+  const d = new Date(Date.now() - 3 * 3600e3); return d.getUTCMonth() === 11 ? Math.min(25, d.getUTCDate()) : 0;
+}
+function advPrize(day) {                             // qué trae cada puerta
+  if (day === 25) return { skin: 'wskin_dulce', canes: 15, coins: 1000 };   // todas las puertas dan monedas
+  if (day === 24) return { coins: 300 };
+  if (day % 7 === 0) return { canes: 10, coins: 100 };
+  return day % 2 ? { canes: 3 + day % 3, coins: 50 } : { coins: 50 + (day % 4) * 25 };
+}
+const advTxt = pz => pz.skin ? '🍬 ' + T('SKIN BASTÓN') : (pz.canes ? '+' + pz.canes + ' 🍬 ' : '') + '+' + pz.coins + ' ●';
+let advGunI = 0;
+function advGunDraw() {                              // dibuja un arma con la skin BASTÓN en la puerta del día 25
+  const cv = document.getElementById('advGun'); if (!cv) return;
+  const w = WEAPONS[advGunI % WEAPONS.length], base = w.id === 'pistola' ? GUN : weaponImgs[w.id], im = base && wSkinImg(w.id, base, 'dulce');
+  const x = cv.getContext('2d'); x.clearRect(0, 0, cv.width, cv.height); if (!im || !im.width) return;
+  const k = Math.min(cv.width / im.width, cv.height / im.height); x.imageSmoothingEnabled = false;
+  x.drawImage(im, (cv.width - im.width * k) / 2, (cv.height - im.height * k) / 2, im.width * k, im.height * k);
+}
+setInterval(() => { if (document.getElementById('advScr').style.display === 'flex') { advGunI++; advGunDraw(); } }, 900);
+function advPending() { const td = advToday(); let n = 0; for (let d = 1; d <= td; d++) if (!advOpen.includes(d)) n++; return n; }
+function advDot() { const el = document.getElementById('advDot'); if (el) el.style.display = XMAS && advPending() > 0 ? 'flex' : 'none'; }
+function advDraw() {
+  document.getElementById('advCanes').textContent = canes;
+  const grid = document.getElementById('advGrid'), td = advToday(); grid.innerHTML = '';
+  for (let d = 1; d <= 25; d++) {
+    const b = document.createElement('button'), pz = advPrize(d), opened = advOpen.includes(d);
+    b.className = 'adv-door' + (d === 25 ? ' big' : '') + (opened ? ' open' : d <= td ? ' ready' : ' future');
+    if (d === 25) {                                  // DÍA 25: la puerta grande y dorada de Navidad
+      b.innerHTML = '<i class="star">⭐</i><i class="star r">⭐</i><div class="col"><span>25</span><small>' + (opened ? '✔ ' + T('ABIERTO') : d > td ? '🔒 ' + T('¡NAVIDAD!') : '🎁 ' + T('¡ÁBRELO!')) + '</small><small>+1000 ● +15 🍬</small></div>';
+      const cv = document.createElement('canvas'); cv.id = 'advGun'; cv.width = 80; cv.height = 30; b.prepend(cv); advGunDraw();   // la skin BASTÓN que trae (va pasando por todas las armas)
+    } else
+    b.innerHTML = '<span>' + d + '</span>' + (opened ? '<small>' + advTxt(pz) + '</small>' : d > td ? '<small>🔒</small>' : '');
+    if (!opened && d <= td) b.addEventListener('click', () => {
+      playClick(); advOpen.push(d); try { localStorage.setItem(ADV_KEY, JSON.stringify(advOpen)); } catch (e) {}
+      if (pz.canes) { canes += pz.canes; saveCanes(); }
+      if (pz.coins) { coins += pz.coins; saveShop(); drawCoins(); }
+      if (pz.skin && !owned.includes(pz.skin)) { owned.push(pz.skin); saveShop(); }
+      document.getElementById('advMsg').textContent = T('DÍA') + ' ' + d + ': ' + (pz.skin ? T('¡SKIN BASTÓN PARA TODAS TUS ARMAS!') + ' +' + pz.canes + ' 🍬 +' + pz.coins + ' ●' : advTxt(pz));
+      advDraw(); advDot();
+    });
+    grid.appendChild(b);
+  }
+  document.getElementById('advInfo').textContent = td >= 25 ? T('¡FELIZ NAVIDAD! ABRE TODAS LAS PUERTAS QUE TE FALTEN') : T('ABRE UNA PUERTA CADA DÍA. EL DÍA 25 TRAE UNA SKIN PARA TODAS TUS ARMAS');
+}
+document.getElementById('advBtn').addEventListener('click', () => { playClick(); document.getElementById('advMsg').textContent = ''; document.getElementById('advScr').style.display = 'flex'; advDraw(); });
+document.getElementById('advClose').addEventListener('click', () => { playClick(); document.getElementById('advScr').style.display = 'none'; });
+advDot(); setInterval(advDot, 60000);
 document.getElementById('xmasBtn').addEventListener('click', () => { playClick(); xmAsk = null; document.getElementById('xmScr').style.display = 'flex'; xmDraw(); });
 document.getElementById('xmClose').addEventListener('click', () => { playClick(); document.getElementById('xmScr').style.display = 'none'; });
 document.getElementById('msBtn').addEventListener('click', () => { playClick(); msScr.style.display = 'flex'; msDraw(); clearInterval(msTimer); msTimer = setInterval(msTick, 1000); });
